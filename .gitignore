@@ -1,0 +1,16 @@
+.venv/
+data/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.DS_Store
+*.egg-info/
+build/
+dist/
+
+# Patient-level and derived data stay out of version control (data/ above).
+# Third-party reviewer documents (originals); the triage and response matrices are tracked.
+docs/manuscript/review_inputs/*.pdf
+docs/manuscript/review_inputs/*.docx
+# Office lock files
+~$*
