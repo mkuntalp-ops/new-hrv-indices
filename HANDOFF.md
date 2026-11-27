@@ -22,13 +22,12 @@
 
 Makale İngilizce, IMRaD ve TRIPOD+AI yönelimli; henüz hedef dergi yok. Güncel taslak **v0.6 (gönderim adayı)**. Üç hakem turu (R1–R3) işlendi. v0.6 yalnızca tutarlılık düzenlemeleri içeriyor; analizler değişmedi.
 
-## 2. Şu anki durum (2026-11-26)
+## 2. Şu anki durum (2026-11-27)
 
 - **Git:**
-  - Depo yerel `main`, uzak depo `origin` = `github.com/mkuntalp-ops/new-hrv-indices` (**private**).
-  - Son commit `d888513`; uzak depoyla eşit.
-  - **R3 ve v0.6 işleri commit edilmedi** (`git status`, 2026-11-26).
-  - Kullanıcı commit için "şimdilik kalsın" dedi; yeni bir talimat olmadan commit edilmeyecek.
+  - Depo yerel `main`, uzak depo `origin` = `github.com/mkuntalp-ops/new-hrv-indices` (**private**, `origin/main` = `d888513`).
+  - Yerel `main` üst commit'leri: `a7825e8` (v0.6 paketi, R3 analizleri ve yeniden üretim araçları), `81afe79` (veri erişimi ifadesinin MUSIC'e daraltılması) ve bunun üzerindeki M1–M3 metin/kaynakça açıklamaları commit'i (`HEAD`, G19; hiçbiri push edilmedi).
+  - Çalışma ağacı temiz; yeni bir talimat olmadan push veya yeni commit yapılmayacak.
 - **Testler:** `.venv/bin/python -m pytest -q` → 95 passed (2026-11-27, Python 3.12.13).
 - **Kod incelemesi düzeltmeleri (2026-11-27):** iki önemli ve yedi küçük bulgu düzeltildi (G17, G18). Makale paketinde tek görünür değişiklik S18'deki bir hücrenin biçimi (`1` → `1.000`); v0.6 yeniden derlendi.
 - **Yeniden üretim (2026-11-27):** Değiştirilmiş `reproduce_music.sh` ham veriden uçtan uca çalıştı (42 dk, exit 0). Sayısal fark yok; makale tabloları ve şekiller birebir aynı (`results/music_v06_regeneration_comparison.csv`; düzeltilmiş karşılaştırma betiğiyle tekrar: `results/music_v06_regeneration_comparison_fixed.csv`; ayrıntı `submission_record_v0.6.md`).
@@ -96,10 +95,9 @@ Makale İngilizce, IMRaD ve TRIPOD+AI yönelimli; henüz hedef dergi yok. Günce
 ## 6. Açık işler
 
 **Kullanıcının kararı bekleniyor:**
-- [ ] R3 değişikliklerini commit etmek. Push için ayrıca onay gerekir.
+- [ ] Yerel `main` dalındaki commit'leri (`a7825e8`, `81afe79` ve M1–M3/G19 `HEAD` commit'i) uzak depoya (`origin/main`) push etmek. Push için ayrı açık onay gerekir.
 - [ ] Depoyu public yapmak ve bağlantısını makaleye eklemek.
-  - `subject_id` içeren beş `results/physionet_*` dosyası 2026-11-26'da izlemeden çıkarıldı (`git rm --cached`, silme staged ama commit edilmedi) ve `.gitignore`'a eklendi; diskte duruyorlar.
-  - Dosyalar ilk commit `3e11a0b`'de geçmişte duruyor: public yapmadan önce geçmişi yeniden yazmak, geçmişsiz yeni bir anlık görüntü açmak ya da makale cümlesini daraltmak arasında karar gerekir (`gonderim_kontrolu_v0.6.md` §4, madde 8).
+  - `subject_id` içeren beş `results/physionet_*` dosyası `a7825e8` ile izlemeden çıkarıldı ve `.gitignore`'a eklendi; `81afe79` ile makaledeki veri erişimi ifadesi MUSIC'e daraltılıp git geçmişindeki açık PhysioNet türevleri (ODC-By v1.0) belgelendi (`gonderim_kontrolu_v0.6.md` §4, madde 8). Public yapmadan önce `mimic4wdb_explore_*.csv` içindeki küçük hücre sayımları kontrol edilmeli.
 - [ ] Hedef dergiyi seçmek.
 
 **Yazarlardan gelmesi gereken bilgiler** (makalede yer tutucu olarak duruyor):
@@ -146,6 +144,7 @@ Betikler var olan çıktıların üzerine yazmayı reddeder. Tam yeniden üretim
 
 ## Güncelleme 2026-11-27
 
-- Commit `a7825e8` (yerel `main`, push edilmedi).
-- `physionet_*` geçmiş kararı: seçenek (c). Dosyalar açık PhysioNet veritabanlarından (ODC-By v1.0); makaledeki veri erişimi cümlesi MUSIC'e daraltıldı, README'ye not eklendi; geçmiş yeniden yazılmadı. Bu düzenleme commit edilmedi.
+- Yerel `main` commit'leri: `a7825e8` ve ardından `81afe79` (push edilmedi; `origin/main` = `d888513`).
+- `physionet_*` geçmiş kararı: seçenek (c), `81afe79` olarak commit edildi. Dosyalar açık PhysioNet veritabanlarından (ODC-By v1.0); makaledeki veri erişimi cümlesi MUSIC'e daraltıldı, README'ye not eklendi; geçmiş yeniden yazılmadı.
+- IEEE hakem simülasyonu sonrası M1–M3 metin/kaynakça açıklamaları (geliştirme kohortu tanımı, karşılaştırıcı metrik parametreleri ve 6 doğrulanmış kaynak, pencere kırpma/süre ayrıntısı, MUSIC Risk Skoru gerekçesi, `α = 100` ve Tablo 5/Tablo 1 bağlantısı) ve m3 sürüm kaydı düzeltmeleri uygulandı ve `81afe79` üzerine yerel `main` dalına commit edildi (`gonderim_kontrolu_v0.6.md` G19; push edilmedi).
 - Public yapmadan önce açık: MIMIC keşif sonuçlarında 1–10 arası küçük sayımlar var (`mimic4wdb_explore_flow.csv`, `mimic4wdb_explore_hr_agreement.csv`); PhysioNet/MIMIC yayın kurallarına göre kontrol edilmeli.

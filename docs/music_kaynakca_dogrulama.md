@@ -49,6 +49,17 @@
 | McCullough M ve ark. Time lagged ordinal partition networks. *Chaos* 2015 | [10.1063/1.4919075](https://doi.org/10.1063/1.4919075) | Crossref |
 | Pessa AAB, Ribeiro HV. ordpy. *Chaos* 2021 | [10.1063/5.0049901](https://doi.org/10.1063/5.0049901) | Crossref |
 
+## 4b. M1 karşılaştırıcı metrikleri ve ek yöntem kaynakları (27 Kasım 2026'da doğrulandı)
+
+| Kaynak | DOI | Doğrulama | Desteklediği ifade |
+|---|---|---|---|
+| Bauer A ve ark. Deceleration capacity of heart rate as a predictor of mortality after myocardial infarction: cohort study. *Lancet* 2006;367(9523):1674–81 | [10.1016/S0140-6736(06)68735-7](https://doi.org/10.1016/S0140-6736(06)68735-7) | PubMed / Crossref | Yavaşlama kapasitesi (DC) tanımı (%5 çapa filtresi; koddaki %25 uyarlaması metinde belirtildi) |
+| Dubnov S. Generalization of spectral flatness measure for non-Gaussian linear processes. *IEEE Signal Process Lett* 2004;11(8):698–701 | [10.1109/LSP.2004.831663](https://doi.org/10.1109/LSP.2004.831663) | IEEE / Crossref | Wiener spektral düzlük (geometrik / aritmetik PSD ortalaması) |
+| Karmakar CK ve ark. Complex Correlation Measure: a novel descriptor for Poincaré plot. *BioMed Eng OnLine* 2009;8:17 | [10.1186/1475-925X-8-17](https://doi.org/10.1186/1475-925X-8-17) | PubMed / Crossref | Karmaşık korelasyon ölçütü (CCM) |
+| Peng CK ve ark. Quantification of scaling exponents and crossover phenomena in nonstationary heartbeat time series. *Chaos* 1995;5(1):82–7 | [10.1063/1.166141](https://doi.org/10.1063/1.166141) | PubMed / AIP | DFA kısa dönem ölçekleme üssü ($\alpha_1$) |
+| Richman JS, Moorman JR. Physiological time-series analysis using approximate entropy and sample entropy. *Am J Physiol Heart Circ Physiol* 2000;278(6):H2039–49 | [10.1152/ajpheart.2000.278.6.H2039](https://doi.org/10.1152/ajpheart.2000.278.6.H2039) | PubMed | Örneklem entropisi (SampEn) |
+| Shao S ve ark. Obstructive sleep apnea recognition based on multi-bands spectral entropy analysis of short-time heart rate variability. *Entropy* 2019;21(8):812 | [10.3390/e21080812](https://doi.org/10.3390/e21080812) | PubMed / MDPI | Alt-bant spektral şekil/entropi taban öncülü (`sf_lf`) |
+
 ## 5. Doğrulanmayanlar
 
 - `docs/metodolojik_duzeltmeler_raporu.md` §9'daki iki kaynak (Martynenko ve ark. 2022, Wessel ve ark. 2000) yalnızca SBF'nin dışlanma gerekçesiyle ilgili. MUSIC raporunda atıf olarak kullanılmıyor. Doğrulanmadılar.

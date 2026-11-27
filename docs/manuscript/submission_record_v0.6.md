@@ -1,16 +1,14 @@
 # Submission record — draft v0.6
 
-Updated 2026-11-26T16:34Z (consistency, build and reproduction script fixes; no analysis or numerical result changed). This
+Updated 2026-11-27T14:41Z (methodological/algorithmic text clarifications M1–M3 and record consistency fix m3; no analysis, code or numerical result changed). This
 file states the code version, environment, commands and SHA-256 digests behind the submission-candidate files. It is not a
 statement that the submission is complete (open items: `docs/manuscript/gonderim_kontrolu_v0.6.md`, section 4).
 
 ## Code version
 
-- Repository: `mkuntalp-ops/new-hrv-indices` (private at the time of recording; public link to be added).
-- Last commit: `d88851374581416f71bd40e746fdb2dbf067abfa` (`d888513`).
-- **Working tree dirty:** the reviewer-round-3 work, v0.6 edits and reproduction/build fixes are not committed. Until they
-  are, the digests below identify the files; the commit hash alone does not reproduce them. After the commit, record its
-  hash here.
+- Repository: `mkuntalp-ops/new-hrv-indices` (private at the time of recording; `origin/main` at `d888513`, not pushed; public link to be added).
+- Local `main` parent commits: `a7825e86e70a50b5491e5c1c12af19745c5a9003` (`a7825e8`, v0.6 package, R3 analyses and reproducibility tooling) and `81afe7900b9db8229a07af515a054d490e715f2a` (`81afe79`, data-availability narrowing, 2026-11-27).
+- **Current `HEAD` commit on top of `81afe79`:** commits the M1–M3 manuscript text/reference clarifications (`docs/manuscript/music_manuscript_draft_v0.6.md`, `docs/music_kaynakca_dogrulama.md`), the rebuilt v0.6 manuscript files and the updated tracking records (`submission_record_v0.6.md`, `gonderim_kontrolu_v0.6.md`, `HANDOFF.md`), with a clean working tree (`git rev-parse HEAD` gives the exact hash of this commit; no code, protocol, table-generation script or result file differs from `81afe79`).
 
 ## Environment
 
@@ -112,10 +110,10 @@ Each digest covers the text frozen at the recorded time. The appended log sectio
 
 | File | SHA-256 |
 |---|---|
-| `docs/manuscript/music_manuscript_draft_v0.6.md` | `ccc4f23abb344d7a8bc34459c88395db775a04ad82d0782e82e476ab352474d7` |
-| `docs/manuscript/music_manuscript_combined_v0.6.md` | `09c9940abb8621f349a85ed4e21426fe701fcd092063c39bd49d38350670140f` |
-| `docs/manuscript/music_manuscript_draft_v0.6.docx` | `51d6eee82f6264419e87815f9c73b2a46da39278b748965a764da389e73d0257` |
-| `docs/manuscript/music_manuscript_draft_v0.6.pdf` | `86238070ac0ad4073d7a274ead33dd4872c64c866751f701b3b56c3791b597cb` |
+| `docs/manuscript/music_manuscript_draft_v0.6.md` | `ddb318597a18ad053bf62098aa75fb8a12247cdbe60c6293ff535d3a85311694` |
+| `docs/manuscript/music_manuscript_combined_v0.6.md` | `bdf80a55ed81adae0f024993b3c51475f8942dd366a1e0ec89e7bed302906fcd` |
+| `docs/manuscript/music_manuscript_draft_v0.6.docx` | `ac423bfb168a74591d55607b3219d79b39ab2a2f8a712b61478100a06370accb` |
+| `docs/manuscript/music_manuscript_draft_v0.6.pdf` | `7585d7ad22bcf24aa880cf4f4d1a62644d5632ce64aef22b7062b04ee1ac8938` |
 | `docs/manuscript/music_manuscript_tables.md` | `ec6bbbb5be7c926333e4631f671d64e04959d5573b2d9e76244cbc1a58afb953` |
 | `docs/manuscript/tripod_ai_checklist_music.md` | `3a79f5a62d5e71ff5a8693e5c1ab9f67c278f31106881acd8603082838d25359` |
 | `docs/manuscript/figures/fig1_synthetic_controls.png` | `032d7415c466c12080603c1272879916d89edb99c33cf6c3e8dc94070b0c4c93` |
@@ -131,6 +129,8 @@ Each digest covers the text frozen at the recorded time. The appended log sectio
 | `README.md` | `0193099da673956442eca64ff0996d32f297d0a4035a1d719afdf4de2f1d4628` |
 
 Rebuilding twice gives identical tables, figures and combined markdown, while DOCX and PDF bytes include build timestamps;
-the DOCX and PDF digests above are those of the 2026-11-27 rebuild after the data-availability edit below.
+the DOCX and PDF digests above are those of the 2026-11-27 rebuild (`--date "27 November 2026"`) after the M1–M3 text clarifications below.
 
-Data-availability edit (2026-11-27, after commit `a7825e8`): the sentence on posted data was narrowed to MUSIC, and it now states that the repository history holds record-level HRV feature tables from the development work, derived from the open-access PhysioNet databases chf2db, nsr2db and fantasia (licence read from their PhysioNet pages on 2026-11-27: Open Data Commons Attribution License v1.0, open access, no DUA). A scan of every data file in every commit found identifier columns only in these five `results/physionet_*` files; no MUSIC or MIMIC-IV patient-level file. History was therefore not rewritten. Only that paragraph changed in the combined markdown and DOCX text. Previous digests: draft md `d04dd107…`, combined `49723ce6…`, DOCX `c5717359…`, PDF `3171eaf2…`, README `ff7d1823…`.
+Data-availability edit (2026-11-27, committed as `81afe79` after `a7825e8`): the sentence on posted data was narrowed to MUSIC, and it now states that the repository history holds record-level HRV feature tables from the development work, derived from the open-access PhysioNet databases chf2db, nsr2db and fantasia (licence read from their PhysioNet pages on 2026-11-27: Open Data Commons Attribution License v1.0, open access, no DUA). A scan of every data file in every commit found identifier columns only in these five `results/physionet_*` files; no MUSIC or MIMIC-IV patient-level file. History was therefore not rewritten. Digests at `81afe79`: draft md `ccc4f23a…`, combined `09c9940a…`, DOCX `51d6eee8…`, PDF `86238070…`, README `0193099d…`.
+
+Methodological and code-alignment text clarifications (2026-11-27, after `81afe79`; M1–M3, m3): replaced `[internal report; not peer reviewed]` in §1/§2.1 with the explicit open-PhysioNet development datasets (`nsr2db`, `chf2db`, `fantasia`; 118 QC-passing records) and exploratory quiescent-window disclosure; added exact code parameters and verified primary citations in §2.5 for window boundary trimming/duration (`≥ 810 s`, `≤ 2` boundary beats), Welch PSD detrending/segmentation, CCM, SampEn (`m = 2, r = 0.2 × SD`), DFA α1 (`4–16` beats), DC (`< 25%` anchor step vs Bauer 2006 `5%`), LF Wiener spectral flatness, and PFC `10⁻¹²` denominator regularisation / boundary one-sided finite differences (`numpy.gradient`); stated in §2.6 why `M0` was fitted rather than applying fixed in-sample MUSIC Risk Score weights; connected `α = 100` ridge shrinkage (Table 3, S1) to the unpenalised Cox models (Table 5) in §4.1 and noted the overlapping Table 1 distributions in §4.3. All six added references verified at DOI/PubMed level in `docs/music_kaynakca_dogrulama.md`. No code, table or figure file changed.
