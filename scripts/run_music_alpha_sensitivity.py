@@ -13,6 +13,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import os
 import sys
 import time
 from pathlib import Path
@@ -22,11 +23,13 @@ import pandas as pd
 
 from hrv_dynamics import music_analysis as ana
 from hrv_dynamics.cohorts import evaluate_cohort_hierarchy
-from hrv_dynamics.music_protocol import ntprobnp_rule, read_subject_outcomes
+from hrv_dynamics.music_protocol import frozen_part, ntprobnp_rule, read_subject_outcomes
 from hrv_dynamics.survival import DEFAULT_ALPHAS
 
+ROOT = Path(__file__).resolve().parents[1]
 EXTENDED_ALPHAS: tuple[float, ...] = (0.01, 0.1, 1.0, 10.0, 100.0, 300.0, 1000.0, 3000.0, 10000.0)
 DEFINITION = "docs/music_duyarlilik_ceza_izgarasi.md"
+FROZEN_DIGEST = ROOT / "docs" / "frozen" / "music_duyarlilik_ceza_izgarasi.sha256"
 CMP = ["model", "compared_vs", "n_features", "c_index_pooled", "c_index_fold_mean", "median_alpha",
        "chosen_alphas", "delta_c", "delta_c_ci_low", "delta_c_ci_high"]
 REPRO_COLS = ["c_index_pooled", "c_index_fold_mean", "median_alpha", "delta_c", "delta_c_ci_low", "delta_c_ci_high"]
@@ -34,6 +37,14 @@ REPRO_COLS = ["c_index_pooled", "c_index_fold_mean", "median_alpha", "delta_c", 
 
 def _sha256(p: Path) -> str:
     return hashlib.sha256(p.read_bytes()).hexdigest()
+
+
+def check_frozen_definition(doc_path: Path, digest_file: Path) -> str:
+    expected = digest_file.read_text().split()[0]
+    actual = hashlib.sha256(frozen_part(doc_path)).hexdigest()
+    if actual != expected:
+        raise RuntimeError(f"{doc_path.name}: frozen prefix SHA256 does not match {digest_file.name}")
+    return actual
 
 
 def _check_digest(path: Path, digest_file: Path) -> str:
@@ -74,6 +85,7 @@ def run(manifest_path: Path, process_dir: Path, music_dir: Path, results_dir: Pa
     out_summary = results_dir / "music_sens_alpha_summary.json"
     if out_summary.exists():
         raise FileExistsError(f"{out_summary} exists; refusing to overwrite")
+    def_sha = check_frozen_definition(ROOT / DEFINITION, FROZEN_DIGEST)
     digests = {"manifest.csv": _check_digest(manifest_path, manifest_path.parent / "manifest.sha256")}
     for name in ("windows.csv", "subjects.csv", "qc.csv"):
         p = process_dir / name
@@ -126,7 +138,7 @@ def run(manifest_path: Path, process_dir: Path, music_dir: Path, results_dir: Pa
     out.to_csv(p, index=False)
     summary["run"] = {"finished_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
                       "wall_sec": round(time.time() - t0, 1), "n_boot": n_boot, "input_sha256": digests,
-                      "definition_sha256": _sha256(Path(DEFINITION)) if Path(DEFINITION).exists() else None,
+                      "definition_sha256": def_sha,
                       "script_sha256": _sha256(Path(__file__)), "python": sys.version.split()[0],
                       "outputs_sha256": {str(p): _sha256(p)}}
     out_summary.write_text(json.dumps(summary, indent=2))
@@ -139,7 +151,7 @@ def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--manifest", type=Path, default=Path("data/derived/music/manifest.csv"))
     ap.add_argument("--process-dir", type=Path, default=Path("data/derived/music/process"))
-    ap.add_argument("--music-dir", type=Path, default=Path("/Volumes/KIOXIA/Datasets/music/1.0.1"))
+    ap.add_argument("--music-dir", type=Path, default=Path(os.environ.get("MUSIC_DIR", "/Volumes/KIOXIA/Datasets/music/1.0.1")))
     ap.add_argument("--results-dir", type=Path, default=Path("results"))
     a = ap.parse_args()
     run(a.manifest, a.process_dir, a.music_dir, a.results_dir)

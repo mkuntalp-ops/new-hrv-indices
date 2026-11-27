@@ -15,14 +15,16 @@ Concordant if lp_i > lp_j; ties in lp count 0.5 (Harrell 1982).
 
 This is a second calculation by the same author, not an independent review.
 
-Usage: python scripts/music_oof_crosscheck.py
+Usage: python scripts/music_oof_crosscheck.py [--music-dir /path/to/music/1.0.1]
 """
 
 from __future__ import annotations
 
+import argparse
 import hashlib
 import importlib.util
 import json
+import os
 import sys
 import time
 from pathlib import Path
@@ -153,8 +155,14 @@ def run(manifest_path: Path, process_dir: Path, music_dir: Path, results_dir: Pa
 
 
 def main() -> None:
-    run(Path("data/derived/music/manifest.csv"), Path("data/derived/music/process"),
-        Path("/Volumes/KIOXIA/Datasets/music/1.0.1"), Path("results"), Path("data/derived/music/oof"))
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument("--manifest", type=Path, default=Path("data/derived/music/manifest.csv"))
+    ap.add_argument("--process-dir", type=Path, default=Path("data/derived/music/process"))
+    ap.add_argument("--music-dir", type=Path, default=Path(os.environ.get("MUSIC_DIR", "/Volumes/KIOXIA/Datasets/music/1.0.1")))
+    ap.add_argument("--results-dir", type=Path, default=Path("results"))
+    ap.add_argument("--oof-dir", type=Path, default=Path("data/derived/music/oof"))
+    a = ap.parse_args()
+    run(a.manifest, a.process_dir, a.music_dir, a.results_dir, a.oof_dir)
 
 
 if __name__ == "__main__":

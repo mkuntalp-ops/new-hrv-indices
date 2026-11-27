@@ -25,6 +25,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import os
 import platform
 import sys
 import time
@@ -224,7 +225,7 @@ def stage_analyze(manifest_path: Path, process_dir: Path, music_dir: Path, analy
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--stage", choices=["process", "analyze"], required=True)
-    ap.add_argument("--music-dir", type=Path, default=Path("/Volumes/KIOXIA/Datasets/music/1.0.1"))
+    ap.add_argument("--music-dir", type=Path, default=Path(os.environ.get("MUSIC_DIR", "/Volumes/KIOXIA/Datasets/music/1.0.1")))
     ap.add_argument("--protocol", choices=sorted(PROTOCOLS), default="v2",
                     help="v2: PFC (docs/music_protokol_v2.md); v3: OTIA (docs/music_protokol_v3_otia.md)")
     ap.add_argument("--analysis-dir", type=Path, default=None,

@@ -416,3 +416,323 @@ def test_r2_mc_order_bounds_bracket_percentile() -> None:
     lo, hi = r2.mc_order_bounds(v, 0.025)
     s = np.sort(v)
     assert lo < p < hi and lo >= s[5] and hi <= s[50]
+
+
+from hrv_dynamics.stats import harrell_c_index  # noqa: E402
+
+
+def _r3_module():
+    spec = importlib.util.spec_from_file_location("run_music_r3_withinfold_bootstrap", ROOT / "scripts" / "run_music_r3_withinfold_bootstrap.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def test_r3_within_fold_invariant_to_fold_shift_and_pooled_matches_r2() -> None:
+    r2, r3 = _r2_module(), _r3_module()
+    rng = np.random.default_rng(7)
+    n = 150
+    df = pd.DataFrame({"x1": rng.normal(size=n), "x2": rng.normal(size=n),
+                       ana.TIME_COL: rng.exponential(300, n) + 1, ana.PRIMARY_EVENT: rng.integers(0, 2, n)})
+    idx = rng.integers(0, n, n)
+    boot = df.iloc[idx].reset_index(drop=True)
+    sets = {"m0": ["x1"], "m1": ["x1", "x2"]}
+    pooled, fc, npairs = r3.grouped_nested_cv_folds(boot, np.asarray(idx), sets)
+    c_r2, _ = r2.grouped_nested_cv_checked(boot, np.asarray(idx), sets)
+    assert all(abs(pooled[k] - c_r2[k]) <= 1e-12 for k in sets)
+    t, e = boot[ana.TIME_COL].to_numpy(float), boot[ana.PRIMARY_EVENT].to_numpy(bool)
+    lp = rng.normal(size=n)
+    folds = np.array_split(rng.permutation(n), 5)
+    c_a, n_a = r3.within_fold(t, e, lp, folds)
+    shifted = lp.copy()
+    shifted[folds[2]] += 5.0
+    c_b, n_b = r3.within_fold(t, e, shifted, folds)
+    assert np.allclose(c_a, c_b) and np.array_equal(n_a, n_b)
+    assert abs(harrell_c_index(t, e, lp) - harrell_c_index(t, e, shifted)) > 0  # pooled C can change
+
+
+def test_r3_pair_rule_ties_censoring_and_duplicates() -> None:
+    r3 = _r3_module()
+    # risk tie counts 0.5; event-time tie between two events is not comparable; tie with a censored j is comparable
+    t = np.array([1.0, 2.0, 2.0, 2.0, 5.0])
+    e = np.array([True, True, True, False, False])
+    r = np.array([3.0, 1.0, 1.0, 1.0, 1.0])
+    # anchors: i=0 -> j=1,2,3,4 (4 pairs, all concordant); i=1 -> j=3 (tie, censored), j=4: 2 pairs, risk ties 0.5 each
+    # i=2 -> j=3, j=4: 2 pairs, risk ties; total 8 pairs, concordant 4 + 4*0.5 = 6
+    assert r3.comparable_pairs(t, e) == 8
+    assert abs(harrell_c_index(t, e, r) - 6 / 8) < 1e-12
+    # duplicated patients (bootstrap copies) never form pairs with each other
+    td, ed = np.array([3.0, 3.0, 7.0, 7.0]), np.array([True, True, False, False])
+    assert r3.comparable_pairs(td, ed) == 4  # only the two event copies vs the two censored copies
+    c, n = r3.within_fold(td, ed, np.array([1.0, 1.0, 0.0, 0.0]), [np.arange(4)])
+    assert n[0] == 4 and abs(c[0] - 1.0) < 1e-12
+    assert abs(r3.pair_weighted_delta(np.array([0.7, 0.6]), np.array([0.6, 0.6]), np.array([3.0, 1.0])) - 0.075) < 1e-12
+
+
+def test_r3_indices_invariant_to_time_reversal() -> None:
+    from hrv_dynamics.otia import compute_otia
+    from hrv_dynamics.pfc import compute_pfc_multilag
+    rng = np.random.default_rng(11)
+    for x in (800 + 40 * rng.standard_normal(900),
+              800 + np.cumsum(rng.standard_normal(900)) + 5 * np.sin(np.arange(900) / 7.0),
+              np.round(800 + 40 * rng.standard_normal(900) / 5) * 5):  # quantised: ties present
+        o_f, o_r = compute_otia(x), compute_otia(x[::-1])
+        assert abs(o_f["otia_jsd"] - o_r["otia_jsd"]) < 1e-12
+        assert abs(o_f["otia_tie_rate"] - o_r["otia_tie_rate"]) < 1e-12
+        p_f, p_r = compute_pfc_multilag(x), compute_pfc_multilag(x[::-1])
+        assert abs(p_f["pfc_rms_multi"] - p_r["pfc_rms_multi"]) < 1e-9
+
+
+def test_r3_otia_hand_checked_example_with_ties() -> None:
+    from hrv_dynamics.otia import compute_otia
+    # Sawtooth with a plateau: 1,2,3,3 repeated. Length-3 weak-order patterns (dense ranks):
+    # A=(0,1,2) rising, B=(0,1,1), C=(1,1,0), D=(2,0,1); sequence of 10 patterns A,B,C,D,A,B,C,D,A,B.
+    # Transitions (9): A->B x3, B->C x2, C->D x2, D->A x2.
+    # Time-reversal conjugates (i->j maps to rev(j)->rev(i)); rev(A)=(2,1,0)=A', rev(B)=C, rev(C)=B, rev(D)=(1,0,2)=D':
+    # A->B -> C->A' (3/9); B->C -> B->C (2/9, self-conjugate); C->D -> D'->B (2/9); D->A -> A'->D' (2/9).
+    # JSD = 0.5*[KL(p||m) + KL(q||m)] with KL(p||m) = 3/9*log2(2) + 2/9*0 + 2/9*1 + 2/9*1 = 7/9, same for q -> 7/9.
+    # Ties: patterns B and C contain a tie: 3 + 2 = 5 of 10 -> tie rate 0.5.
+    x = np.tile([1.0, 2.0, 3.0, 3.0], 3)
+    o = compute_otia(x)
+    assert abs(o["otia_jsd"] - 7 / 9) < 1e-12
+    assert abs(o["otia_tie_rate"] - 0.5) < 1e-12
+    assert abs(compute_otia(x[::-1])["otia_jsd"] - 7 / 9) < 1e-12
+    # A reversible counterpart (1,2,2 repeated; its reversal is a shift of itself) gives 0 with all patterns tied.
+    y = np.tile([1.0, 2.0, 2.0], 4)[:10]
+    oy = compute_otia(y)
+    assert abs(oy["otia_jsd"]) < 1e-12 and abs(oy["otia_tie_rate"] - 1.0) < 1e-12
+
+
+def test_r3_iaaft_copy_matches_library_and_diagnostics() -> None:
+    from hrv_dynamics.surrogates import iaaft_surrogate
+    spec = importlib.util.spec_from_file_location("music_r3_iaaft_diagnostics", ROOT / "scripts" / "music_r3_iaaft_diagnostics.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    x = np.round(800 + 40 * np.random.default_rng(3).standard_normal(700) / 5) * 5
+    z_lib = iaaft_surrogate(x, rng=np.random.default_rng(99))
+    z, it, conv = mod.iaaft_with_info(x, np.random.default_rng(99))
+    assert np.array_equal(z, z_lib) and 1 <= it <= 100
+    assert np.array_equal(np.sort(z), np.sort(x))
+    assert mod.spectral_mismatch(x, x) == 0.0 and 0 < mod.spectral_mismatch(x, z) < 1
+    assert mod.adjacent_tie_rate(np.array([1.0, 1.0, 2.0, 2.0, 3.0])) == 0.5
+
+
+def test_r3_frozen_part_ignores_appended_result_log(tmp_path) -> None:
+    mod = _r3_module()
+    p = tmp_path / "def.md"
+    frozen = "# Definition\n\nText.\n".encode()
+    p.write_bytes(frozen)
+    assert mod.frozen_part(p) == frozen
+    p.write_bytes(frozen + "\n---\n\n## Sonuç kaydı (sonradan)\n\nResults.\n".encode())
+    assert mod.frozen_part(p) == frozen
+
+
+def test_all_six_frozen_documents_match_sha256_digests() -> None:
+    sens, r2, r3 = _sens_module(), _r2_module(), _r3_module()
+    docs = [
+        "music_protokol_v2",
+        "music_protokol_v3_otia",
+        "music_duyarlilik_ceza_izgarasi",
+        "music_r1_ek_analizler_tanim",
+        "music_r2_yeniden_egitimli_bootstrap_tanim",
+        "music_r3_ek_analizler_tanim",
+    ]
+    for stem in docs:
+        doc_path = ROOT / "docs" / f"{stem}.md"
+        sha_path = ROOT / "docs" / "frozen" / f"{stem}.sha256"
+        expected = sha_path.read_text().split()[0]
+        for fn in (sens.frozen_part, r2.frozen_part, r3.frozen_part):
+            assert hashlib.sha256(fn(doc_path)).hexdigest() == expected
+    from hrv_dynamics.music_protocol import frozen_part
+    assert sens.frozen_part is frozen_part and r2.frozen_part is frozen_part and r3.frozen_part is frozen_part
+
+
+def test_compare_music_regeneration_schema_superset_and_diff(tmp_path: Path) -> None:
+    spec = importlib.util.spec_from_file_location("compare_music_regeneration", ROOT / "scripts" / "compare_music_regeneration.py")
+    cmp_mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(cmp_mod)
+    a = tmp_path / "saved.csv"
+    b = tmp_path / "regen.csv"
+    pd.DataFrame({"model": ["M1", "M3"], "delta_c": [0.0, -0.0019]}).to_csv(a, index=False)
+    pd.DataFrame({"model": ["M1", "M3"], "delta_c": [0.0, -0.0019], "chosen_alphas": ["100;100", "100;100"]}).to_csv(b, index=False)
+    cls, diff, note = cmp_mod.compare_csv(a, b)
+    assert cls == "schema superset (shared equal within 1e-12)" and diff == 0.0 and "chosen_alphas" in note
+    pd.DataFrame({"model": ["M1", "M3"], "delta_c": [0.0, -0.0029], "chosen_alphas": ["100;100", "100;100"]}).to_csv(b, index=False)
+    cls2, diff2, _ = cmp_mod.compare_csv(a, b)
+    assert cls2 == "different" and np.isclose(diff2, 0.001)
+    # a regenerated file that lost a column, or reordered columns, is never a pass
+    pd.DataFrame({"model": ["M1", "M3"]}).to_csv(b, index=False)
+    cls3, _, note3 = cmp_mod.compare_csv(a, b)
+    assert cls3 == "different" and "missing regenerated columns" in note3 and "delta_c" in note3
+    pd.DataFrame({"delta_c": [0.0, -0.0019], "model": ["M1", "M3"]}).to_csv(b, index=False)
+    assert cmp_mod.compare_csv(a, b)[0] == "different"
+
+
+def test_compare_music_regeneration_json_scans_past_digest_keys(tmp_path: Path) -> None:
+    spec = importlib.util.spec_from_file_location("compare_music_regeneration", ROOT / "scripts" / "compare_music_regeneration.py")
+    cmp_mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(cmp_mod)
+    a, b = tmp_path / "saved.json", tmp_path / "regen.json"
+    saved = {"run": {"script_sha256": "aa", "finished_utc": "t1", "outputs_sha256": {"results/x.csv": "11"}},
+             "c3": [{"median": 0.0012, "pct_2.5": -0.0083, "label": "M3 vs M1", "missing": float("nan")}]}
+    regen = json.loads(json.dumps(saved))
+    regen["run"].update(script_sha256="bb", finished_utc="t2", outputs_sha256={"results/x.csv": "22"})
+    a.write_text(json.dumps(saved))
+    b.write_text(json.dumps(regen))
+    cls, diff, note = cmp_mod.compare_json(a, b)
+    assert cls == "run metadata and digests only" and diff == 0.0 and "script_sha256" in note
+    # a numeric change after a changed digest key must still be found
+    regen["c3"][0]["pct_2.5"] = -0.0093
+    b.write_text(json.dumps(regen))
+    cls, diff, note = cmp_mod.compare_json(a, b)
+    assert cls == "different" and np.isclose(diff, 0.001) and "c3[0].pct_2.5" in note
+    # a text change is reported by key
+    regen["c3"][0]["pct_2.5"] = -0.0083
+    regen["c3"][0]["label"] = "M2 vs M0"
+    b.write_text(json.dumps(regen))
+    cls, _, note = cmp_mod.compare_json(a, b)
+    assert cls == "different" and "c3[0].label" in note
+    # timing alone stays "run metadata only"
+    regen = json.loads(json.dumps(saved))
+    regen["run"]["finished_utc"] = "t3"
+    b.write_text(json.dumps(regen))
+    assert cmp_mod.compare_json(a, b)[0] == "run metadata only"
+
+
+def test_baseline_table1_fallback_without_patient_level_table(tmp_path: Path) -> None:
+    spec = importlib.util.spec_from_file_location("make_music_manuscript_tables", ROOT / "scripts" / "make_music_manuscript_tables.py")
+    mt = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mt)
+    b_csv = ROOT / "results" / "music_baseline_table1.csv"
+    assert b_csv.exists()
+    df = mt.load_or_build_baseline(a3_path=tmp_path / "absent_analysis_table.csv", baseline_csv=b_csv)
+    assert list(df.columns) == ["Characteristic", "All", "No observed death", "Died"]
+    assert len(df) == 18 and "subject_id" not in df.columns
+
+
+def test_music_scripts_accept_music_dir_cli() -> None:
+    import subprocess
+    import sys
+    for script in (
+        "music_oof_crosscheck.py",
+        "music_outcome_audit.py",
+        "run_music_r1_sensitivity.py",
+        "run_music_r2_refit_bootstrap.py",
+        "run_music_r3_withinfold_bootstrap.py",
+    ):
+        out = subprocess.run([sys.executable, str(ROOT / "scripts" / script), "--help"],
+                             check=True, capture_output=True, text=True).stdout
+        assert "--music-dir" in out
+
+
+def test_reproduce_clean_existing_refuses_unless_fresh_clone(tmp_path: Path) -> None:
+    """--clean-existing must remove nothing in a modified checkout or where derived data exist, and only tracked
+    results/music_* files in a fresh clone."""
+    import os
+    import shutil
+    import subprocess
+    tools = {t: shutil.which(t) for t in ("bash", "git", "date", "xargs", "rm")}
+    if not all(tools.values()):
+        pytest.skip(f"tools not on PATH: {[t for t, w in tools.items() if not w]}")
+    # Minimal PATH built from wherever these tools live on this machine (no hard-coded /usr/bin:/bin).
+    path = os.pathsep.join(dict.fromkeys(str(Path(w).parent) for w in tools.values()))
+    repo = tmp_path / "repo"
+    (repo / "scripts").mkdir(parents=True)
+    (repo / "results").mkdir()
+    shutil.copy(ROOT / "scripts" / "reproduce_music.sh", repo / "scripts" / "reproduce_music.sh")
+    (repo / "results" / "music_tracked.csv").write_text("a\n1\n")
+    (repo / ".gitignore").write_text("data/\n")  # as in the project: derived data are ignored, not untracked
+    git = ["git", "-c", "user.name=test", "-c", "user.email=test@example.invalid", "-c", "commit.gpgsign=false"]
+    subprocess.run(["git", "init", "-q"], cwd=repo, check=True)
+    subprocess.run([*git, "add", "-A"], cwd=repo, check=True)
+    subprocess.run([*git, "commit", "-qm", "init"], cwd=repo, check=True)
+    music = tmp_path / "music"
+    music.mkdir()
+    (music / "subject-info.csv").write_text("x\n")
+    env = {"PATH": path, "PY": "true", "MUSIC_DIR": str(music)}
+
+    def run() -> int:
+        return subprocess.run([tools["bash"], "scripts/reproduce_music.sh", "--clean-existing"], cwd=repo, env=env,
+                              capture_output=True, text=True).returncode
+
+    untracked = repo / "results" / "music_r3_uncommitted.csv"
+    untracked.write_text("b\n2\n")
+    assert run() == 1 and untracked.exists() and (repo / "results" / "music_tracked.csv").exists()
+    untracked.unlink()
+    derived = repo / "data" / "derived" / "music" / "oof.csv"
+    derived.parent.mkdir(parents=True)
+    derived.write_text("c\n")
+    assert run() == 1 and derived.exists() and (repo / "results" / "music_tracked.csv").exists()
+    shutil.rmtree(repo / "data")
+    assert run() == 0 and not (repo / "results" / "music_tracked.csv").exists()
+
+
+def _tables_module():
+    spec = importlib.util.spec_from_file_location("make_music_manuscript_tables",
+                                                  ROOT / "scripts" / "make_music_manuscript_tables.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def test_manuscript_table_count_formatting_and_missing_values() -> None:
+    mod = _tables_module()
+    assert mod._count_or_value("patients", 563.0, mod._g4) == "563"
+    assert mod._count_or_value("windows_with_tie", "872", mod._g4) == "872"
+    # A share of exactly 0 or 1 must not look like a count.
+    assert mod._count_or_value("share of windows with value distribution preserved exactly", 1.0, mod._g4) == "1.000"
+    assert mod._count_or_value("median_share_peaks_on_grid", 0.0, lambda v: mod.f3(v, 4)) == "0.0000"
+    assert mod._count_or_value("spectral mismatch, median", 0.006239694802447861, mod._g4) == "0.00624"
+    assert mod._count_or_value("spectral mismatch, median", float("nan"), mod._g4) == ""
+    with pytest.raises(ValueError):
+        mod._count_or_value("patients", 2.5, mod._g4)
+
+
+def test_table1_check_tolerates_missing_cells(tmp_path: Path, monkeypatch) -> None:
+    mod = _tables_module()
+    df = pd.DataFrame({"Characteristic": ["n", "LVEF"], "All": ["10", np.nan]})
+    monkeypatch.setattr(mod, "baseline", lambda a: df.copy())
+    a3 = tmp_path / "analysis_table.csv"
+    a3.write_text("x\n1\n")
+    out = tmp_path / "table1.csv"
+    mod.load_or_build_baseline(a3, out)  # writes the aggregate CSV
+    mod.load_or_build_baseline(a3, out)  # re-check against it: must not raise on the missing cell
+    out.write_text("Characteristic,All\nn,11\nLVEF,\n")
+    with pytest.raises(RuntimeError):
+        mod.load_or_build_baseline(a3, out)
+
+
+def test_no_death_note_rejects_unlisted_exit_codes(tmp_path: Path, monkeypatch) -> None:
+    mod = _tables_module()
+    rows = [("3_complete_case", "blank", 382), ("3_complete_case", "1", 4), ("3_complete_case", "2", 6)]
+    pd.DataFrame([{"stage": s, "exit_raw": e, "n": n, "event_death": 0.0} for s, e, n in rows]).to_csv(
+        tmp_path / "music_outcome_audit.csv", index=False)
+    monkeypatch.setattr(mod, "RES", tmp_path)
+    assert "382 patients alive" in mod.no_death_note() and "4 lost" in mod.no_death_note()
+    rows.append(("3_complete_case", "7", 5))
+    pd.DataFrame([{"stage": s, "exit_raw": e, "n": n, "event_death": 0.0} for s, e, n in rows]).to_csv(
+        tmp_path / "music_outcome_audit.csv", index=False)
+    with pytest.raises(RuntimeError, match="unexpected exit codes"):
+        mod.no_death_note()
+
+
+def test_norm_sub_sup_escapes_bare_tildes_and_skips_code() -> None:
+    spec = importlib.util.spec_from_file_location("build_music_manuscript", ROOT / "scripts" / "build_music_manuscript.py")
+    b = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(b)
+    assert b._norm_sub_sup("about ~10% of Σₖ") == "about \\~10% of Σ~k~"
+    assert b._norm_sub_sup("Σ~k~ n~k~ (C~ext,k~)") == "Σ~k~ n~k~ (C~ext,k~)"  # intentional Pandoc subscripts kept
+    assert b._norm_sub_sup("`xₙ ~ y` and xₙ") == "`xₙ ~ y` and x~n~"  # code span untouched
+    assert b._norm_sub_sup("10⁻⁶") == "10^-6^"
+
+
+def test_physionet_reference_warns_when_inputs_missing(tmp_path: Path) -> None:
+    spec = importlib.util.spec_from_file_location("run_mimic4wdb_explore", ROOT / "scripts" / "run_mimic4wdb_explore.py")
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    (tmp_path / "results").mkdir()
+    with pytest.warns(UserWarning) as rec:
+        out = m._physionet_reference(tmp_path)
+    msgs = " ".join(str(w.message) for w in rec)
+    assert "physionet_subject_features.csv not found" in msgs and "physionet_refinement_univariate.csv not found" in msgs
+    assert out.empty

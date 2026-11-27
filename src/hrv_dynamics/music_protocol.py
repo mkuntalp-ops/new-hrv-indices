@@ -7,6 +7,7 @@ Column names and codes follow ``subject-info.csv`` / ``subject-info_codes.csv`` 
 
 from __future__ import annotations
 
+import re
 from pathlib import Path
 from typing import Any
 
@@ -52,6 +53,18 @@ _RAW_COVARIATE_COLS = {
     "Amiodarone (yes=1)": "amio_raw",
     "Pro-BNP (ng/L)": "ntprobnp",
 }
+
+
+# Frozen documents (protocols and post hoc definitions) are digested without the post-run Turkish log section that
+# may be appended later ("\n---\n\n## ... kaydı"). Single implementation shared by every runner that checks a digest.
+FROZEN_LOG_RE = re.compile(rb"\n---\n\n## [^\n]*kayd\xc4\xb1")
+
+
+def frozen_part(p: str | Path) -> bytes:
+    """Document bytes as frozen: everything before the appended post-run log section (whole file if absent)."""
+    b = Path(p).read_bytes()
+    m = FROZEN_LOG_RE.search(b)
+    return b if m is None else b[:m.start()]
 
 
 def _check_codes(s: pd.Series, allowed: set[float], name: str) -> None:

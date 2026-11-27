@@ -5,8 +5,8 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "hrv-dynamics"
 version = "0.1.0"
-description = "Reference implementation and synthetic/surrogate validation suite for dynamic HRV indices (PFC_asym, LH-PAC, OTIA, SBF, ERT)."
-readme = "docs/sentetik_dogrulama_raporu.md"
+description = "Dynamic heart rate variability indices (PFC, OTIA, LH-PAC, SBF, ERT), synthetic/surrogate validation, and cohort evaluation pipeline."
+readme = "README.md"
 requires-python = ">=3.11,<3.14"
 dependencies = [
     "numpy>=1.26",

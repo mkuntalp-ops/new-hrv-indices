@@ -2,10 +2,12 @@
 at each cohort stage, plus a reconstruction of the invalid first v2 run (blank exit read as missing).
 
 Aggregate output only: results/music_outcome_audit.csv, results/music_outcome_audit_reconciliation.csv.
-Usage: python scripts/music_outcome_audit.py
+Usage: python scripts/music_outcome_audit.py [--music-dir /path/to/music/1.0.1]
 """
 from __future__ import annotations
 
+import argparse
+import os
 from pathlib import Path
 
 import pandas as pd
@@ -17,10 +19,20 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def main() -> None:
-    man = pd.read_csv(ROOT / "data/derived/music/manifest.csv", dtype={"subject_id": str})
-    qc = pd.read_csv(ROOT / "data/derived/music/process/qc.csv", dtype={"subject_id": str})
-    subj = pd.read_csv(ROOT / "data/derived/music/process/subjects.csv", dtype={"subject_id": str})
-    raw = read_subject_outcomes(Path("/Volumes/KIOXIA/Datasets/music/1.0.1/subject-info.csv"))
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument("--music-dir", type=Path, default=Path(os.environ.get("MUSIC_DIR", "/Volumes/KIOXIA/Datasets/music/1.0.1")))
+    ap.add_argument("--manifest", type=Path, default=ROOT / "data/derived/music/manifest.csv")
+    ap.add_argument("--process-dir", type=Path, default=ROOT / "data/derived/music/process")
+    ap.add_argument("--results-dir", type=Path, default=ROOT / "results")
+    a = ap.parse_args()
+    out_audit = a.results_dir / "music_outcome_audit.csv"
+    out_rec = a.results_dir / "music_outcome_audit_reconciliation.csv"
+    if out_audit.exists() or out_rec.exists():
+        raise FileExistsError("outcome-audit outputs already exist; refusing to overwrite")
+    man = pd.read_csv(a.manifest, dtype={"subject_id": str})
+    qc = pd.read_csv(a.process_dir / "qc.csv", dtype={"subject_id": str})
+    subj = pd.read_csv(a.process_dir / "subjects.csv", dtype={"subject_id": str})
+    raw = read_subject_outcomes(a.music_dir / "subject-info.csv")
     raw = raw.assign(subject_id=raw[ID_COL].astype(str).str.strip(),
                      exit_raw=raw[EXIT_COL].fillna("blank").astype(str).str.strip(),
                      cause_raw=raw[CAUSE_COL].fillna("blank").astype(str).str.strip())
@@ -38,8 +50,9 @@ def main() -> None:
             event_cardiac=("event_cardiac", "sum")).reset_index()
         t.insert(0, "stage", st)
         rows.append(t)
+    a.results_dir.mkdir(parents=True, exist_ok=True)
     audit = pd.concat(rows, ignore_index=True)
-    audit.to_csv(ROOT / "results/music_outcome_audit.csv", index=False)
+    audit.to_csv(out_audit, index=False)
 
     rec = []
     for st, g in stages.items():
@@ -57,7 +70,7 @@ def main() -> None:
                 "death_or_tx": int(inv_cc.event_death_or_tx.sum()), "cardiac_deaths": int(inv_cc.event_cardiac.sum()),
                 "exit_blank_survivor": 0, "lost_to_followup": int((inv_cc.exit_raw == "1").sum()), "transplant": int((inv_cc.exit_raw == "2").sum())})
     r = pd.DataFrame(rec)
-    r.to_csv(ROOT / "results/music_outcome_audit_reconciliation.csv", index=False)
+    r.to_csv(out_rec, index=False)
     print(r.to_string(index=False))
     print(audit.to_string(index=False))
 

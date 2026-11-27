@@ -8,7 +8,7 @@ C4  Uno's C at tau = 1095 days on the saved OOF predictions (fixed-OOF paired bo
 Extra: reverse Kaplan-Meier median follow-up.
 
 Aggregate outputs: results/music_r1_*.csv and results/music_r1_summary.json (refuses to overwrite).
-Usage: python scripts/run_music_r1_sensitivity.py [--workers 8]
+Usage: python scripts/run_music_r1_sensitivity.py [--workers 8] [--music-dir /path/to/music/1.0.1]
 """
 from __future__ import annotations
 
@@ -16,6 +16,7 @@ import argparse
 import hashlib
 import importlib.util
 import json
+import os
 import sys
 import time
 from concurrent.futures import ProcessPoolExecutor
@@ -259,12 +260,14 @@ def reverse_km_median(t: np.ndarray, e: np.ndarray) -> float:
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--workers", type=int, default=8)
+    ap.add_argument("--music-dir", type=Path, default=Path(os.environ.get("MUSIC_DIR", "/Volumes/KIOXIA/Datasets/music/1.0.1")))
     a = ap.parse_args()
     res = ROOT / "results"
     out_json = res / "music_r1_summary.json"
     if out_json.exists():
         raise FileExistsError(f"{out_json} exists; refusing to overwrite")
     sens = _load("run_music_alpha_sensitivity")
+    frozen = sens.check_frozen_definition(DEFINITION, ROOT / "docs/frozen/music_r1_ek_analizler_tanim.sha256")
     man_p = ROOT / "data/derived/music/manifest.csv"
     pdir = ROOT / "data/derived/music/process"
     digests = {"manifest.csv": sens._check_digest(man_p, man_p.parent / "manifest.sha256")}
@@ -278,7 +281,7 @@ def main() -> None:
     man = pd.read_csv(man_p, dtype={"subject_id": str})
     qc = pd.read_csv(pdir / "qc.csv", dtype={"subject_id": str})
     subj = pd.read_csv(pdir / "subjects.csv", dtype={"subject_id": str})
-    cc, covs = sens.complete_case_cohort(man, qc, subj, read_subject_outcomes(Path("/Volumes/KIOXIA/Datasets/music/1.0.1/subject-info.csv")))
+    cc, covs = sens.complete_case_cohort(man, qc, subj, read_subject_outcomes(a.music_dir / "subject-info.csv"))
     sub, sets = feature_sets(cc, covs)
     saved = {"v2_pfc": pd.read_csv(res / "music_primary.csv"), "v3_otia": pd.read_csv(res / "music_v3_primary.csv")}
     t0 = time.time()
@@ -314,7 +317,7 @@ def main() -> None:
     t = sub[ana.TIME_COL].to_numpy(float)
     e = sub[ana.PRIMARY_EVENT].to_numpy(bool)
     fu = {"n": int(len(sub)), "observed_median_days": float(np.median(t)), "reverse_km_median_days": reverse_km_median(t, e)}
-    summary = {"definition": str(DEFINITION.relative_to(ROOT)), "definition_sha256": _sha256(DEFINITION),
+    summary = {"definition": str(DEFINITION.relative_to(ROOT)), "definition_sha256": frozen,
                "type": "post hoc descriptive sensitivity analyses (reviewer R1)", "n": int(len(sub)),
                "n_events": int(e.sum()), "c1": s1.to_dict("records"), "c2": s2.to_dict("records"),
                "c3": s3.to_dict("records"), "c4": s4.to_dict("records"), "followup": fu,

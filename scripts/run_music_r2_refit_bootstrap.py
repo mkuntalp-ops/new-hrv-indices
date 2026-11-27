@@ -8,7 +8,7 @@ Differences from R1 C3 (scripts/run_music_r1_sensitivity.py, left unchanged):
   * Monte Carlo order-statistic bounds for the percentile endpoints;
   * the grouped splitter run once on the original cohort beside the saved primary results.
 
-Usage: python scripts/run_music_r2_refit_bootstrap.py [--workers 8]
+Usage: python scripts/run_music_r2_refit_bootstrap.py [--workers 8] [--music-dir /path/to/music/1.0.1]
 """
 from __future__ import annotations
 
@@ -16,6 +16,7 @@ import argparse
 import hashlib
 import importlib.util
 import json
+import os
 import sys
 import time
 from concurrent.futures import ProcessPoolExecutor
@@ -27,7 +28,7 @@ from scipy import stats as st
 from sklearn.model_selection import StratifiedGroupKFold
 
 from hrv_dynamics import music_analysis as ana
-from hrv_dynamics.music_protocol import read_subject_outcomes
+from hrv_dynamics.music_protocol import frozen_part, read_subject_outcomes
 from hrv_dynamics.stats import harrell_c_index
 from hrv_dynamics.survival import DEFAULT_ALPHAS, _make_preproc, cox_partial_loglik, fit_cox_ridge
 
@@ -186,13 +187,14 @@ def grouped_on_original(sub: pd.DataFrame, sets: dict[str, list[str]], saved: di
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--workers", type=int, default=8)
+    ap.add_argument("--music-dir", type=Path, default=Path(os.environ.get("MUSIC_DIR", "/Volumes/KIOXIA/Datasets/music/1.0.1")))
     a = ap.parse_args()
     res = ROOT / "results"
     out_json = res / "music_r2_c3b_summary.json"
     if out_json.exists():
         raise FileExistsError(f"{out_json} exists; refusing to overwrite")
     frozen = (ROOT / "docs/frozen/music_r2_yeniden_egitimli_bootstrap_tanim.sha256").read_text().split()[0]
-    if _sha256(DEFINITION) != frozen:
+    if hashlib.sha256(frozen_part(DEFINITION)).hexdigest() != frozen:
         raise RuntimeError("definition differs from its frozen digest")
     sens = _load("run_music_alpha_sensitivity")
     r1 = _load("run_music_r1_sensitivity")
@@ -204,7 +206,7 @@ def main() -> None:
     man = pd.read_csv(man_p, dtype={"subject_id": str})
     qc = pd.read_csv(pdir / "qc.csv", dtype={"subject_id": str})
     subj = pd.read_csv(pdir / "subjects.csv", dtype={"subject_id": str})
-    cc, covs = sens.complete_case_cohort(man, qc, subj, read_subject_outcomes(Path("/Volumes/KIOXIA/Datasets/music/1.0.1/subject-info.csv")))
+    cc, covs = sens.complete_case_cohort(man, qc, subj, read_subject_outcomes(a.music_dir / "subject-info.csv"))
     sub, sets = r1.feature_sets(cc, covs)
     if len(sub) != 508 or int(sub[ana.PRIMARY_EVENT].sum()) != 116:
         raise RuntimeError("cohort differs from the analysis cohort (508, 116 deaths)")

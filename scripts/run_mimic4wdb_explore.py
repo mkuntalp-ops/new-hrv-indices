@@ -24,6 +24,7 @@ import os
 import platform
 import sys
 import time
+import warnings
 from concurrent.futures import ProcessPoolExecutor, as_completed
 from pathlib import Path
 
@@ -190,6 +191,11 @@ def _physionet_reference(root: Path) -> pd.DataFrame:
     """Development-cohort medians (PhysioNet) for side-by-side description (plan 7.2)."""
     rows = []
     feat = root / "results" / "physionet_subject_features.csv"
+    uni = root / "results" / "physionet_refinement_univariate.csv"
+    for f in (feat, uni):
+        if not f.exists():  # physionet_* files are local outputs of scripts/run_physionet_pilot.py, not tracked in Git
+            warnings.warn(f"{f.name} not found: PhysioNet reference rows omitted from descriptives "
+                          "(run scripts/run_physionet_pilot.py first to include them)", stacklevel=2)
     if feat.exists():
         f = pd.read_csv(feat)
         for (ds, grp), g in f.groupby(["dataset", "group"]):
@@ -197,7 +203,6 @@ def _physionet_reference(root: Path) -> pd.DataFrame:
                 rows.append({"cohort": f"physionet_{ds}_{grp} (all-window median view)", "metric": c,
                              "n": int(g[c].notna().sum()), "median": g[c].median(),
                              "q1": g[c].quantile(0.25), "q3": g[c].quantile(0.75)})
-    uni = root / "results" / "physionet_refinement_univariate.csv"
     if uni.exists():
         u = pd.read_csv(uni)
         u = u[(u.metric == "pfc_rms_multi") & (u.window_view == "Step3_All12_Median")]
