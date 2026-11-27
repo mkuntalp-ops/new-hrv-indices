@@ -27,7 +27,7 @@ Makale İngilizce, IMRaD ve TRIPOD+AI yönelimli; henüz hedef dergi yok. Günce
 - **Git:**
   - Depo yerel `main`, uzak depo `origin` = `github.com/mkuntalp-ops/new-hrv-indices` (**private**, `origin/main` = `d888513`).
   - Yerel `main` üst commit'leri: `a7825e8` (v0.6 paketi, R3 analizleri ve yeniden üretim araçları), `81afe79` (veri erişimi ifadesinin MUSIC'e daraltılması) ve bunun üzerindeki M1–M3 metin/kaynakça açıklamaları commit'i (`HEAD`, G19; hiçbiri push edilmedi).
-  - Çalışma ağacı temiz; yeni bir talimat olmadan push veya yeni commit yapılmayacak.
+  - G19 commit'i `3c05a61`. G20 düzeltmeleri (§1, §4.1 ve yeniden derlenen makale) bunun üzerinde commit edildi; hiçbiri push edilmedi. Yeni bir talimat olmadan push yapılmayacak.
 - **Testler:** `.venv/bin/python -m pytest -q` → 95 passed (2026-11-27, Python 3.12.13).
 - **Kod incelemesi düzeltmeleri (2026-11-27):** iki önemli ve yedi küçük bulgu düzeltildi (G17, G18). Makale paketinde tek görünür değişiklik S18'deki bir hücrenin biçimi (`1` → `1.000`); v0.6 yeniden derlendi.
 - **Yeniden üretim (2026-11-27):** Değiştirilmiş `reproduce_music.sh` ham veriden uçtan uca çalıştı (42 dk, exit 0). Sayısal fark yok; makale tabloları ve şekiller birebir aynı (`results/music_v06_regeneration_comparison.csv`; düzeltilmiş karşılaştırma betiğiyle tekrar: `results/music_v06_regeneration_comparison_fixed.csv`; ayrıntı `submission_record_v0.6.md`).
@@ -147,4 +147,5 @@ Betikler var olan çıktıların üzerine yazmayı reddeder. Tam yeniden üretim
 - Yerel `main` commit'leri: `a7825e8` ve ardından `81afe79` (push edilmedi; `origin/main` = `d888513`).
 - `physionet_*` geçmiş kararı: seçenek (c), `81afe79` olarak commit edildi. Dosyalar açık PhysioNet veritabanlarından (ODC-By v1.0); makaledeki veri erişimi cümlesi MUSIC'e daraltıldı, README'ye not eklendi; geçmiş yeniden yazılmadı.
 - IEEE hakem simülasyonu sonrası M1–M3 metin/kaynakça açıklamaları (geliştirme kohortu tanımı, karşılaştırıcı metrik parametreleri ve 6 doğrulanmış kaynak, pencere kırpma/süre ayrıntısı, MUSIC Risk Skoru gerekçesi, `α = 100` ve Tablo 5/Tablo 1 bağlantısı) ve m3 sürüm kaydı düzeltmeleri uygulandı ve `81afe79` üzerine yerel `main` dalına commit edildi (`gonderim_kontrolu_v0.6.md` G19; push edilmedi).
+- G20 (`3c05a61` üzerine commit edildi, push edilmedi): G19 metni kodla ve sonuçlarla kontrol edildi. §4.1'deki "bütün katlarda α = 100" ifadesi yanlıştı (M0 ve M0 + indekste iki katta α = 10); §1'deki geliştirme verisi cümlesi q değerleriyle yeniden yazıldı. Makale yeniden derlendi; ayrıntı `gonderim_kontrolu_v0.6.md` G20.
 - Public yapmadan önce açık: MIMIC keşif sonuçlarında 1–10 arası küçük sayımlar var (`mimic4wdb_explore_flow.csv`, `mimic4wdb_explore_hr_agreement.csv`); PhysioNet/MIMIC yayın kurallarına göre kontrol edilmeli.
