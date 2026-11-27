@@ -68,4 +68,5 @@ To compare a regenerated `results/` directory against the archived `results/` di
 ## Data protection and licensing
 
 - Raw waveforms, patient-level derived tables (`data/`), and out-of-fold predictions are excluded via `.gitignore` and are not distributed in this repository.
+- Record-level development outputs (`results/physionet_*` feature, QC and surrogate tables) are local outputs of `scripts/run_physionet_pilot.py` and are no longer tracked, but earlier commits contain them. They derive only from the open-access PhysioNet databases chf2db, nsr2db and fantasia (Open Data Commons Attribution License v1.0; Goldberger et al., Circulation 2000, doi:10.1161/01.CIR.101.23.e215); record names are those published by PhysioNet. No MUSIC or MIMIC-IV patient-level data are in the repository or its history (every data file in every commit checked on 2026-11-27).
 - No open-source license has been assigned to this repository yet; all rights are reserved unless a license file is explicitly added by the authors.

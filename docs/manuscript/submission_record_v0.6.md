@@ -112,10 +112,10 @@ Each digest covers the text frozen at the recorded time. The appended log sectio
 
 | File | SHA-256 |
 |---|---|
-| `docs/manuscript/music_manuscript_draft_v0.6.md` | `d04dd1076b14b2091fa79ab1655421b0d76fde694ae643b90678604c16e16f13` |
-| `docs/manuscript/music_manuscript_combined_v0.6.md` | `49723ce65b882ae254e1af158f0822e46132b3ab549c7fddca6e47c348523123` |
-| `docs/manuscript/music_manuscript_draft_v0.6.docx` | `c5717359a2312c722e82dfa8fd19438de2202ca84b881891b70c843f4324d111` |
-| `docs/manuscript/music_manuscript_draft_v0.6.pdf` | `3171eaf228efbe991c0cf42c03f92358540c10fa3a13106020530f3492358cf8` |
+| `docs/manuscript/music_manuscript_draft_v0.6.md` | `ccc4f23abb344d7a8bc34459c88395db775a04ad82d0782e82e476ab352474d7` |
+| `docs/manuscript/music_manuscript_combined_v0.6.md` | `09c9940abb8621f349a85ed4e21426fe701fcd092063c39bd49d38350670140f` |
+| `docs/manuscript/music_manuscript_draft_v0.6.docx` | `51d6eee82f6264419e87815f9c73b2a46da39278b748965a764da389e73d0257` |
+| `docs/manuscript/music_manuscript_draft_v0.6.pdf` | `86238070ac0ad4073d7a274ead33dd4872c64c866751f701b3b56c3791b597cb` |
 | `docs/manuscript/music_manuscript_tables.md` | `ec6bbbb5be7c926333e4631f671d64e04959d5573b2d9e76244cbc1a58afb953` |
 | `docs/manuscript/tripod_ai_checklist_music.md` | `3a79f5a62d5e71ff5a8693e5c1ab9f67c278f31106881acd8603082838d25359` |
 | `docs/manuscript/figures/fig1_synthetic_controls.png` | `032d7415c466c12080603c1272879916d89edb99c33cf6c3e8dc94070b0c4c93` |
@@ -128,7 +128,9 @@ Each digest covers the text frozen at the recorded time. The appended log sectio
 | `results/music_v06_regeneration_comparison.csv` | `a76c234382f5953084f0022e46b2904191e9d92db7c2cc8284727671c8721529` |
 | `results/music_v06_regeneration_comparison_fixed.csv` | `22897391e08ffca9b1bb929883f76b9c7e4e14d85dac03cb78130bdd1a76c3de` |
 | `scripts/compare_music_regeneration.py` | `07ccca911ca87b7711e8c6c6b02f59c09090f3bdf39dde4634d28fe8777bda9b` |
-| `README.md` | `ff7d1823d24496077c2ff22d0195fff177c929f00e126c706c2b1fb25de124d7` |
+| `README.md` | `0193099da673956442eca64ff0996d32f297d0a4035a1d719afdf4de2f1d4628` |
 
 Rebuilding twice gives identical tables, figures and combined markdown, while DOCX and PDF bytes include build timestamps;
-the DOCX and PDF digests above are those of the 2026-11-27 rebuild after the code-review fixes.
+the DOCX and PDF digests above are those of the 2026-11-27 rebuild after the data-availability edit below.
+
+Data-availability edit (2026-11-27, after commit `a7825e8`): the sentence on posted data was narrowed to MUSIC, and it now states that the repository history holds record-level HRV feature tables from the development work, derived from the open-access PhysioNet databases chf2db, nsr2db and fantasia (licence read from their PhysioNet pages on 2026-11-27: Open Data Commons Attribution License v1.0, open access, no DUA). A scan of every data file in every commit found identifier columns only in these five `results/physionet_*` files; no MUSIC or MIMIC-IV patient-level file. History was therefore not rewritten. Only that paragraph changed in the combined markdown and DOCX text. Previous digests: draft md `d04dd107…`, combined `49723ce6…`, DOCX `c5717359…`, PDF `3171eaf2…`, README `ff7d1823…`.

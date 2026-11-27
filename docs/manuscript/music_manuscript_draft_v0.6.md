@@ -438,7 +438,7 @@ In this selected MUSIC cohort, adding PFC or OTIA to a prespecified clinical and
 
 ## Data and code availability
 
-MUSIC is available from PhysioNet (doi:10.13026/z3m7-rf58). [Repository link to be added: code, frozen protocols and post hoc definitions with SHA-256 digests, dated deviation logs, environment lockfile, the regeneration script and aggregate results. Patient-level derived tables and out-of-fold predictions will not be posted.]
+MUSIC is available from PhysioNet (doi:10.13026/z3m7-rf58). [Repository link to be added: code, frozen protocols and post hoc definitions with SHA-256 digests, dated deviation logs, environment lockfile, the regeneration script and aggregate results. No patient-level MUSIC data (derived tables or out-of-fold predictions) will be posted. The repository history also contains record-level HRV feature tables from the earlier development work, computed from three open-access PhysioNet databases (chf2db, nsr2db and fantasia; Open Data Commons Attribution License v1.0) [Goldberger 2000].]
 
 ## Funding, competing interests, author contributions
 

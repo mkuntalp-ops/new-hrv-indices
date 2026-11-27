@@ -143,3 +143,9 @@ Betikler var olan çıktıların üzerine yazmayı reddeder. Tam yeniden üretim
 1. `git status` ile durumu doğrula.
 2. Commit kararı kullanıcıda ("şimdilik kalsın"). Sormadan commit etme; `data/` ve hakem docx dosyaları commit'e girmez.
 3. Kullanıcı yeni bir şey istemedikçe yeni analiz başlatma. Proje negatif sonuçla tamamlanma aşamasında; kalan işler büyük ölçüde yazar bilgileri ve yayın kararları.
+
+## Güncelleme 2026-11-27
+
+- Commit `a7825e8` (yerel `main`, push edilmedi).
+- `physionet_*` geçmiş kararı: seçenek (c). Dosyalar açık PhysioNet veritabanlarından (ODC-By v1.0); makaledeki veri erişimi cümlesi MUSIC'e daraltıldı, README'ye not eklendi; geçmiş yeniden yazılmadı. Bu düzenleme commit edilmedi.
+- Public yapmadan önce açık: MIMIC keşif sonuçlarında 1–10 arası küçük sayımlar var (`mimic4wdb_explore_flow.csv`, `mimic4wdb_explore_hr_agreement.csv`); PhysioNet/MIMIC yayın kurallarına göre kontrol edilmeli.
