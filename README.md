@@ -30,7 +30,7 @@ python3.12 -m venv .venv
 .venv/bin/pip install --no-deps -e .
 ```
 
-Building the manuscript `.docx` and `.pdf` additionally requires `pandoc` (tested with 3.11) and `tectonic` (tested with 0.17.0) on `PATH`.
+Building the manuscript `.docx` and `.pdf` additionally requires `pandoc` (tested with 3.11) and `tectonic` (tested with 0.17.0) on `PATH`. The PDF uses the STIXGeneral and Menlo fonts, which ship with macOS; on other systems install them or pass `--no-pdf` to `scripts/build_music_manuscript.py`.
 
 ## Running tests
 

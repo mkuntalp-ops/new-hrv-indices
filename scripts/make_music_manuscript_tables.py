@@ -443,7 +443,7 @@ def main() -> None:
              "(1,000 resamples) on fixed OOF predictions; multiple-imputation rows pooled with Rubin's rules. "
              "The CIs do not include model-refitting variability.", "", md(t2), "",
              "## Table 5. Descriptive association (Cox model adjusted for M0 covariates)", "",
-             "HR per SD of the log-transformed index; Wald CI and subject-level percentile bootstrap CI (2,000 resamples).",
+             "HR per SD of the log-transformed index; Wald CI and subject-level percentile bootstrap CI (2,000 resamples). The SD used for scaling was computed once in the 508-patient analysis cohort and kept fixed in all bootstrap resamples.",
              "", md(t4), "",
              "## Supplementary Table S1. Post hoc sensitivity analysis: extended ridge penalty grid", "", md(ts), "",
              "## Supplementary Table S2. Recomputation from saved OOF predictions using a separate implementation", "",

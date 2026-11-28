@@ -156,7 +156,12 @@ def _hier(df: pd.DataFrame, event: str, covs: list[str], n_boot: int,
 
 def descriptive_hr(df: pd.DataFrame, covs: list[str], n_boot: int, focus: str = FOCUS) -> pd.DataFrame:
     """v2 section 9 / v3 section 7: log(focus) per SD adjusted for M0 (clinical + linear HRV);
-    Wald + bootstrap CI."""
+    Wald + bootstrap CI.
+
+    The log transform requires focus > 0 for every patient; a ValueError is raised otherwise.
+    In MUSIC every patient median was positive (smallest OTIA 0.0037 bit), but OTIA can be
+    exactly 0 (forward and reversed transition distributions equal), so reuse in another cohort
+    needs a prespecified rule for zero values."""
     if (df[focus] <= 0).any():
         raise ValueError(f"{focus} must be > 0 for the log transform")
     log_focus = f"log_{focus}"

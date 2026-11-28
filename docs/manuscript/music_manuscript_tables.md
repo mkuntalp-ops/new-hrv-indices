@@ -76,7 +76,7 @@ Ridge Cox models, nested 5-fold cross-validation (outer folds stratified on the 
 
 ## Table 5. Descriptive association (Cox model adjusted for M0 covariates)
 
-HR per SD of the log-transformed index; Wald CI and subject-level percentile bootstrap CI (2,000 resamples).
+HR per SD of the log-transformed index; Wald CI and subject-level percentile bootstrap CI (2,000 resamples). The SD used for scaling was computed once in the 508-patient analysis cohort and kept fixed in all bootstrap resamples.
 
 | Index | HR per SD of log(index) | Wald 95% CI | Bootstrap 95% CI | Schoenfeld p (term) | Schoenfeld p (global) |
 |---|---|---|---|---|---|

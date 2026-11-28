@@ -7,7 +7,7 @@
 
 ## Abstract
 
-**Background.** Two time-irreversibility indices derived from RR series have been proposed: Poincaré flow curl (PFC) and a tie-aware ordinal transition irreversibility asymmetry (OTIA). In exploratory comparisons in open development data, OTIA differed between recordings from patients with heart failure (HF) and controls, and PFC did so only in post hoc selected low-heart-rate windows. Whether either adds prognostic discrimination to established clinical and HRV predictors is unknown.
+**Background.** Two time-irreversibility indices derived from RR series have been proposed: Poincaré flow curl (PFC) and a tie-aware ordinal transition irreversibility asymmetry (OTIA). In exploratory comparisons in open development data, OTIA differed between recordings from patients with heart failure (HF) and controls across 24-h windows but not in post hoc selected low-heart-rate windows, and PFC did so only in those low-heart-rate windows. Whether either adds prognostic discrimination to established clinical and HRV predictors is unknown.
 
 **Methods.** We studied ambulatory patients with chronic HF in sinus rhythm (NYHA II–III) from the open MUSIC cohort. Both indices were computed from clean 15-min windows recorded between 00:00 and 06:00. Signal processing and feature extraction were performed blind to outcomes. The PFC protocol was frozen before the data were downloaded; one outcome-coding error was corrected afterwards and is disclosed. The OTIA protocol was frozen after the PFC results were known, but before any association between OTIA and outcome had been examined. The primary outcome was all-cause death. Ridge Cox models were evaluated by nested 5-fold cross-validation. For each index, the prespecified criterion was a lower 95% confidence limit of the difference in Harrell's C (ΔC) above zero when the index was added to a model with 11 clinical covariates, 4 linear and 7 nonlinear HRV indices (M1). Post hoc analyses addressed measurement validity, split sensitivity and model-refitting uncertainty.
 
@@ -33,9 +33,9 @@ At typical Holter sampling rates, equal successive RR values ("ties") are common
 
 We developed two indices:
 - **PFC** compares the curl of the forward and time-reversed displacement fields in a standardised Poincaré embedding.
-- **OTIA** is a Jensen–Shannon divergence between forward ordinal transitions and their time-reversed conjugates on an alphabet that encodes ties. It is an incremental modification of existing ordinal irreversibility measures, in particular TiROP [Martínez 2018].
+- **OTIA** is a Jensen–Shannon divergence between forward ordinal transitions and their time-reversed conjugates on an alphabet that encodes ties. It is an incremental combination of existing elements: transitions between successive ordinal patterns, as in ordinal partition transition networks [McCullough 2015]; an alphabet in which equal values form patterns of their own [Bian 2012]; and a Jensen–Shannon comparison of forward and time-reversed ordinal statistics, as in TiROP [Martínez 2018].
 
-Both indices were specified before accessing MUSIC using synthetic benchmarks and exploratory comparisons in three open-access PhysioNet databases, distributed under the Open Data Commons Attribution License v1.0 [Goldberger 2000]. We used their published beat-annotation files (RR intervals; no ECG waveforms were processed): 54 healthy and 29 HF 24-h Holter recordings with 128 Hz annotation resolution in `nsr2db` and `chf2db`, and 20 young and 20 older supine recordings with 250 Hz resolution in `fantasia` (118 recordings passing quality control). In those exploratory comparisons (Benjamini–Hochberg false-discovery-rate adjustment across the 10 candidate metrics within each window selection and comparison; repository file `results/physionet_refinement_univariate.csv`), OTIA was lower in HF than in healthy recordings when the clean windows across the 24 h were used (q = 0.017), and lower in older than in young recordings when the three lowest-heart-rate windows were used (q = 0.022). PFC (`pfc_rms_multi`) separated HF from healthy recordings clearly only in the three lowest-heart-rate (quiescent) windows (q < 0.001, compared with q = 0.067 across the 24 h). This window selection was post hoc and exploratory, and it motivated testing fixed nocturnal windows in an independent HF cohort.
+Both indices were specified before accessing MUSIC using synthetic benchmarks and exploratory comparisons in three open-access PhysioNet databases, distributed under the Open Data Commons Attribution License v1.0 [Goldberger 2000]. We used their published beat-annotation files (RR intervals; no ECG waveforms were processed): 54 healthy and 29 HF 24-h Holter recordings with 128 Hz annotation resolution in `nsr2db` and `chf2db`, and 20 young and 20 older supine recordings with 250 Hz resolution in `fantasia` (118 recordings passing quality control). In those exploratory comparisons (Benjamini–Hochberg false-discovery-rate adjustment across the 10 candidate metrics within each window selection and comparison; repository file `results/physionet_refinement_univariate.csv`), Two window selections were compared: up to 12 clean windows across the 24 h, and the three lowest-heart-rate windows among those with an absolute linear RR trend of at most 15 ms/min (all windows were ranked if fewer than three met this limit). OTIA was lower in HF than in healthy recordings across the 24 h (q = 0.017) but not in the low-heart-rate windows (q = 0.53), and lower in older than in young recordings in the low-heart-rate windows (q = 0.022; q = 0.053 across the 24 h). PFC (`pfc_rms_multi`) separated HF from healthy recordings in the low-heart-rate windows (q < 0.001) but not clearly across the 24 h (q = 0.067), and did not separate older from young recordings in either selection (q = 0.17). The low-heart-rate selection was post hoc and exploratory. These mixed results motivated testing fixed nocturnal windows in an independent HF cohort.
 
 We asked whether PFC and OTIA, computed from nocturnal Holter recordings, improve the discrimination of all-cause death beyond clinical covariates and established linear and nonlinear HRV indices. The question concerns discrimination only. We did not aim to develop a model for absolute risk prediction or clinical use.
 
@@ -91,7 +91,7 @@ The target population is therefore patients with chronic HF in sinus rhythm, wit
 
 The mapping from the raw exit and cause codes to event indicators is shown at each cohort stage in Supplementary Table S3.
 
-Median follow-up in the analysis cohort was 1,839 days observed and 1,875 days by reverse Kaplan–Meier [source: results/music_r1_summary.json]. Both are longer than the 44-month median follow-up reported in 2008 for the MUSIC sinus-rhythm cohort [Cygankiewicz 2008] and in 2009 for all 992 patients [Vázquez 2009]. The reason for this difference is unknown: neither report's abstract nor the dataset documentation explains it. The earlier analyses may have used a different data cut or definition of follow-up; we did not examine this further.
+Median follow-up in the analysis cohort was 1,839 days observed and 1,875 days by reverse Kaplan–Meier [source: results/music_r1_summary.json]. Both are longer than the 44-month median follow-up reported in 2008 for the MUSIC sinus-rhythm cohort [Cygankiewicz 2008] and in 2009 for all 992 patients [Vázquez 2009]. The reason for this difference is unknown: neither report's abstract nor the dataset documentation explains it. The earlier analyses may have used a different data cut or definition of follow-up; we did not examine this further. Event counts also differ slightly: the PhysioNet distribution (version 1.0.1) contains 266 deaths among the 992 patients, 205 of them cardiac (Table 2; Supplementary Table S3), whereas the risk-score report gives 267 and 213 [Vázquez 2009]. The source of this difference is not documented.
 
 ### 2.5 ECG processing and index definitions
 
@@ -454,20 +454,21 @@ The bibliographic record of each reference was verified at DOI level (Crossref/P
 9. Karmakar CK, et al. Complex Correlation Measure: a novel descriptor for Poincaré plot. BioMed Eng OnLine. 2009;8:17. doi:10.1186/1475-925X-8-17
 10. Martínez JH, et al. Detection of time reversibility in time series by ordinal patterns analysis. Chaos. 2018. doi:10.1063/1.5055855
 11. Martín-Yebra A, et al. The MUSIC database: sudden cardiac death in heart failure patients. Computing in Cardiology. 2024. doi:10.22489/CinC.2024.355
-12. MUSIC (Sudden Cardiac Death in Chronic Heart Failure), version 1.0.1. PhysioNet. doi:10.13026/z3m7-rf58
-13. Peng CK, et al. Quantification of scaling exponents and crossover phenomena in nonstationary heartbeat time series. Chaos. 1995;5(1):82–87. doi:10.1063/1.166141
-14. Porta A, et al. Assessment of cardiovascular regulation through irreversibility analysis of heart period variability. Phil Trans R Soc A. 2009. doi:10.1098/rsta.2008.0265
-15. Richman JS, Moorman JR. Physiological time-series analysis using approximate entropy and sample entropy. Am J Physiol Heart Circ Physiol. 2000;278(6):H2039–H2049. doi:10.1152/ajpheart.2000.278.6.H2039
-16. Schreiber T, Schmitz A. Improved surrogate data for nonlinearity tests. Phys Rev Lett. 1996;77:635. doi:10.1103/PhysRevLett.77.635
-17. Shao S, et al. Obstructive sleep apnea recognition based on multi-bands spectral entropy analysis of short-time heart rate variability. Entropy. 2019;21(8):812. doi:10.3390/e21080812
-18. Shrout PE, Fleiss JL. Intraclass correlations: uses in assessing rater reliability. Psychol Bull. 1979. doi:10.1037/0033-2909.86.2.420
-19. Uno H, et al. On the C-statistics for evaluating overall adequacy of risk prediction procedures with censored survival data. Stat Med. 2011. doi:10.1002/sim.4154
-20. Vázquez R, et al. The MUSIC Risk score: a simple method for predicting mortality in ambulatory patients with chronic heart failure. Eur Heart J. 2009;30(9):1088–1096. doi:10.1093/eurheartj/ehp032
-21. Verweij PJM, van Houwelingen HC. Cross-validation in survival analysis. Stat Med. 1993. doi:10.1002/sim.4780122407
-22. Voss A, et al. Short-term vs. long-term heart rate variability in ischemic cardiomyopathy risk stratification. Front Physiol. 2013;4:364. doi:10.3389/fphys.2013.00364
-23. Yao W, et al. Equal heartbeat intervals and their effects on the nonlinearity of permutation-based time irreversibility. Phys Lett A. 2019. doi:10.1016/j.physleta.2019.03.002
-24. Zanin M, et al. Assessing time series reversibility through permutation patterns. Entropy. 2018. doi:10.3390/e20090665
-25. Zanin M, Papo D. Algorithmic approaches for assessing irreversibility in time series: review and comparison. Entropy. 2021. doi:10.3390/e23111474
+12. McCullough M, et al. Time lagged ordinal partition networks for capturing dynamics of continuous dynamical systems. Chaos. 2015;25:053101. doi:10.1063/1.4919075
+13. MUSIC (Sudden Cardiac Death in Chronic Heart Failure), version 1.0.1. PhysioNet. doi:10.13026/z3m7-rf58
+14. Peng CK, et al. Quantification of scaling exponents and crossover phenomena in nonstationary heartbeat time series. Chaos. 1995;5(1):82–87. doi:10.1063/1.166141
+15. Porta A, et al. Assessment of cardiovascular regulation through irreversibility analysis of heart period variability. Phil Trans R Soc A. 2009. doi:10.1098/rsta.2008.0265
+16. Richman JS, Moorman JR. Physiological time-series analysis using approximate entropy and sample entropy. Am J Physiol Heart Circ Physiol. 2000;278(6):H2039–H2049. doi:10.1152/ajpheart.2000.278.6.H2039
+17. Schreiber T, Schmitz A. Improved surrogate data for nonlinearity tests. Phys Rev Lett. 1996;77:635. doi:10.1103/PhysRevLett.77.635
+18. Shao S, et al. Obstructive sleep apnea recognition based on multi-bands spectral entropy analysis of short-time heart rate variability. Entropy. 2019;21(8):812. doi:10.3390/e21080812
+19. Shrout PE, Fleiss JL. Intraclass correlations: uses in assessing rater reliability. Psychol Bull. 1979. doi:10.1037/0033-2909.86.2.420
+20. Uno H, et al. On the C-statistics for evaluating overall adequacy of risk prediction procedures with censored survival data. Stat Med. 2011. doi:10.1002/sim.4154
+21. Vázquez R, et al. The MUSIC Risk score: a simple method for predicting mortality in ambulatory patients with chronic heart failure. Eur Heart J. 2009;30(9):1088–1096. doi:10.1093/eurheartj/ehp032
+22. Verweij PJM, van Houwelingen HC. Cross-validation in survival analysis. Stat Med. 1993. doi:10.1002/sim.4780122407
+23. Voss A, et al. Short-term vs. long-term heart rate variability in ischemic cardiomyopathy risk stratification. Front Physiol. 2013;4:364. doi:10.3389/fphys.2013.00364
+24. Yao W, et al. Equal heartbeat intervals and their effects on the nonlinearity of permutation-based time irreversibility. Phys Lett A. 2019. doi:10.1016/j.physleta.2019.03.002
+25. Zanin M, et al. Assessing time series reversibility through permutation patterns. Entropy. 2018. doi:10.3390/e20090665
+26. Zanin M, Papo D. Algorithmic approaches for assessing irreversibility in time series: review and comparison. Entropy. 2021. doi:10.3390/e23111474
 
 ## Figures
 
@@ -555,7 +556,7 @@ Ridge Cox models, nested 5-fold cross-validation (outer folds stratified on the 
 
 ### Table 5. Descriptive association (Cox model adjusted for M0 covariates)
 
-HR per SD of the log-transformed index; Wald CI and subject-level percentile bootstrap CI (2,000 resamples).
+HR per SD of the log-transformed index; Wald CI and subject-level percentile bootstrap CI (2,000 resamples). The SD used for scaling was computed once in the 508-patient analysis cohort and kept fixed in all bootstrap resamples.
 
 | Index | HR per SD of log(index) | Wald 95% CI | Bootstrap 95% CI | Schoenfeld p (term) | Schoenfeld p (global) |
 |-------|-----------------------|------------|----------------|-------------------|---------------------|
