@@ -6,11 +6,11 @@ statement that the submission is complete (open items: `docs/manuscript/gonderim
 
 ## Code version
 
-- Repository: `mkuntalp-ops/new-hrv-indices` (private at the time of recording; `origin/main` at `d888513`, not pushed; public link to be added).
+- Repository: `mkuntalp-ops/new-hrv-indices` (private; commits `a7825e8` to `acb7bf0` pushed to `origin/main` on 2026-11-28, so `a9b7ba3` is on the remote; this push-status update is a later commit; public link to be added).
 - Local `main` parent commits: `a7825e86e70a50b5491e5c1c12af19745c5a9003` (`a7825e8`, v0.6 package, R3 analyses and reproducibility tooling) and `81afe7900b9db8229a07af515a054d490e715f2a` (`81afe79`, data-availability narrowing, 2026-11-27).
 - `3c05a611aba5ae3a1322436f528802ab366c731e` (`3c05a61`, on top of `81afe79`): commits the M1–M3 manuscript text/reference clarifications (`docs/manuscript/music_manuscript_draft_v0.6.md`, `docs/music_kaynakca_dogrulama.md`), the rebuilt v0.6 manuscript files and the updated tracking records (`submission_record_v0.6.md`, `gonderim_kontrolu_v0.6.md`, `HANDOFF.md`) (G19; no code, protocol, table-generation script or result file differs from `81afe79`).
-- `9fd1e3f` (G20, on top of `3c05a61`, 2026-11-27): the §1 and §4.1 corrections below, the rebuilt manuscript files and these records (not pushed).
-- `a9b7ba358d922d41ae8309bb2da2418d93f3bd89` (`a9b7ba3`, G21, on top of `9fd1e3f`, 2026-11-28): Figure 2 caption sentence below, rebuilt manuscript files and these records (not pushed). **The submitted manuscript files are those of this commit;** their digests are in the table below.
+- `9fd1e3f` (G20, on top of `3c05a61`, 2026-11-27): the §1 and §4.1 corrections below, the rebuilt manuscript files and these records.
+- `a9b7ba358d922d41ae8309bb2da2418d93f3bd89` (`a9b7ba3`, G21, on top of `9fd1e3f`, 2026-11-28): Figure 2 caption sentence below, rebuilt manuscript files and these records. **The submitted manuscript files are those of this commit;** their digests are in the table below.
 - G22 (2026-11-28, on top of `a9b7ba3`): changes only this record, `gonderim_kontrolu_v0.6.md` and `HANDOFF.md` (the evidence section below); no manuscript, table, figure, code or result file differs from `a9b7ba3`.
 
 ## Environment
