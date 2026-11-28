@@ -12,7 +12,7 @@ statement that the submission is complete (open items: `docs/manuscript/gonderim
 - `3c05a611aba5ae3a1322436f528802ab366c731e` (`3c05a61`, on top of `81afe79`): commits the M1–M3 manuscript text/reference clarifications (`docs/manuscript/music_manuscript_draft_v0.6.md`, `docs/music_kaynakca_dogrulama.md`), the rebuilt v0.6 manuscript files and the updated tracking records (`submission_record_v0.6.md`, `gonderim_kontrolu_v0.6.md`, `HANDOFF.md`) (G19; no code, protocol, table-generation script or result file differs from `81afe79`).
 - `9fd1e3f` (G20, on top of `3c05a61`, 2026-11-27): the §1 and §4.1 corrections below, the rebuilt manuscript files and these records.
 - `a9b7ba358d922d41ae8309bb2da2418d93f3bd89` (`a9b7ba3`, G21, on top of `9fd1e3f`, 2026-11-28): Figure 2 caption sentence below, rebuilt manuscript files and these records.
-- G24 (2026-11-28, on top of `3148f5a`): the public repository link replaces the placeholder in the manuscript (Methods 2.8 and Data and code availability) and the TRIPOD+AI checklist (18c, 18f); rebuilt manuscript files. **The submitted manuscript files will be those of the G24 commit;** their digests are in the table below, and its full hash is added in the record commit that follows it.
+- `71336db0afc1b45dfdb3bb1fae7f6a44ba8043b6` (`71336db`, G24, on top of `3148f5a`, 2026-11-28): the public repository link replaces the placeholder in the manuscript (Methods 2.8 and Data and code availability) and the TRIPOD+AI checklist (18c, 18f); rebuilt manuscript files. **The submitted manuscript files are those of this commit;** their digests are in the table below. This line was added by the record commit that follows it; the public repository received the G24 files in its second commit, whose message names `71336db`.
 - G22 (2026-11-28, on top of `a9b7ba3`): changes only this record, `gonderim_kontrolu_v0.6.md` and `HANDOFF.md` (the evidence section below); no manuscript, table, figure, code or result file differs from `a9b7ba3`.
 
 ## Environment
@@ -96,7 +96,7 @@ commands above; the combined markdown and DOCX text differ from the previous bui
 compared: no PDF text extractor installed). Previous digests: tables `3c43e5e9…`, combined `4c095813…`, DOCX
 `263abf45…`, PDF `f3dc6c73…`, `make_music_manuscript_tables.py` `e39a6abe…`, `build_music_manuscript.py` `ff24dd29…`.
 
-## Evidence for the submitted version (`a9b7ba3`, and G24), by type
+## Evidence for the submitted version (`a9b7ba3`, and G24 = `71336db`), by type
 
 G24 changed only two sentences of the manuscript and two rows of the TRIPOD+AI checklist; tables, figures, code and results are those of `a9b7ba3`. After the G24 rebuild the PDF/PNG parity check of item 3 was repeated on the new PDF: both embedded images again identical to the PNGs (RGB and alpha).
 
