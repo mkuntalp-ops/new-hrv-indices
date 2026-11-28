@@ -37,10 +37,10 @@
 | 16 | Development vs evaluation differences | Not applicable (single cohort); development dataset of the indices differs — Introduction |
 | 17 | Ethics | **Open – authors**: Methods 2.9 placeholder |
 | 18a–b | Funding, conflicts | **Open – authors**: placeholder |
-| 18c | Protocol access | Methods 2.2; protocols, post hoc definitions and SHA-256 digests in the code repository (private until submission; link to be added) |
+| 18c | Protocol access | Methods 2.2; protocols, post hoc definitions and SHA-256 digests in the public code repository (<https://github.com/mkuntalp-ops/nocturnal-hrv-music>) |
 | 18d | Registration | Methods 2.2: not registered |
 | 18e | Data availability | PhysioNet DOI |
-| 18f | Code availability | Repository exists (private); `requirements-lock.txt`, `scripts/reproduce_music.sh` (Methods 2.8, Data and code availability) — **Open – authors**: make public and add link |
+| 18f | Code availability | Public repository <https://github.com/mkuntalp-ops/nocturnal-hrv-music> (snapshot without history of the development repository); `requirements-lock.txt`, `scripts/reproduce_music.sh` (Methods 2.8, Data and code availability). No licence file yet (**open – authors**) |
 | 19 | Patient and public involvement | **Open – authors**: Methods 2.9 placeholder |
 | 20a | Participant flow, outcomes, follow-up | Table 2; Results 3.1 (observed and reverse KM follow-up) |
 | 20b | Characteristics, events, missing data | Table 1; Table 2 |

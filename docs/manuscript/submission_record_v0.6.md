@@ -1,17 +1,18 @@
 # Submission record — draft v0.6
 
-Updated 2026-11-28 (G23: MIMIC small-count suppression and public snapshot `mkuntalp-ops/nocturnal-hrv-music`; README updated; G22: G21 commit pinned by full hash; evidence types separated; table/figure-to-input map and PDF image check added; G21: Figure 2 caption states that all rows other than the pooled row in A are post hoc; 2026-11-27, G20: correction of the §4.1 ridge-penalty sentence and the §1 development-data sentence after verification against saved results; earlier the same day M1–M3 text clarifications and record fix m3; no analysis, code or numerical result changed). This
+Updated 2026-11-28 (G24: repository link in the manuscript and TRIPOD checklist; G23: MIMIC small-count suppression and public snapshot `mkuntalp-ops/nocturnal-hrv-music`; README updated; G22: G21 commit pinned by full hash; evidence types separated; table/figure-to-input map and PDF image check added; G21: Figure 2 caption states that all rows other than the pooled row in A are post hoc; 2026-11-27, G20: correction of the §4.1 ridge-penalty sentence and the §1 development-data sentence after verification against saved results; earlier the same day M1–M3 text clarifications and record fix m3; no analysis, code or numerical result changed). This
 file states the code version, environment, commands and SHA-256 digests behind the submission-candidate files. It is not a
 statement that the submission is complete (open items: `docs/manuscript/gonderim_kontrolu_v0.6.md`, section 4).
 
 ## Code version
 
 - Development repository: `mkuntalp-ops/new-hrv-indices` (private; commits `a7825e8` to `acb7bf0` pushed to `origin/main` on 2026-11-28, so `a9b7ba3` is on the remote). All commit identifiers in this record refer to this repository.
-- Public repository: `https://github.com/mkuntalp-ops/nocturnal-hrv-music` (2026-11-28), a single-commit snapshot without history of the development commit that adds this line (its commit message names that commit). `HANDOFF.md` (internal notes) is left out. The manuscript files in it are byte-identical to those of `a9b7ba3`.
+- Public repository: `https://github.com/mkuntalp-ops/nocturnal-hrv-music` (2026-11-28), a single-commit snapshot without history of the development commit that adds this line (its commit message names that commit). `HANDOFF.md` (internal notes) is left out. The manuscript files in that snapshot are those of `a9b7ba3`, before the G24 link change.
 - Local `main` parent commits: `a7825e86e70a50b5491e5c1c12af19745c5a9003` (`a7825e8`, v0.6 package, R3 analyses and reproducibility tooling) and `81afe7900b9db8229a07af515a054d490e715f2a` (`81afe79`, data-availability narrowing, 2026-11-27).
 - `3c05a611aba5ae3a1322436f528802ab366c731e` (`3c05a61`, on top of `81afe79`): commits the M1–M3 manuscript text/reference clarifications (`docs/manuscript/music_manuscript_draft_v0.6.md`, `docs/music_kaynakca_dogrulama.md`), the rebuilt v0.6 manuscript files and the updated tracking records (`submission_record_v0.6.md`, `gonderim_kontrolu_v0.6.md`, `HANDOFF.md`) (G19; no code, protocol, table-generation script or result file differs from `81afe79`).
 - `9fd1e3f` (G20, on top of `3c05a61`, 2026-11-27): the §1 and §4.1 corrections below, the rebuilt manuscript files and these records.
-- `a9b7ba358d922d41ae8309bb2da2418d93f3bd89` (`a9b7ba3`, G21, on top of `9fd1e3f`, 2026-11-28): Figure 2 caption sentence below, rebuilt manuscript files and these records. **The submitted manuscript files are those of this commit;** their digests are in the table below.
+- `a9b7ba358d922d41ae8309bb2da2418d93f3bd89` (`a9b7ba3`, G21, on top of `9fd1e3f`, 2026-11-28): Figure 2 caption sentence below, rebuilt manuscript files and these records.
+- G24 (2026-11-28, on top of `3148f5a`): the public repository link replaces the placeholder in the manuscript (Methods 2.8 and Data and code availability) and the TRIPOD+AI checklist (18c, 18f); rebuilt manuscript files. **The submitted manuscript files will be those of the G24 commit;** their digests are in the table below, and its full hash is added in the record commit that follows it.
 - G22 (2026-11-28, on top of `a9b7ba3`): changes only this record, `gonderim_kontrolu_v0.6.md` and `HANDOFF.md` (the evidence section below); no manuscript, table, figure, code or result file differs from `a9b7ba3`.
 
 ## Environment
@@ -95,7 +96,9 @@ commands above; the combined markdown and DOCX text differ from the previous bui
 compared: no PDF text extractor installed). Previous digests: tables `3c43e5e9…`, combined `4c095813…`, DOCX
 `263abf45…`, PDF `f3dc6c73…`, `make_music_manuscript_tables.py` `e39a6abe…`, `build_music_manuscript.py` `ff24dd29…`.
 
-## Evidence for the submitted version (`a9b7ba3`), by type
+## Evidence for the submitted version (`a9b7ba3`, and G24), by type
+
+G24 changed only two sentences of the manuscript and two rows of the TRIPOD+AI checklist; tables, figures, code and results are those of `a9b7ba3`. After the G24 rebuild the PDF/PNG parity check of item 3 was repeated on the new PDF: both embedded images again identical to the PNGs (RGB and alpha).
 
 The checks below are of different kinds and are not interchangeable. In particular, **no end-to-end regeneration from
 the raw MUSIC files was run on `a9b7ba3`.**
@@ -157,12 +160,12 @@ Each digest covers the text frozen at the recorded time. The appended log sectio
 
 | File | SHA-256 |
 |---|---|
-| `docs/manuscript/music_manuscript_draft_v0.6.md` | `5a920961036d8003cb460eb04d007b7f2182ed904a642ce2c9c2bfc119379c4c` |
-| `docs/manuscript/music_manuscript_combined_v0.6.md` | `9ba35a2c08e8187926cc9b0f0a069c2b798ac7cbd8f483190926ac91cc4eb6c0` |
-| `docs/manuscript/music_manuscript_draft_v0.6.docx` | `bf97e2143d20aa2f8ea574a6142bd1112fc92d955063304e6a3fb6b5b0a0fd6d` |
-| `docs/manuscript/music_manuscript_draft_v0.6.pdf` | `17ce0361c4ad03af06a8a8a888e3c255cc0873c6da4615be9ebb3c69760250bd` |
+| `docs/manuscript/music_manuscript_draft_v0.6.md` | `bf4a95cc84a6b4b894261726542e8e78c17b03084aaeb68413b9dac595b26395` |
+| `docs/manuscript/music_manuscript_combined_v0.6.md` | `e36aa508df437600afed24a33efd9c63e8f10e93accfe6824b7e9e5155bd4be4` |
+| `docs/manuscript/music_manuscript_draft_v0.6.docx` | `a368208d94e30ca295d07decd0c58112bb3a1dd49d1d7f4933608b32eecb1742` |
+| `docs/manuscript/music_manuscript_draft_v0.6.pdf` | `2a8183335796a7d40b423870424b8a0f1bc620b2e083cad6896990c7d95ee43e` |
 | `docs/manuscript/music_manuscript_tables.md` | `ec6bbbb5be7c926333e4631f671d64e04959d5573b2d9e76244cbc1a58afb953` |
-| `docs/manuscript/tripod_ai_checklist_music.md` | `3a79f5a62d5e71ff5a8693e5c1ab9f67c278f31106881acd8603082838d25359` |
+| `docs/manuscript/tripod_ai_checklist_music.md` | `3125bbdf259d113fdfb92b91932842f35f516ad9afabd176c9aacd37831db1d0` |
 | `docs/manuscript/figures/fig1_synthetic_controls.png` | `032d7415c466c12080603c1272879916d89edb99c33cf6c3e8dc94070b0c4c93` |
 | `docs/manuscript/figures/fig2_delta_c_sources.png` | `bc59470a7dc58a5a87ecc1c6427d47818efcb913a6a2d7c56f10727eb1551b49` |
 | `results/music_baseline_table1.csv` | `66159aa9f6215871bd3eb49c3191359df60f7f748c525b3f71a2ddc8f3b00660` |
@@ -176,7 +179,7 @@ Each digest covers the text frozen at the recorded time. The appended log sectio
 | `README.md` | `bc1fa5d8a2c821389ee1939210701f6d414eb7b15cf23a097eda71823b170f0c` |
 
 Rebuilding twice gives identical tables, figures and combined markdown, while DOCX and PDF bytes include build timestamps;
-the DOCX and PDF digests above are those of the 2026-11-28 rebuild after the G21 caption change below (still `--date "27 November 2026"`, so the date printed in the manuscript is unchanged).
+the DOCX and PDF digests above are those of the 2026-11-28 rebuild after the G24 link change below (still `--date "27 November 2026"`, so the date printed in the manuscript is unchanged).
 
 Data-availability edit (2026-11-27, committed as `81afe79` after `a7825e8`): the sentence on posted data was narrowed to MUSIC, and it now states that the repository history holds record-level HRV feature tables from the development work, derived from the open-access PhysioNet databases chf2db, nsr2db and fantasia (licence read from their PhysioNet pages on 2026-11-27: Open Data Commons Attribution License v1.0, open access, no DUA). A scan of every data file in every commit found identifier columns only in these five `results/physionet_*` files; no MUSIC or MIMIC-IV patient-level file. History was therefore not rewritten. Digests at `81afe79`: draft md `ccc4f23a…`, combined `09c9940a…`, DOCX `51d6eee8…`, PDF `86238070…`, README `0193099d…`.
 
@@ -187,3 +190,5 @@ G20 corrections (2026-11-27, after `3c05a61`), from a check of the M1–M3 text 
 G21 (2026-11-28, after `9fd1e3f`), following an external audit of Figures 1–2: the closing checks were run first. The PDF contains the sources version of Figure 2 (`fig2_delta_c_sources.png`; the v0.5 `fig2_delta_c_summary.png` is not referenced); the caption names only the pooled row in A as the prespecified analysis; every plotted value equals Table 6 (M1 + index vs M1 rows) and Supplementary Tables S8–S11, S15–S16, and Figure 1 values equal S5 (continuous rows) and S13 (patient level); regenerating both PNGs from the saved results gave byte-identical files. One sentence was added to the end of the Figure 2 caption: "All rows other than the pooled row in A are post hoc." No figure, table, code or result file changed. Digests at `9fd1e3f`: draft md `cb8fb1d4…`, combined `78b6c272…`, DOCX `1b469c7a…`, PDF `4c0b12d8…`.
 
 G23 (2026-11-28, development repository): before the public release, MIMIC-IV-derived counts of 1–10 patients, records, events or windows in `results/mimic4wdb_explore_*.csv` and `docs/mimic4wdb_kesif_*.md` were shown as `<11` (commit `012d347`; `hrv_dynamics.mimic4wdb_analysis.suppress_small_counts`, applied by the exploratory runner; no estimate changed; the MUSIC manuscript does not report MIMIC counts). The original values remain only in the private development history; this is why the public repository was created as a snapshot without history. README now describes the snapshot and the suppression (digest updated above; previous README digest `0193099d…`). No manuscript, table, figure, code for MUSIC or result file for MUSIC changed.
+
+G24 (2026-11-28, after `3148f5a`): the manuscript placeholder "[repository link to be added]" (Methods 2.8) and the bracketed Data and code availability text were replaced by the public repository link `https://github.com/mkuntalp-ops/nocturnal-hrv-music`. The sentence stating that the repository history contains record-level PhysioNet HRV feature tables was removed, because the public repository is a snapshot without that history; the sentence now states that the repository contains no record-level data. TRIPOD+AI rows 18c and 18f now give the link (18f: no licence file yet, open for the authors). Combined markdown, DOCX and PDF rebuilt (`--date "27 November 2026"` kept). Digests before G24: draft md `5a920961…`, combined `9ba35a2c…`, DOCX `bf97e214…`, PDF `17ce0361…`, TRIPOD checklist `3a79f5a6…`.

@@ -223,7 +223,7 @@ To separate "the index does not measure the intended property" from "the propert
    - We report the share of patients and windows whose observed value exceeded this reference. This is a descriptive contrast, not a formal test: with three surrogates per window no rejection rate is defined, and no p-values are reported. Differences can arise from nonlinearity, irreversibility, nonstationarity or imperfect spectral matching. We therefore also report the contrast in windows with close spectral matching, with converged surrogates and without ties.
 4. **Within-recording agreement.** Agreement between the summaries of odd- and even-numbered night windows of the same recording, in patients with ≥ 4 windows, as ICC(2,1) [Shrout 1979]. This is not test–retest reliability across nights. We also computed correlations with the comparator indices.
 
-**Software and reproduction.** Analyses used Python 3.12 with NumPy, pandas, SciPy, scikit-learn and the WFDB package. Exact package versions are listed in `requirements-lock.txt`, and one script (`scripts/reproduce_music.sh`) runs every MUSIC step in order from the raw files [repository link to be added]. In a clean checkout, the script regenerated every saved MUSIC result, intermediate file and manuscript table without numerical differences. The only differences were a logging column added to the code after the primary runs and the recorded code digests; the submitted version, environment and file digests are recorded in the Supplement; the run also exposed, and we fixed, a digest check that failed once a result log had been appended to a frozen definition [source: docs/music_r3_ek_analizler_tanim.md].
+**Software and reproduction.** Analyses used Python 3.12 with NumPy, pandas, SciPy, scikit-learn and the WFDB package. Exact package versions are listed in `requirements-lock.txt`, and one script (`scripts/reproduce_music.sh`) runs every MUSIC step in order from the raw files (<https://github.com/mkuntalp-ops/nocturnal-hrv-music>). In a clean checkout, the script regenerated every saved MUSIC result, intermediate file and manuscript table without numerical differences. The only differences were a logging column added to the code after the primary runs and the recorded code digests; the submitted version, environment and file digests are recorded in the Supplement; the run also exposed, and we fixed, a digest check that failed once a result log had been appended to a frozen definition [source: docs/music_r3_ek_analizler_tanim.md].
 
 ### 2.9 Ethics
 
@@ -433,7 +433,7 @@ In this selected MUSIC cohort, adding PFC or OTIA to a prespecified clinical and
 
 ## Data and code availability
 
-MUSIC is available from PhysioNet (doi:10.13026/z3m7-rf58). [Repository link to be added: code, frozen protocols and post hoc definitions with SHA-256 digests, dated deviation logs, environment lockfile, the regeneration script and aggregate results. No patient-level MUSIC data (derived tables or out-of-fold predictions) will be posted. The repository history also contains record-level HRV feature tables from the earlier development work, computed from three open-access PhysioNet databases (chf2db, nsr2db and fantasia; Open Data Commons Attribution License v1.0) [Goldberger 2000].]
+MUSIC is available from PhysioNet (doi:10.13026/z3m7-rf58). Code, frozen protocols and post hoc definitions with SHA-256 digests, dated deviation logs, the environment lockfile, the regeneration script and aggregate results are available at <https://github.com/mkuntalp-ops/nocturnal-hrv-music>. No patient-level MUSIC data (derived tables or out-of-fold predictions) are posted, and the repository contains no record-level data.
 
 ## Funding, competing interests, author contributions
 
@@ -958,10 +958,10 @@ Observed-versus-surrogate contrast by matching quality (window level; descriptiv
 | 16 | Development vs evaluation differences | Not applicable (single cohort); development dataset of the indices differs — Introduction |
 | 17 | Ethics | **Open – authors**: Methods 2.9 placeholder |
 | 18a–b | Funding, conflicts | **Open – authors**: placeholder |
-| 18c | Protocol access | Methods 2.2; protocols, post hoc definitions and SHA-256 digests in the code repository (private until submission; link to be added) |
+| 18c | Protocol access | Methods 2.2; protocols, post hoc definitions and SHA-256 digests in the public code repository (<https://github.com/mkuntalp-ops/nocturnal-hrv-music>) |
 | 18d | Registration | Methods 2.2: not registered |
 | 18e | Data availability | PhysioNet DOI |
-| 18f | Code availability | Repository exists (private); `requirements-lock.txt`, `scripts/reproduce_music.sh` (Methods 2.8, Data and code availability) — **Open – authors**: make public and add link |
+| 18f | Code availability | Public repository <https://github.com/mkuntalp-ops/nocturnal-hrv-music> (snapshot without history of the development repository); `requirements-lock.txt`, `scripts/reproduce_music.sh` (Methods 2.8, Data and code availability). No licence file yet (**open – authors**) |
 | 19 | Patient and public involvement | **Open – authors**: Methods 2.9 placeholder |
 | 20a | Participant flow, outcomes, follow-up | Table 2; Results 3.1 (observed and reverse KM follow-up) |
 | 20b | Characteristics, events, missing data | Table 1; Table 2 |
