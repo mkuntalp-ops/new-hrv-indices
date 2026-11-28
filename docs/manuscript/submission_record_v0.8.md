@@ -15,7 +15,7 @@ record and `submission/bmjopen_v0.7/` are kept unchanged.
   (337 words; BMJ Open sets no abstract limit), repository file notes and figure file labels removed
   (`--no-file-labels`), titles of references 3 and 9 completed from Crossref, MUSIC dataset cited as [12] in the data
   availability statement. Pinned in records by `11fcf0c`.
-- G34 (2026-11-28, on top of `11fcf0c`): Discussion reduced to one paragraph per subsection (14 to 5; numbers
+- `d75b94c4a7beffe9b82b33b6db995eceadc46d66` (`d75b94c`, G34, 2026-11-28, on top of `11fcf0c`): Discussion reduced to one paragraph per subsection (14 to 5; numbers
   repeated from the Results removed, penalty paragraph moved into Interpretation, cause-of-death definitions moved to
   Methods, Outcomes and follow-up; TRIPOD+AI 8b updated), rebuilt main document and supplement, this record and
   `submission/bmjopen_v0.8/`. **The submission files listed below are those of G34.**
