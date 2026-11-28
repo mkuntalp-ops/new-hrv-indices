@@ -16,6 +16,7 @@ statement that the submission is complete (open items: `docs/manuscript/gonderim
 - `aeec0d815c4542dbc8684efef71ebb783b2f9d08` (`aeec0d8`, G25, on top of `80a4c60`, 2026-11-28): PAPER-004–008 text corrections below; rebuilt manuscript files; reference record `docs/music_kaynakca_dogrulama.md` §6. The public repository received the G25 files in its third commit, whose message names `aeec0d8`.
 - `d9abff627990debcde5cdb9e9218d808d1ac51a0` (`d9abff6`, G26, on top of `484a000`, 2026-11-28): MIT `LICENSE` for the code, README licence section for documents and results, TRIPOD+AI 18f updated; rebuilt combined markdown, DOCX and PDF (the draft markdown is unchanged). 
 - `e058a3dba66a40b2c076fb8cacbacc7938e831ba` (`e058a3d`, G27, on top of `6a829c6`, 2026-11-28): second-audit corrections below; rebuilt tables and manuscript files. **The submitted manuscript files are those of this commit;** their digests are in the table below. This line was added by the record commit that follows it.
+- G28 (2026-11-28, on top of `d497843`): README says that the MIMIC-IV-derived exploratory outputs are not in the public repository (CODE-01); manuscript files unchanged, so the submitted manuscript files remain those of `e058a3d`.
 - G22 (2026-11-28, on top of `a9b7ba3`): changes only this record, `gonderim_kontrolu_v0.6.md` and `HANDOFF.md` (the evidence section below); no manuscript, table, figure, code or result file differs from `a9b7ba3`.
 
 ## Environment
@@ -179,7 +180,7 @@ Each digest covers the text frozen at the recorded time. The appended log sectio
 | `results/music_v06_regeneration_comparison.csv` | `a76c234382f5953084f0022e46b2904191e9d92db7c2cc8284727671c8721529` |
 | `results/music_v06_regeneration_comparison_fixed.csv` | `22897391e08ffca9b1bb929883f76b9c7e4e14d85dac03cb78130bdd1a76c3de` |
 | `scripts/compare_music_regeneration.py` | `07ccca911ca87b7711e8c6c6b02f59c09090f3bdf39dde4634d28fe8777bda9b` |
-| `README.md` | `60525d489321391bc1b6c221895751ff96c6eec2f327e5ab7ba0dfc94072d6c4` |
+| `README.md` | `0338faaccebf911b0307145183a29e4013460a67886b85353b84c5afd5ae7e05` |
 | `LICENSE` | `c1d5ff308913385f480fd79975fc53b5df241a7f79aa225de3ac232a740b99a6` |
 
 Rebuilding twice gives identical tables, figures and combined markdown, while DOCX and PDF bytes include build timestamps;
@@ -221,3 +222,5 @@ G27 (2026-11-28, after `6a829c6`), second external audit (Antigravity, code find
 - PAPER-05 (verified): §2.4 now notes 266 deaths (205 cardiac) in PhysioNet v1.0.1 versus 267 (213) in Vázquez 2009.
 - PAPER-06 (verified): layout, length and table formatting are deferred to journal formatting; only the Table 5 SD note was added now.
 Previous digests: draft md `6e6e662b…`, combined `3e2bc07d…`, DOCX `ec85c76e…`, PDF `cc6ee772…`, tables `ec6bbbb5…`, table script `5f9590d8…`, README `888d4da1…`. Tests: 96 passed.
+
+G28 (2026-11-28, after `d497843`): preparing the public repository without the MIMIC-IV-derived exploratory outputs (`results/mimic4wdb_explore_*`, 7 files; `docs/mimic4wdb_kesif_*`, 3 files). README updated accordingly (previous digest `60525d48…`). No other file in the development repository changes; tests and docstrings that mention the plan document still work without these files.

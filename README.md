@@ -69,7 +69,7 @@ To compare a regenerated `results/` directory against the archived `results/` di
 
 - Raw waveforms, patient-level derived tables (`data/`), and out-of-fold predictions are excluded via `.gitignore` and are not distributed in this repository.
 - Record-level development outputs (`results/physionet_*` feature, QC and surrogate tables) are local outputs of `scripts/run_physionet_pilot.py` and are not included. They derive only from the open-access PhysioNet databases chf2db, nsr2db and fantasia (Open Data Commons Attribution License v1.0; Goldberger et al., Circulation 2000, doi:10.1161/01.CIR.101.23.e215). No MUSIC or MIMIC-IV patient-level data are included.
-- MIMIC-IV-derived aggregate outputs (`results/mimic4wdb_explore_*`, `docs/mimic4wdb_kesif_*`) show counts of 1–10 patients, records, events or windows as `<11`.
+- MIMIC-IV-derived exploratory outputs (`results/mimic4wdb_explore_*`, `docs/mimic4wdb_kesif_*`) are not included in the public repository: single counts of 1–10 were suppressed, but some small counts could still be recovered from differences between rows. They are kept only in the private development repository. The MIMIC-IV code remains, and the outputs can be regenerated only with credentialed PhysioNet access.
 - The public repository `mkuntalp-ops/nocturnal-hrv-music` is a snapshot without history of the private development repository; commit identifiers in `docs/manuscript/submission_record_v0.6.md` refer to the development repository, and the snapshot's commit message names the development commit it was taken from.
 
 ## Licence
@@ -81,7 +81,7 @@ To compare a regenerated `results/` directory against the archived `results/` di
 | Manuscript package: `docs/manuscript/` | All rights reserved by the authors until a journal is chosen |
 | MUSIC-derived aggregate results: `results/music_*`, `results/invalid_20261125_music_exit_blank/` | Open Database License 1.0 (ODbL), the licence of the MUSIC source data |
 | PhysioNet development aggregates: `results/physionet_*`, `results/lhpac_*`, other non-MUSIC `results/` files | CC BY 4.0; the source databases are under ODC-By 1.0 (cite Goldberger et al. 2000) |
-| MIMIC-IV-derived aggregates: `results/mimic4wdb_*`, `docs/mimic4wdb_*` | Aggregate statistics only (counts of 1–10 suppressed); no licence is granted to MIMIC-IV data, whose use remains subject to the PhysioNet credentialed data use agreement |
+| MIMIC-IV-derived exploratory outputs (private development repository only) | Not distributed; no licence is granted to MIMIC-IV data, whose use remains subject to the PhysioNet credentialed data use agreement |
 | Literature search records: `literature/raw/`, `literature/summary_index.json` | Third-party metadata under the terms of the source services (`.licenses/`) |
 
 Copyright (c) 2026 The authors. The author names will be added when the author list is final.
