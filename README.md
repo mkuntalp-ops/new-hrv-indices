@@ -84,5 +84,5 @@ To compare a regenerated `results/` directory against the archived `results/` di
 | MIMIC-IV-derived exploratory outputs (private development repository only) | Not distributed; no licence is granted to MIMIC-IV data, whose use remains subject to the PhysioNet credentialed data use agreement |
 | Literature search records: `literature/raw/`, `literature/summary_index.json` | Third-party metadata under the terms of the source services (`.licenses/`) |
 
-Copyright (c) 2026 The authors. The author names will be added when the author list is final.
+Copyright (c) 2026 Mehmet Kuntalp and Damla Gürkan Kuntalp.
 
