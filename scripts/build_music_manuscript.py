@@ -148,7 +148,7 @@ def _place_tables(body: str, blocks: dict[int, str]) -> str:
     return text + rest
 
 
-def assemble_bmj(ver: str, date: str) -> tuple[Path, Path]:
+def assemble_bmj(ver: str, date: str, file_labels: bool = True) -> tuple[Path, Path]:
     draft = _strip_comment((MS / f"music_manuscript_draft_{ver}.md").read_text())
     title, rest = draft.split("\n", 1)
     body, notes = rest.split("\n## Supplement\n", 1)
@@ -164,6 +164,8 @@ def assemble_bmj(ver: str, date: str) -> tuple[Path, Path]:
             raise FileNotFoundError(f"figures/{pdf} missing; run scripts/make_music_r3_figures.py --format pdf")
         return f"[File: {pdf}]"
     body = re.sub(r"\[File: ([^\]]+\.png)\]", _pdf_name, body)
+    if not file_labels:  # legends only; the PDFs were still checked above
+        body = re.sub(r" \[File: [^\]]+\.pdf\]", "", body)
     versioned = MS / f"tripod_ai_checklist_music_{ver}.md"
     checklist = (versioned if versioned.exists() else MS / "tripod_ai_checklist_music.md").read_text().split("\n", 1)[1]
     main = MS / f"music_manuscript_combined_{ver}.md"
@@ -261,11 +263,13 @@ def main() -> None:
     ap.add_argument("--no-banner", action="store_true", help="omit the internal draft status banner")
     ap.add_argument("--separate-figures", action="store_true",
                     help="do not embed figures; list their legends and file names (figures uploaded as separate files)")
+    ap.add_argument("--no-file-labels", action="store_true",
+                    help="with --bmj: omit the [File: ...] names after the figure legends")
     ap.add_argument("--bmj", action="store_true",
                     help="BMJ Open layout: tables in the text, figure legends only, supplement as a separate file")
     a = ap.parse_args()
     if a.bmj:
-        main_src, supp_src = assemble_bmj(a.version, a.date)
+        main_src, supp_src = assemble_bmj(a.version, a.date, file_labels=not a.no_file_labels)
         for s, stem in ((main_src, "music_manuscript_draft"), (supp_src, "music_manuscript_supplement")):
             print(s)
             for p in convert(s, a.version, not a.no_pdf, stem):

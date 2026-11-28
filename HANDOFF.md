@@ -160,3 +160,10 @@ Betikler var olan çıktıların üzerine yazmayı reddeder. Tam yeniden üretim
 - DEÜ'nün BMJ açık erişim anlaşması var (araştırmacı beyanı). Commit edilmedi.
 - İkinci geçiş (BMJ Author Hub, 2026-11-28, G31 `057db6f`): numaralı Vancouver kaynaklar, ana tablolar ilk atıf yerinde (`--bmj`), metin içi özet tablolar cümleye çevrildi, ek dosya ayrı (`music_manuscript_supplement_v0.7.*`), şekiller vektör PDF, MeSH anahtar sözcükler, protokollerin İngilizce çevirileri (yazar kontrolü bekliyor) ve PDF'leri. Kayıt: `docs/manuscript/submission_record_v0.7.md`.
 
+
+## Güncelleme 2026-11-28 — taslak v0.8 (G33)
+
+- v0.8 = v0.7'nin yayımlanmış bir BMJ Open makalesine (Li ve ark. 2021;11:e044779) göre biçimlendirilmiş hâli: ana metindeki listeler paragrafa çevrildi (yalnızca özet sonrası kutu ve PFC algoritması liste), bölüm numaraları kaldırıldı, beyanlar BMJ Open sırasında.
+- Dış yeniden denetim sonrası: özet ~300 sözcük hedefine kısaltıldı (337; BMJ Open sayfasında resmî özet sınırı yok), metindeki iç dosya notları ve şekil dosya adları kaldırıldı (`--no-file-labels`), kaynak 3 ve 9 başlıkları Crossref'e göre tamamlandı, veri setine [12] atfı.
+- Derleme: `scripts/build_music_manuscript.py --version v0.8 --date "28 November 2026" --bmj --no-file-labels`. Kayıt: `docs/manuscript/bmjopen_uyum_kontrolu.md`.
+- v0.8 henüz gönderim sürümü değil: `submission/bmjopen_v0.7/` v0.7 dosyalarını tutuyor; v0.8 için gönderim kaydı ve klasör ayrıca hazırlanmalı. Açık depo güncellenmedi; push edilmedi.

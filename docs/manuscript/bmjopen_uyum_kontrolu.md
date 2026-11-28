@@ -80,5 +80,47 @@ Bu sayfalar BMJ dergilerinin genel kurallarıdır; dergiye özgü kılavuz önce
 | Kısaltmalar ilk geçtiği yerde açılmalı; SI birimleri | Değişiklik yapılmadı; ayrıca kontrol edilmedi |
 | Sözcük sınırı | Yok (araştırmacı beyanı, 28.11.2026); kılavuz PDF'inde ve Author Hub'da da sınır verilmiyor |
 
-Protokollerin İngilizce çevirileri: `supplementary/protocol_v2_pfc_frozen_EN.md`, `supplementary/protocol_v3_otia_frozen_EN.md` (dondurulmuş kaydın parçası değil; yazar kontrolü bekliyor).
+Protokollerin İngilizce çevirileri: `supplementary/protocol_v2_pfc_frozen_EN.md`, `supplementary/protocol_v3_otia_frozen_EN.md` (dondurulmuş kaydın parçası değil; yazarlar 28.11.2026'da Türkçe asıllarla karşılaştırdı).
 
+## Üçüncü geçiş: yayımlanmış BMJ Open makalesiyle biçim karşılaştırması (taslak v0.8, 28.11.2026)
+
+Karşılaştırılan örnek: Li F ve ark. *BMJ Open* 2021;11:e044779 (araştırmacının sağladığı dizgili PDF). Örnek yayımlanmış hâldir;
+özet başlıkları 2021 düzenine göredir ve v0.8'de güncel kılavuzdaki başlıklar korunmuştur. v0.7 ve gönderim klasörü
+(`submission/bmjopen_v0.7/`) değiştirilmedi.
+
+| Örnekte görülen | v0.7 | v0.8 |
+|---|---|---|
+| Ana metinde madde listesi yok; anlatım paragraf | Ana metinde ~127 liste maddesi | Paragraf; yalnızca "Strengths and limitations of this study" kutusu (5 madde) ve sırası önemli PFC algoritması (8 adım) liste olarak kaldı |
+| Metinde tablo verisi tekrarlanmıyor | §3.4'te Tablo 6'nın metin içi kopyası ve 4 küçük özet tablo | Küçük tablolar cümleye çevrildi; Tablo 6 kopyası kaldırıldı, Tablo 6'ya atıf yapılıyor (kaldırılan sayıların hepsi Tablo 6'da) |
+| Bölüm başlıkları numarasız | Numaralı (1., 2.1 …) | Numarasız; metin içi "Section x" atıfları bölüm adlarına çevrildi; TRIPOD+AI eşlemesi (`tripod_ai_checklist_music_v0.8.md`) bölüm adlarıyla |
+| Sondaki beyanlar: Contributors, Funding, Competing interests, PPI, Patient consent for publication, Ethics approval, Data availability statement | "Patient consent for publication" ve "Ethics approval" başlıkları yok; "Data and code availability" | Bu sırayla; "Patient consent for publication: Not applicable"; "Data availability statement" |
+
+Denetimler (28.11.2026): v0.7 ve v0.8 gövdelerindeki sayılar karşılaştırıldı (farklar yalnızca liste ve bölüm
+numaraları ile Tablo 6'da bulunan değerler); atıf numaralarının sırası iki sürümde aynı; `--bmj` derlemesi tablo
+sırası denetimini geçti; v0.7 çıktılarının SHA-256 değerleri derlemeden sonra değişmedi; `.venv/bin/python -m pytest -q`
+96 passed (kod değişmedi). TRIPOD+AI 20a satırındaki izlem süresi konumu düzeltildi (izlem süresi Yöntem, Outcomes and
+follow-up altında). v0.8 metnini yazarların okuması gerekir; v0.8 henüz gönderim dosyası değildir.
+
+İlk v0.8 derlemesinin özetleri, aşağıdaki ikinci geçişle geçersiz kaldı.
+
+### v0.8 ikinci geçiş: dış yeniden denetim sonrası (28.11.2026)
+
+Dış yeniden denetim (Antigravity raporu, araştırmacı tarafından yapıştırıldı; veri olarak ele alındı) dört konu açtı. Karar ve uygulama:
+
+| Bulgu | Değerlendirme | v0.8'de |
+|---|---|---|
+| PAPER-07: özet BMJ Open'ın "300 sözcük" sınırını aşıyor | Sınır birincil kaynakta yok: BMJ Open yazar sayfası (Original research, araştırmacının 28.11.2026 15:49 kaydı) ve BMJ Author Hub biçim sayfası özet sınırı vermiyor; 250–300 sözcük The BMJ'ye ait. ScholarOne alanında teknik bir sınır olup olmadığı doğrulanamadı. Araştırmacının sağladığı ikinci not da aynı sonuca varıyor | Özet hedef olarak ~300 sözcüğe kısaltıldı (alt başlıklar ve Registration hariç 337 sözcük; önce 546). Ayrıntılı bootstrap aralıkları (within-fold), bağlar ve gerekçe ayrıntıları ana metinde ve Tablo 6'da. Korunanlar: iki birincil ΔC ve %95 GA, M1 C değeri, kohort ve olay sayısı, kadın oranı, protokol zamanlaması ve sonlanım kodlama hatasının açıklanması, post hoc pooled refit aralıkları, OTIA için 0,01'in dışlanmadığı, yüzey (surrogate) karşılaştırmasının sınırı. TRIPOD+AI for Abstracts eşlemesi (madde 2, 7, 10, 11) güncellendi |
+| PAPER-08: References altında iç doğrulama notu; metinde depo dosya notları | Geçerli | References altındaki not kaldırıldı (içerik `docs/music_kaynakca_dogrulama.md`'de duruyor); "(source: …)" notları ve "the internal report" ifadesi kaldırıldı; "recorded in the Supplement" ifadesi, ek dosyayla çeliştiği için "recorded in the repository" yapıldı |
+| CODE-06 / PAPER-09: şekil açıklamalarında yükleme dosya adı | Geçerli | `build_music_manuscript.py --no-file-labels` seçeneği eklendi (varsayılan davranış değişmedi; v0.7 birleşik md çıktıları yeniden derlemede bayt düzeyinde aynı, docx dosyaları yeniden derlemede bayt düzeyinde farklı, girdi md aynı; fark büyük olasılıkla paket meta verisi, ayrıca incelenmedi); v0.8 bu seçenekle derlendi |
+| CODE-02 / PAPER-10: gönderim paketi ve açık depo | Gönderim klasörü v0.8 kesinleşince üretilecek; açık depo güncellemesi ayrı açık onay gerektirir | Yapılmadı |
+
+Derleme: `scripts/build_music_manuscript.py --version v0.8 --date "28 November 2026" --bmj --no-file-labels`. Denetim:
+`.venv/bin/python -m pytest -q` 96 passed; v0.7 çıktılarının SHA-256 değerleri değişmedi; derlenmiş docx'te "File:",
+"source:" ve kaynakça doğrulama notu yok. Ek düzeltme (aynı gün, araştırmacının paylaştığı kaynakça denetim notu üzerine): kaynak 3 (Porta 2009) ve 9 (Yao 2019) başlıkları Crossref kayıtlarına göre tamamlandı; veri erişilebilirlik bölümünde MUSIC veri setine [12] ile atıf verildi. 26 DOI Crossref/DataCite ile yeniden sorgulandı (`docs/music_kaynakca_dogrulama.md` §7); metinde 1–26 arası her numaraya atıf var.
+
+| Dosya | SHA-256 |
+|---|---|
+| `music_manuscript_draft_v0.8.md` | e419bb85ce53b42203fc7cd94b8d392d0eda757315bcfd55077cdd808242294d |
+| `music_manuscript_draft_v0.8.docx` | 2006a988c1223b9cd9a09669a37e86db0bd4554d2f85862a790818bf0b09dfa1 |
+| `music_manuscript_supplement_v0.8.pdf` | 199714532ac16a6f650fad41a0982984acf0647646dca179e3ff30c6bad28653 |
+| `tripod_ai_checklist_music_v0.8.md` | 5769a273f81aa77aa34d4c586ca6f8164d8c64a5eda94a8ac7998ad271b4dff5 |
