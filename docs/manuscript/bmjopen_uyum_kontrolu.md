@@ -59,3 +59,26 @@ v0.6 değiştirilmedi; değişiklikler `music_manuscript_draft_v0.7.md` dosyası
 | 13 | PPI: ayrı alt başlık §2.10 |
 | 14 | ORCID: Mehmet Kuntalp 0000-0002-3381-9026 (yazar bloğunda; ScholarOne hesabına da bağlanmalı) |
 | 18 | DEÜ'nün BMJ açık erişim anlaşması var (araştırmacı beyanı); APC kapsamı gönderimde kontrol edilecek |
+
+## İkinci geçiş — BMJ Author Hub (28 Kasım 2026)
+
+Kaynaklar: <https://authors.bmj.com/writing-and-formatting/formatting-your-paper/> ve
+<https://authors.bmj.com/writing-and-formatting/formatting-checklist/> (uygulama içi tarayıcıda okundu, 28.11.2026).
+Bu sayfalar BMJ dergilerinin genel kurallarıdır; dergiye özgü kılavuz önceliklidir.
+
+| Gereklilik (Author Hub) | v0.7 durumu |
+|---|---|
+| Makale Word dosyası olarak; PDF kabul edilmez | `music_manuscript_draft_v0.7.docx` |
+| Sıra: özet, ana metin, beyanlar, kaynaklar; şekil açıklamaları sonda | Uygun |
+| Tablolar Word tablosu olarak, metinde ilk atıf yapıldıkları yerde; numara sırasıyla atıf | `--bmj` ile; Yöntem'deki erken "Table 1" atfı "Section 3.1" yapıldı, §2.4'teki "Table 2" atfı kaldırıldı (bilgi Ek Tablo S3'te) |
+| Tablo verisi metinde tekrarlanmamalı | Metindeki 6 küçük özet tablo cümleye çevrildi (ana sayılar metinde kaldı) |
+| İki sayfadan uzun tablolar çevrimiçi ek olur | Ana tablolar kısa; ek tablolar ayrı dosyada |
+| Şekiller ayrı dosya; TIFF, EPS, JPEG veya PDF; raster için ≥300 dpi, çizgi grafikte 1200 dpi | Vektör PDF (`figures/*.pdf`); açıklamalar renge atıf yapmıyor |
+| Kaynaklar Vancouver, metinde ilk atıf sırasıyla numaralı, köşeli parantez; ilk üç yazar + et al; DOI | Uygulandı (26 kaynak) |
+| Anahtar sözcükler MeSH tanımlayıcıları | Heart Failure; Heart Rate; Electrocardiography, Ambulatory; Prognosis; Mortality — beşi de doğrulandı (NLM MeSH servisi; Heart Failure ve Heart Rate, PubMed'de PMID 18675217'ye atanmış MeSH başlıkları olarak) |
+| Ek materyal PDF olarak, ana metinde atıflı | Ek dosya 1 (tablolar, TRIPOD+AI, Not 1) ve protokol PDF'leri; §2.2'de atıf |
+| Kısaltmalar ilk geçtiği yerde açılmalı; SI birimleri | Değişiklik yapılmadı; ayrıca kontrol edilmedi |
+| Sözcük sınırı | Yok (araştırmacı beyanı, 28.11.2026); kılavuz PDF'inde ve Author Hub'da da sınır verilmiyor |
+
+Protokollerin İngilizce çevirileri: `supplementary/protocol_v2_pfc_frozen_EN.md`, `supplementary/protocol_v3_otia_frozen_EN.md` (dondurulmuş kaydın parçası değil; yazar kontrolü bekliyor).
+

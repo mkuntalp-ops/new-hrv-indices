@@ -158,4 +158,5 @@ Betikler var olan çıktıların üzerine yazmayı reddeder. Tam yeniden üretim
 - `music_manuscript_draft_v0.7.{md,docx,pdf}`: başlıkta tasarım, BMJ Open özet başlıkları, "Strengths and limitations of this study" kutusu, ORCID (M. Kuntalp 0000-0002-3381-9026), finansman ifadesi, §2.10 PPI, Software ve Writing – original draft M. Kuntalp'e, dondurulmuş protokoller ek dosya (`docs/manuscript/supplementary/`, SHA-256 eşleşiyor). Analiz ve sayılar değişmedi.
 - Derleme: `scripts/build_music_manuscript.py --version v0.7 --date "28 November 2026" --no-banner --separate-figures`. v0.7 için `tripod_ai_checklist_music_v0.7.md` kullanılır; v0.6 dosyaları ve özetleri değişmedi.
 - DEÜ'nün BMJ açık erişim anlaşması var (araştırmacı beyanı). Commit edilmedi.
+- İkinci geçiş (BMJ Author Hub, 2026-11-28, G31 adayı): numaralı Vancouver kaynaklar, ana tablolar ilk atıf yerinde (`--bmj`), metin içi özet tablolar cümleye çevrildi, ek dosya ayrı (`music_manuscript_supplement_v0.7.*`), şekiller vektör PDF, MeSH anahtar sözcükler, protokollerin İngilizce çevirileri (yazar kontrolü bekliyor) ve PDF'leri. Kayıt: `docs/manuscript/submission_record_v0.7.md`.
 

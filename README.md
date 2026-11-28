@@ -48,7 +48,7 @@ All manuscript tables and figures can be rebuilt directly from the tracked aggre
 .venv/bin/python scripts/build_music_manuscript.py --version v0.6
 ```
 
-Pass `--no-banner` to `scripts/build_music_manuscript.py` to omit the internal draft status banner above the abstract. The BMJ Open version (v0.7) is built with `--version v0.7 --no-banner --separate-figures`; `--separate-figures` replaces the embedded figures with their legends and file names, because BMJ Open takes figures as separate files (`docs/manuscript/figures/`). If `docs/manuscript/tripod_ai_checklist_music_<version>.md` exists, it is used instead of `tripod_ai_checklist_music.md`.
+Pass `--no-banner` to `scripts/build_music_manuscript.py` to omit the internal draft status banner above the abstract. The BMJ Open version (v0.7) is built with `scripts/make_music_r3_figures.py --format pdf` (vector figure copies; BMJ does not accept PNG) and `scripts/build_music_manuscript.py --version v0.7 --bmj`, which places the main tables after the paragraph that first cites them, replaces the figures with their legends and file names, and writes the supplement to `docs/manuscript/music_manuscript_supplement_v0.7.{md,docx,pdf}` (files and digests: `docs/manuscript/submission_record_v0.7.md`). `--separate-figures` alone keeps the v0.6 layout without embedded figures. If `docs/manuscript/tripod_ai_checklist_music_<version>.md` exists, it is used instead of `tripod_ai_checklist_music.md`.
 
 ## Full numerical regeneration from raw PhysioNet MUSIC files
 

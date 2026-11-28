@@ -3,7 +3,9 @@ DRAFT v0.7 (2026-11-28): v0.6 reformatted for BMJ Open (Original research), foll
 guidelines saved by the researcher on 28 November 2026 (comparison: docs/manuscript/bmjopen_uyum_kontrolu.md).
 Changes: title names the design; abstract uses the BMJ Open headings; 'Strengths and limitations of this study'
 box; ORCID; funding wording; patient and public involvement as its own Methods subsection; original protocols
-listed as supplementary files; author contributions completed. No analysis, protocol, index definition or saved
+listed as supplementary files; author contributions completed. Second pass (BMJ Author Hub, 28 November 2026):
+numbered Vancouver references, main tables in the text (built with --bmj), in-text summary tables turned into
+sentences, figures as vector PDF, MeSH keywords, English translations of the frozen protocols. No analysis, protocol, index definition or saved
 numerical output changed. All numbers come from docs/manuscript/music_manuscript_tables.md (generated from saved
 outputs by scripts/make_music_manuscript_tables.py) unless marked otherwise. v0.1–v0.6 are kept unchanged.
 -->
@@ -34,7 +36,7 @@ Corresponding author: Mehmet Kuntalp (mehmet.kuntalp@deu.edu.tr)
 
 **Registration.** Not registered. The protocols were frozen with SHA-256 digests and are available with the code at <https://github.com/mkuntalp-ops/nocturnal-hrv-music>.
 
-**Keywords:** heart rate variability; time irreversibility; heart failure; prognosis; incremental value; Holter
+**Keywords (MeSH):** Heart Failure; Heart Rate; Electrocardiography, Ambulatory; Prognosis; Mortality
 
 ## Strengths and limitations of this study
 
@@ -46,19 +48,19 @@ Corresponding author: Mehmet Kuntalp (mehmet.kuntalp@deu.edu.tr)
 
 ## 1. Introduction
 
-Autonomic markers derived from ambulatory ECG carry prognostic information in chronic heart failure (HF). In the MUSIC (MUerte Súbita en Insuficiencia Cardiaca) study, heart rate turbulence independently predicted all-cause mortality in patients in sinus rhythm [Cygankiewicz 2008]. In patients with ischaemic HF, nonlinear HRV indices discriminated high-risk patients [Voss 2013]. Separating patients with HF from controls is a different task from ranking patients with HF by their future risk of death. A new index therefore has to be tested against a model that already contains established clinical and HRV predictors.
+Autonomic markers derived from ambulatory ECG carry prognostic information in chronic heart failure (HF). In the MUSIC (MUerte Súbita en Insuficiencia Cardiaca) study, heart rate turbulence independently predicted all-cause mortality in patients in sinus rhythm [1]. In patients with ischaemic HF, nonlinear HRV indices discriminated high-risk patients [2]. Separating patients with HF from controls is a different task from ranking patients with HF by their future risk of death. A new index therefore has to be tested against a model that already contains established clinical and HRV predictors.
 
 Time irreversibility of heart period dynamics is one candidate source of additional information. Established measures include:
-- the Porta and Guzik asymmetry indices [Porta 2009; Guzik 2006];
-- ordinal-pattern approaches that compare forward and time-reversed pattern statistics [Martínez 2018; Zanin 2018; reviewed in Zanin 2021].
+- the Porta and Guzik asymmetry indices [3, 4];
+- ordinal-pattern approaches that compare forward and time-reversed pattern statistics [5, 6], reviewed in [7].
 
-At typical Holter sampling rates, equal successive RR values ("ties") are common, and how they are handled affects permutation-based measures: permutation entropy [Bian 2012] and permutation-based irreversibility [Yao 2019].
+At typical Holter sampling rates, equal successive RR values ("ties") are common, and how they are handled affects permutation-based measures: permutation entropy [8] and permutation-based irreversibility [9].
 
 We developed two indices:
 - **PFC** compares the curl of the forward and time-reversed displacement fields in a standardised Poincaré embedding.
-- **OTIA** is a Jensen–Shannon divergence between forward ordinal transitions and their time-reversed conjugates on an alphabet that encodes ties. It is an incremental combination of existing elements: transitions between successive ordinal patterns, as in ordinal partition transition networks [McCullough 2015]; an alphabet in which equal values form patterns of their own [Bian 2012]; and a Jensen–Shannon comparison of forward and time-reversed ordinal statistics, as in TiROP [Martínez 2018].
+- **OTIA** is a Jensen–Shannon divergence between forward ordinal transitions and their time-reversed conjugates on an alphabet that encodes ties. It is an incremental combination of existing elements: transitions between successive ordinal patterns, as in ordinal partition transition networks [10]; an alphabet in which equal values form patterns of their own [8]; and a Jensen–Shannon comparison of forward and time-reversed ordinal statistics, as in TiROP [5].
 
-Both indices were specified before accessing MUSIC using synthetic benchmarks and exploratory comparisons in three open-access PhysioNet databases, distributed under the Open Data Commons Attribution License v1.0 [Goldberger 2000]. We used their published beat-annotation files (RR intervals; no ECG waveforms were processed): 54 healthy and 29 HF 24-h Holter recordings with 128 Hz annotation resolution in `nsr2db` and `chf2db`, and 20 young and 20 older supine recordings with 250 Hz resolution in `fantasia` (118 recordings passing quality control). In those exploratory comparisons (Benjamini–Hochberg false-discovery-rate adjustment across the 10 candidate metrics within each window selection and comparison; repository file `results/physionet_refinement_univariate.csv`), Two window selections were compared: up to 12 clean windows across the 24 h, and the three lowest-heart-rate windows among those with an absolute linear RR trend of at most 15 ms/min (all windows were ranked if fewer than three met this limit). OTIA was lower in HF than in healthy recordings across the 24 h (q = 0.017) but not in the low-heart-rate windows (q = 0.53), and lower in older than in young recordings in the low-heart-rate windows (q = 0.022; q = 0.053 across the 24 h). PFC (`pfc_rms_multi`) separated HF from healthy recordings in the low-heart-rate windows (q < 0.001) but not clearly across the 24 h (q = 0.067), and did not separate older from young recordings in either selection (q = 0.17). The low-heart-rate selection was post hoc and exploratory. These mixed results motivated testing fixed nocturnal windows in an independent HF cohort.
+Both indices were specified before accessing MUSIC using synthetic benchmarks and exploratory comparisons in three open-access PhysioNet databases, distributed under the Open Data Commons Attribution License v1.0 [11]. We used their published beat-annotation files (RR intervals; no ECG waveforms were processed): 54 healthy and 29 HF 24-h Holter recordings with 128 Hz annotation resolution in `nsr2db` and `chf2db`, and 20 young and 20 older supine recordings with 250 Hz resolution in `fantasia` (118 recordings passing quality control). In those exploratory comparisons (Benjamini–Hochberg false-discovery-rate adjustment across the 10 candidate metrics within each window selection and comparison; repository file `results/physionet_refinement_univariate.csv`), Two window selections were compared: up to 12 clean windows across the 24 h, and the three lowest-heart-rate windows among those with an absolute linear RR trend of at most 15 ms/min (all windows were ranked if fewer than three met this limit). OTIA was lower in HF than in healthy recordings across the 24 h (q = 0.017) but not in the low-heart-rate windows (q = 0.53), and lower in older than in young recordings in the low-heart-rate windows (q = 0.022; q = 0.053 across the 24 h). PFC (`pfc_rms_multi`) separated HF from healthy recordings in the low-heart-rate windows (q < 0.001) but not clearly across the 24 h (q = 0.067), and did not separate older from young recordings in either selection (q = 0.17). The low-heart-rate selection was post hoc and exploratory. These mixed results motivated testing fixed nocturnal windows in an independent HF cohort.
 
 We asked whether PFC and OTIA, computed from nocturnal Holter recordings, improve the discrimination of all-cause death beyond clinical covariates and established linear and nonlinear HRV indices. The question concerns discrimination only. We did not aim to develop a model for absolute risk prediction or clinical use.
 
@@ -66,12 +68,12 @@ We asked whether PFC and OTIA, computed from nocturnal Holter recordings, improv
 
 ### 2.1 Data source and study design
 
-We used MUSIC version 1.0.1, distributed by PhysioNet under the Open Database License [MUSIC dataset; Goldberger 2000].
+We used MUSIC version 1.0.1, distributed by PhysioNet under the Open Database License [11, 12].
 - **Enrolment:** 992 consecutive ambulatory patients with chronic HF (NYHA class II–III), from the HF clinics of eight Spanish university hospitals, between April 2003 and December 2004.
-- **Follow-up:** Until November 2008 [Vázquez 2009; Martín-Yebra 2024; dataset documentation].
+- **Follow-up:** Until November 2008 [12-14].
 - **Baseline assessment:** A 24-h Holter recording (3 leads in 96% of patients, according to the dataset documentation) and clinical, echocardiographic and laboratory assessment.
 
-This is a secondary analysis of incremental discrimination. All index definitions and hyperparameters (grid size, kernel bandwidth, lags 1 and 2 for PFC, length-3 13-state alphabet for OTIA, and three-point parabolic R-peak refinement) were fixed in that earlier synthetic and open-PhysioNet development work before MUSIC was accessed. Prediction models were fitted and evaluated within MUSIC by nested cross-validation; there is no external validation of a fixed model. Reporting follows TRIPOD+AI [Collins 2024]; the checklist is in the Supplement.
+This is a secondary analysis of incremental discrimination. All index definitions and hyperparameters (grid size, kernel bandwidth, lags 1 and 2 for PFC, length-3 13-state alphabet for OTIA, and three-point parabolic R-peak refinement) were fixed in that earlier synthetic and open-PhysioNet development work before MUSIC was accessed. Prediction models were fitted and evaluated within MUSIC by nested cross-validation; there is no external validation of a fixed model. Reporting follows TRIPOD+AI [15]; the checklist is in the Supplement.
 
 ### 2.2 Protocols, blinding and evidence status
 
@@ -80,13 +82,13 @@ The two analyses have different evidence status. We report them separately and d
 - **PFC (protocol v2):**
   - The protocol was approved and frozen, with a SHA-256 digest and timestamp, before MUSIC was downloaded.
   - A first analysis run was invalid: survivors, whose exit code is blank in the data file, were treated as having missing outcomes. This excluded 424 patients (reconstruction in Supplementary Table S3).
-  - The invalid run's primary estimate was seen before the valid run: ΔC −0.0024 (95% CI −0.0064 to 0.0017) in a biased cohort of 126 patients [source: protocol v2 implementation log].
+  - The invalid run's primary estimate was seen before the valid run: ΔC −0.0024 (95% CI −0.0064 to 0.0017) in a biased cohort of 126 patients (source: protocol v2 implementation log).
   - The coding was then corrected according to the data dictionary, without changing any model or parameter.
 - **OTIA (protocol v3):**
   - The protocol was written and frozen after the PFC results and the performance of M1 were known.
   - At that point, no association between OTIA and outcome had been examined in any dataset.
   - Protocol v3 limited further confirmatory testing in MUSIC to this single index.
-- **Registration:** Neither protocol was registered in a public registry.
+- **Registration:** Neither protocol was registered in a public registry. Both are provided as supplementary files, exactly as frozen and with English translations.
 - **Post hoc analyses:** Each set of post hoc analyses (penalty grid; reviewer rounds R1, R2 and R3) was defined in writing and frozen with a SHA-256 digest before it was run. The protocols, digests and dated deviation logs are part of the code repository.
 - **Outcome blinding:** Blinding applies to cohort construction, signal processing and feature extraction. It was enforced in code:
   - the cohort manifest was built without loading outcome columns;
@@ -114,7 +116,7 @@ The target population is therefore patients with chronic HF in sinus rhythm, wit
 
 The mapping from the raw exit and cause codes to event indicators is shown at each cohort stage in Supplementary Table S3.
 
-Median follow-up in the analysis cohort was 1,839 days observed and 1,875 days by reverse Kaplan–Meier [source: results/music_r1_summary.json]. Both are longer than the 44-month median follow-up reported in 2008 for the MUSIC sinus-rhythm cohort [Cygankiewicz 2008], in 2009 for all 992 patients [Vázquez 2009] and in the dataset documentation [MUSIC dataset]. The reason for this difference is unknown: neither the reports' abstracts nor the dataset documentation explains it. The earlier analyses may have used a different data cut or definition of follow-up; we did not examine this further. Event counts also differ slightly: the PhysioNet distribution (version 1.0.1) contains 266 deaths among the 992 patients, 205 of them cardiac (Table 2; Supplementary Table S3), consistent with the dataset documentation (94 sudden cardiac, 111 pump failure and 61 non-cardiac deaths), whereas the risk-score report gives 267 and 213 [Vázquez 2009]. The source of this difference is not documented.
+Median follow-up in the analysis cohort was 1,839 days observed and 1,875 days by reverse Kaplan–Meier (source: results/music_r1_summary.json). Both are longer than the 44-month median follow-up reported in 2008 for the MUSIC sinus-rhythm cohort [1], in 2009 for all 992 patients [13] and in the dataset documentation [12]. The reason for this difference is unknown: neither the reports' abstracts nor the dataset documentation explains it. The earlier analyses may have used a different data cut or definition of follow-up; we did not examine this further. Event counts also differ slightly: the PhysioNet distribution (version 1.0.1) contains 266 deaths among the 992 patients, 205 of them cardiac (Supplementary Table S3), consistent with the dataset documentation (94 sudden cardiac, 111 pump failure and 61 non-cardiac deaths), whereas the risk-score report gives 267 and 213 [13]. The source of this difference is not documented.
 
 ### 2.5 ECG processing and index definitions
 
@@ -132,7 +134,7 @@ Median follow-up in the analysis cohort was 1,839 days observed and 1,875 days b
 
 **Comparator indices.**
 - **Linear:** mean RR, SDNN, RMSSD, and LF/HF ratio (Welch power spectral density of the 4-Hz shape-preserving piecewise-cubic resampled and linearly detrended RR series, using Hann segments of up to 1,024 samples [256 s] with 50% overlap; LF 0.04–0.15 Hz, HF 0.15–0.40 Hz).
-- **Nonlinear:** complex correlation measure [Karmakar 2009], Porta and Guzik asymmetry indices [Porta 2009; Guzik 2006], sample entropy (embedding dimension m = 2, Chebyshev tolerance r = 0.2 × SD, self-matches excluded) [Richman 2000], detrended fluctuation analysis short-term scaling exponent DFA α1 (non-overlapping boxes of 4 to 16 beats) [Peng 1995], deceleration capacity (four-point phase-rectified signal averaging at deceleration anchors RRₙ > RRₙ₋₁ with relative step |RRₙ − RRₙ₋₁| / RRₙ₋₁ < 25%, adapted from the 5% filter of Bauer et al. [Bauer 2006]), and LF spectral flatness (Wiener flatness, the ratio of geometric to arithmetic mean of the Welch power spectrum across 0.04–0.15 Hz [Dubnov 2004], included in M1 as a band-limited spectral-shape baseline; related sub-band spectral entropy features of short-term HRV were used by Shao et al. [Shao 2019]).
+- **Nonlinear:** complex correlation measure [16], Porta and Guzik asymmetry indices [3, 4], sample entropy (embedding dimension m = 2, Chebyshev tolerance r = 0.2 × SD, self-matches excluded) [17], detrended fluctuation analysis short-term scaling exponent DFA α1 (non-overlapping boxes of 4 to 16 beats) [18], deceleration capacity (four-point phase-rectified signal averaging at deceleration anchors RRₙ > RRₙ₋₁ with relative step |RRₙ − RRₙ₋₁| / RRₙ₋₁ < 25%, adapted from the 5% filter of Bauer et al. [19]), and LF spectral flatness (Wiener flatness, the ratio of geometric to arithmetic mean of the Welch power spectrum across 0.04–0.15 Hz [20], included in M1 as a band-limited spectral-shape baseline; related sub-band spectral entropy features of short-term HRV were used by Shao et al. [21]).
 - **Porta and Guzik indices as implemented:** with Δₙ = RRₙ₊₁ − RRₙ and points on the line of identity (|Δₙ| ≤ 10⁻¹² ms) excluded, the Porta index is the share of the remaining points with Δₙ < 0 (below the line of identity), and the Guzik index is the share of the summed squared distances to the line of identity (Δₙ²/2) contributed by points with Δₙ > 0 (above the line). Both are uncentred proportions between 0 and 1 (0.5 when the two sides balance), not percentages; a window without off-line points is assigned 0.5. All predictors were standardised before model entry, so this scale does not affect the models.
 
 **PFC (`pfc_rms_multi`).**
@@ -170,26 +172,19 @@ The clinical covariates were:
 - beta-blocker use and amiodarone use;
 - log NT-proBNP.
 
-NT-proBNP was included because its missingness in the outcome-free cohort (9.6%) was below the prespecified threshold of 10%. We fitted this prespecified clinical covariate set within nested cross-validation rather than entering the published MUSIC Risk Score [Vázquez 2009], because that score's variable selection and weights were derived on the same MUSIC cohort and applying them as fixed weights would introduce in-sample optimism.
+NT-proBNP was included because its missingness in the outcome-free cohort (9.6%) was below the prespecified threshold of 10%. We fitted this prespecified clinical covariate set within nested cross-validation rather than entering the published MUSIC Risk Score [13], because that score's variable selection and weights were derived on the same MUSIC cohort and applying them as fixed weights would introduce in-sample optimism.
 
 ### 2.7 Statistical analysis
 
 **Prespecified analyses.**
 
-The model hierarchy was:
-
-| Model | Predictors | Number of predictors |
-|---|---|---|
-| M0 | Clinical covariates + linear HRV | 15 |
-| M1 | M0 + nonlinear HRV | 22 |
-| M2 | M0 + index | 16 |
-| M3 | M1 + index | 23 |
+The model hierarchy was M0 (clinical covariates and linear HRV; 15 predictors), M1 (M0 plus nonlinear HRV; 22 predictors), M2 (M0 plus the index; 16 predictors) and M3 (M1 plus the index; 23 predictors).
 
 All predictors entered linearly after standardisation.
 
-- **Model fitting:** Ridge-penalised Cox models. Nested cross-validation with 5 outer folds stratified on the event (seed 42). The penalty was selected in inner folds by cross-validated partial likelihood [Verweij 1993] from the grid 0.01, 0.1, 1, 10 and 100.
+- **Model fitting:** Ridge-penalised Cox models. Nested cross-validation with 5 outer folds stratified on the event (seed 42). The penalty was selected in inner folds by cross-validated partial likelihood [22] from the grid 0.01, 0.1, 1, 10 and 100.
 - **Data handling:** Imputation and standardisation were fitted on training partitions only.
-- **Discrimination:** Harrell's C [Harrell 1982] of the pooled out-of-fold linear predictors.
+- **Discrimination:** Harrell's C [23] of the pooled out-of-fold linear predictors.
 - **Confidence intervals for ΔC:** Paired, event-stratified subject bootstrap (1,000 resamples) on the fixed out-of-fold predictions. These intervals do not include model-refitting variability.
 - **Primary comparison:** M3 vs M1 for all-cause death.
 - **Success criterion:** Lower 95% confidence limit of ΔC > 0.
@@ -221,7 +216,7 @@ The log transformation was chosen before outcomes were examined: for PFC after a
      - C was computed on the pooled out-of-fold predictions, counting duplicated patients with their multiplicity.
      - We report the 2.5th–97.5th percentiles as an approximate bootstrap percentile range. Each tail rests on about 25 replicates. We also report order-statistic bounds that reflect only the finite number of resamples. The range does not correct the bias of the cross-validation estimate.
      - The grouped splitter was also run once on the original cohort without resampling, beside the primary split.
-  4. Uno's C truncated at τ = 1,095 days [Uno 2011]. τ was chosen below the 5th percentile of survivors' follow-up in the full MUSIC cohort (1,405 days, as stated in the frozen definition); in the analysis cohort, the lower quartile of follow-up among patients without an observed death was 1,808 days (Table 1), so at least three quarters of them were followed beyond τ. The stability of the censoring weights was not assessed directly.
+  4. Uno's C truncated at τ = 1,095 days [24]. τ was chosen below the 5th percentile of survivors' follow-up in the full MUSIC cohort (1,405 days, as stated in the frozen definition); in the analysis cohort, the lower quartile of follow-up among patients without an observed death was 1,808 days (Section 3.1), so at least three quarters of them were followed beyond τ. The stability of the censoring weights was not assessed directly.
   5. Within-fold ΔC with refit-inclusive uncertainty (prompted by a third review). In the same 1,000 resamples and grouped cross-validation as item 3, each held-out fold's C and number of comparable pairs were kept, and the pair-weighted within-fold ΔC was computed in every resample. In this summary, both patients of every pair are scored by the same fitted model, so it is not affected by differences in score scale between folds. The pooled C of every resample reproduced item 3 exactly. The within-fold estimate with the grouped splitter in the original cohort is reported beside the pooled estimate.
 - **Comparable pairs:** As in the C implementation, a patient with an event at time t~i~ was compared with patient j if t~j~ > t~i~, or if t~j~ = t~i~ and j was censored; risk-score ties counted one half. Copies of one patient in a bootstrap sample therefore never form a pair with each other.
 - **Interpretation of resampling summaries:** The share of resamples with ΔC ≥ 0.01 is reported descriptively. It is not a probability that the true gain exceeds 0.01.
@@ -240,17 +235,17 @@ To separate "the index does not measure the intended property" from "the propert
    - Negative (time-reversible) controls: white noise and linear Gaussian AR(2).
    - Positive controls: a nonlinear asymmetric process and a weaker 30:70 mixture of it with AR(2).
    - Generator equations are given with Supplementary Table S5.
-3. **Window-matched surrogates.** For each analysis window, three IAAFT surrogates were generated [Schreiber 1996].
+3. **Window-matched surrogates.** For each analysis window, three IAAFT surrogates were generated [25].
    - Each surrogate has exactly the values of the window and approximately its power spectrum. The algorithm alternates spectral matching and rank ordering, for at most 100 iterations; diagnostics of the surrogates actually used are in Supplementary Table S18.
    - PFC and OTIA of the surrogates were summarised with the analysis rule: for each window, the surrogate reference is the mean of the index over its three surrogates; for each patient, the observed value is the median over the patient's analysis windows and the surrogate reference is the median of the window references.
    - We report the share of patients and windows whose observed value exceeded this reference. This is a descriptive contrast, not a formal test: with three surrogates per window no rejection rate is defined, and no p-values are reported. Differences can arise from nonlinearity, irreversibility, nonstationarity or imperfect spectral matching. We therefore also report the contrast in windows with close spectral matching, with converged surrogates and without ties.
-4. **Within-recording agreement.** Agreement between the summaries of odd- and even-numbered night windows of the same recording, in patients with ≥ 4 windows, as ICC(2,1) [Shrout 1979]. This is not test–retest reliability across nights. We also computed correlations with the comparator indices.
+4. **Within-recording agreement.** Agreement between the summaries of odd- and even-numbered night windows of the same recording, in patients with ≥ 4 windows, as ICC(2,1) [26]. This is not test–retest reliability across nights. We also computed correlations with the comparator indices.
 
-**Software and reproduction.** Analyses used Python 3.12 with NumPy, pandas, SciPy, scikit-learn and the WFDB package. Exact package versions are listed in `requirements-lock.txt`, and one script (`scripts/reproduce_music.sh`) runs every MUSIC step in order from the raw files (<https://github.com/mkuntalp-ops/nocturnal-hrv-music>). In a clean checkout, the script regenerated every saved MUSIC result, intermediate file and manuscript table without numerical differences. The only differences were a logging column added to the code after the primary runs and the recorded code digests; the submitted version, environment and file digests are recorded in the Supplement; the run also exposed, and we fixed, a digest check that failed once a result log had been appended to a frozen definition [source: docs/music_r3_ek_analizler_tanim.md].
+**Software and reproduction.** Analyses used Python 3.12 with NumPy, pandas, SciPy, scikit-learn and the WFDB package. Exact package versions are listed in `requirements-lock.txt`, and one script (`scripts/reproduce_music.sh`) runs every MUSIC step in order from the raw files (<https://github.com/mkuntalp-ops/nocturnal-hrv-music>). In a clean checkout, the script regenerated every saved MUSIC result, intermediate file and manuscript table without numerical differences. The only differences were a logging column added to the code after the primary runs and the recorded code digests; the submitted version, environment and file digests are recorded in the Supplement; the run also exposed, and we fixed, a digest check that failed once a result log had been appended to a frozen definition (source: docs/music_r3_ek_analizler_tanim.md).
 
 ### 2.9 Ethics
 
-This is a secondary analysis of publicly available, de-identified databases distributed by PhysioNet (MUSIC version 1.0.1, and nsr2db, chf2db and fantasia for the development work), used under the terms of their public releases. No new data were collected and no identifiable information was accessed; ethical approval was therefore not required. According to the dataset documentation, the original MUSIC study protocol was approved by the institutional investigation committees of the participating hospitals, and all patients signed informed consent [MUSIC dataset].
+This is a secondary analysis of publicly available, de-identified databases distributed by PhysioNet (MUSIC version 1.0.1, and nsr2db, chf2db and fantasia for the development work), used under the terms of their public releases. No new data were collected and no identifiable information was accessed; ethical approval was therefore not required. According to the dataset documentation, the original MUSIC study protocol was approved by the institutional investigation committees of the participating hospitals, and all patients signed informed consent [12].
 
 ### 2.10 Patient and public involvement
 
@@ -273,39 +268,17 @@ In the analysis cohort (Table 1), median age was 63 years and median LVEF 35%; 2
 
 ### 3.2 Primary analysis
 
-The model hierarchy had moderate discrimination (Table 3):
+The model hierarchy had moderate discrimination: the cross-validated C was 0.698 for M0 and 0.702 for M1 (Table 3).
 
-| Model | Cross-validated C |
-|---|---|
-| M0 | 0.698 |
-| M1 | 0.702 |
-
-Neither index met the prespecified criterion (Table 4):
-
-| Comparison | ΔC (95% CI) | C of M3 |
-|---|---|---|
-| M1 + PFC vs M1 | −0.0019 (−0.0042 to 0.0001) | 0.700 |
-| M1 + OTIA vs M1 | 0.0033 (−0.0032 to 0.0088) | 0.705 |
+Neither index met the prespecified criterion (Table 4). ΔC was −0.0019 (95% CI −0.0042 to 0.0001) for M1 + PFC vs M1 and 0.0033 (−0.0032 to 0.0088) for M1 + OTIA vs M1.
 
 These intervals are conditional on the fitted out-of-fold predictions.
 
 ### 3.3 Supportive analyses
 
-All supportive estimates had confidence intervals that included zero (Table 4):
+All supportive estimates had confidence intervals that included zero: multiple imputation (n = 563, 126 deaths), cardiac death, death or transplantation, and each index added to M0 (Table 4).
 
-| Analysis | PFC ΔC (95% CI) | OTIA ΔC (95% CI) |
-|---|---|---|
-| Multiple imputation (n = 563, 126 deaths) | −0.0021 (−0.0076 to 0.0035) | 0.0008 (−0.0062 to 0.0078) |
-| Cardiac death | 0.0018 (−0.0093 to 0.0141) | 0.0013 (−0.0115 to 0.0138) |
-| Death or transplantation | 0.0018 (−0.0069 to 0.0095) | −0.0018 (−0.0106 to 0.0054) |
-| Index added to M0 | −0.0016 (−0.0042 to 0.0009) | −0.0015 (−0.0117 to 0.0070) |
-
-In the descriptive Cox models (Table 5):
-
-| Index | HR per SD of log(index) | Wald 95% CI | Bootstrap 95% CI |
-|---|---|---|---|
-| PFC | 1.02 | 0.80 to 1.31 | 0.75 to 1.37 |
-| OTIA | 0.85 | 0.69 to 1.05 | 0.65 to 1.05 |
+In the descriptive Cox models, the hazard ratio per SD of log(index) was 1.02 for PFC (Wald 95% CI 0.80 to 1.31) and 0.85 for OTIA (0.69 to 1.05); bootstrap intervals are in Table 5.
 
 The global Schoenfeld tests did not indicate a departure from proportional hazards (p = 0.59 and 0.72).
 
@@ -381,10 +354,7 @@ The global Schoenfeld tests did not indicate a departure from proportional hazar
 
 **Window-matched IAAFT surrogates (Supplementary Tables S13 and S14).**
 
-| Index | Observed, median of patient medians | Surrogate reference, median | Patients with observed > surrogate reference |
-|---|---|---|---|
-| PFC | 0.0962 | 0.0620 | 96% |
-| OTIA | 0.0206 | 0.0067 | 99% |
+- The median of the patient medians was 0.0962 for observed PFC and 0.0620 for its surrogate reference, and 0.0206 and 0.0067 for OTIA. The observed value exceeded the surrogate reference in 96% of patients for PFC and 99% for OTIA.
 
 - At the window level, observed values exceeded the surrogates in 88% (PFC) and 86% (OTIA) of windows. This held in every window-length band.
 - These are shares of patients or windows whose observed value exceeded the surrogate reference (window: mean of three surrogates; patient: median of the window references), not rejection rates of a formal test.
@@ -423,7 +393,7 @@ Other explanations are possible, and our design cannot fully separate them:
 2. Within an HF population, between-patient variation in these indices may be unrelated to mortality risk; in Table 1, medians and interquartile ranges of both PFC and OTIA already overlapped closely between patients who died and those without an observed death, consistent with weak marginal separation in this cohort.
 3. Nocturnal windows without sleep staging may add noise.
 
-Adding the nonlinear HRV indices to clinical covariates and linear HRV also changed C little (M0 0.698 vs M1 0.702; not a prespecified test). M1 is a comprehensive prespecified comparator, not an established best-performing clinical benchmark, and this change does not show how much room remains for a different marker. Markers not included here, such as heart rate turbulence [Cygankiewicz 2008] or Holter arrhythmia variables used in the original MUSIC score [Vázquez 2009], may behave differently.
+Adding the nonlinear HRV indices to clinical covariates and linear HRV also changed C little (M0 0.698 vs M1 0.702; not a prespecified test). M1 is a comprehensive prespecified comparator, not an established best-performing clinical benchmark, and this change does not show how much room remains for a different marker. Markers not included here, such as heart rate turbulence [1] or Holter arrhythmia variables used in the original MUSIC score [13], may behave differently.
 
 ### 4.4 Strengths and limitations
 
@@ -441,7 +411,7 @@ Adding the nonlinear HRV indices to clinical covariates and linear HRV also chan
 - **Uncertainty of ΔC:** The primary intervals do not capture refitting variability and were narrower than the refit-inclusive ranges in this study. The refit-inclusive ranges are approximate, based on 1,000 replicates, and their endpoints still carry Monte Carlo error. The choice of splitter and pooled vs within-fold aggregation shifted ΔC by a few thousandths (Table 6).
 - **Selected cohort:** The rhythm and device exclusions removed 104 of the 253 deaths among patients with a Holter recording (rhythm 100, device 4). All eligibility steps together removed 150 of 266 deaths. The results apply to patients in sinus rhythm without pacing devices who have adequate night recordings. Imputation does not address this selection.
 - **Sample size:** No formal sample size calculation or precision target was set, and the data do not resolve increments of the size discussed here (about 0.01 in C) precisely.
-- **Outcome adjudication:** Causes of death come from the original MUSIC study. The dataset documentation defines sudden cardiac death (a witnessed death within 60 min of new symptoms unless a non-cardiac cause was obvious, an unwitnessed death within 24 h without preexisting progressive circulatory failure or another cause, or a death during attempted resuscitation) and pump failure death (an in-hospital death from refractory progressive end-stage heart failure), with follow-up visits every 6 months [MUSIC dataset]. It does not describe who classified the deaths or whether they were blinded to baseline data, so we cannot report outcome-assessor blinding; we used the distributed cause codes as given. This is separate from the blinding of our own feature extraction (Section 2.2).
+- **Outcome adjudication:** Causes of death come from the original MUSIC study. The dataset documentation defines sudden cardiac death (a witnessed death within 60 min of new symptoms unless a non-cardiac cause was obvious, an unwitnessed death within 24 h without preexisting progressive circulatory failure or another cause, or a death during attempted resuscitation) and pump failure death (an in-hospital death from refractory progressive end-stage heart failure), with follow-up visits every 6 months [12]. It does not describe who classified the deaths or whether they were blinded to baseline data, so we cannot report outcome-assessor blinding; we used the distributed cause codes as given. This is separate from the blinding of our own feature extraction (Section 2.2).
 - **Scope of evaluation:**
   - Calibration and decision-curve analysis were not done, because the question is limited to ranking; no usable risk model was developed or validated, and no absolute risk predictions are reported.
   - Heterogeneity across centres, subgroups and fairness were not examined.
@@ -458,7 +428,7 @@ In this selected MUSIC cohort, adding PFC or OTIA to a prespecified clinical and
 
 ## Data and code availability
 
-MUSIC is available from PhysioNet (doi:10.13026/z3m7-rf58). Code, frozen protocols and post hoc definitions with SHA-256 digests, dated deviation logs, the environment lockfile, the regeneration script and aggregate results are available at <https://github.com/mkuntalp-ops/nocturnal-hrv-music>. No patient-level MUSIC data (derived tables or out-of-fold predictions) are posted, and the repository contains no record-level data. The PhysioNet development databases (`nsr2db`, `chf2db`, `fantasia`) are available from PhysioNet under the Open Data Commons Attribution License v1.0 [Goldberger 2000].
+MUSIC is available from PhysioNet (doi:10.13026/z3m7-rf58). Code, frozen protocols and post hoc definitions with SHA-256 digests, dated deviation logs, the environment lockfile, the regeneration script and aggregate results are available at <https://github.com/mkuntalp-ops/nocturnal-hrv-music>. No patient-level MUSIC data (derived tables or out-of-fold predictions) are posted, and the repository contains no record-level data. The PhysioNet development databases (`nsr2db`, `chf2db`, `fantasia`) are available from PhysioNet under the Open Data Commons Attribution License v1.0 [11].
 
 ## Funding, competing interests, author contributions
 
@@ -472,34 +442,34 @@ MUSIC is available from PhysioNet (doi:10.13026/z3m7-rf58). Code, frozen protoco
 
 ## References
 
-The bibliographic record of each reference was verified at DOI level (Crossref/PubMed/DataCite). For each reference, `docs/music_kaynakca_dogrulama.md` (section 6) gives its verification status, where it is cited, the claim it supports, and whether that support was checked against the full text, the abstract or only against the bibliographic record. Retraction and correction notices were queried in Crossref on 28 November 2026: none of the cited works has been retracted, and the only notice (for the TRIPOD+AI statement) corrects author affiliations. Reference style is to be set for the target journal.
+The bibliographic record of each reference was verified at DOI level (Crossref/PubMed/DataCite). For each reference, `docs/music_kaynakca_dogrulama.md` (section 6) gives its verification status, where it is cited, the claim it supports, and whether that support was checked against the full text, the abstract or only against the bibliographic record. Retraction and correction notices were queried in Crossref on 28 November 2026: none of the cited works has been retracted, and the only notice (for the TRIPOD+AI statement) corrects author affiliations. References are numbered in order of first citation and formatted in the BMJ Vancouver style (first three authors, then et al); author lists, volumes and pages were taken from the Crossref and DataCite records of each DOI on 28 November 2026, and from PubMed (PMID 7069920) for the Harrell 1982 author list, which Crossref gives incomplete.
 
-1. Bauer A, et al. Deceleration capacity of heart rate as a predictor of mortality after myocardial infarction: cohort study. Lancet. 2006;367(9523):1674–1681. doi:10.1016/S0140-6736(06)68735-7
-2. Bian C, et al. Modified permutation-entropy analysis of heartbeat dynamics. Phys Rev E. 2012. doi:10.1103/physreve.85.021906
-3. Collins GS, et al. TRIPOD+AI statement: updated guidance for reporting clinical prediction models that use regression or machine learning methods. BMJ. 2024;385:e078378. doi:10.1136/bmj-2023-078378
-4. Cygankiewicz I, et al. Heart rate turbulence predicts all-cause mortality and sudden death in congestive heart failure patients. Heart Rhythm. 2008;5(8):1095–1102. doi:10.1016/j.hrthm.2008.04.017
-5. Dubnov S. Generalization of spectral flatness measure for non-Gaussian linear processes. IEEE Signal Process Lett. 2004;11(8):698–701. doi:10.1109/LSP.2004.831663
-6. Goldberger AL, et al. PhysioBank, PhysioToolkit, and PhysioNet. Circulation. 2000. doi:10.1161/01.CIR.101.23.e215
-7. Guzik P, et al. Heart rate asymmetry by Poincaré plots of RR intervals. Biomed Tech. 2006. doi:10.1515/bmt.2006.054
-8. Harrell FE, et al. Evaluating the yield of medical tests. JAMA. 1982. doi:10.1001/jama.1982.03320430047030
-9. Karmakar CK, et al. Complex Correlation Measure: a novel descriptor for Poincaré plot. BioMed Eng OnLine. 2009;8:17. doi:10.1186/1475-925X-8-17
-10. Martínez JH, et al. Detection of time reversibility in time series by ordinal patterns analysis. Chaos. 2018. doi:10.1063/1.5055855
-11. Martín-Yebra A, et al. The MUSIC database: sudden cardiac death in heart failure patients. Computing in Cardiology. 2024. doi:10.22489/CinC.2024.355
-12. McCullough M, et al. Time lagged ordinal partition networks for capturing dynamics of continuous dynamical systems. Chaos. 2015;25:053101. doi:10.1063/1.4919075
-13. MUSIC (Sudden Cardiac Death in Chronic Heart Failure), version 1.0.1. PhysioNet. doi:10.13026/z3m7-rf58
-14. Peng CK, et al. Quantification of scaling exponents and crossover phenomena in nonstationary heartbeat time series. Chaos. 1995;5(1):82–87. doi:10.1063/1.166141
-15. Porta A, et al. Assessment of cardiovascular regulation through irreversibility analysis of heart period variability. Phil Trans R Soc A. 2009. doi:10.1098/rsta.2008.0265
-16. Richman JS, Moorman JR. Physiological time-series analysis using approximate entropy and sample entropy. Am J Physiol Heart Circ Physiol. 2000;278(6):H2039–H2049. doi:10.1152/ajpheart.2000.278.6.H2039
-17. Schreiber T, Schmitz A. Improved surrogate data for nonlinearity tests. Phys Rev Lett. 1996;77:635. doi:10.1103/PhysRevLett.77.635
-18. Shao S, et al. Obstructive sleep apnea recognition based on multi-bands spectral entropy analysis of short-time heart rate variability. Entropy. 2019;21(8):812. doi:10.3390/e21080812
-19. Shrout PE, Fleiss JL. Intraclass correlations: uses in assessing rater reliability. Psychol Bull. 1979. doi:10.1037/0033-2909.86.2.420
-20. Uno H, et al. On the C-statistics for evaluating overall adequacy of risk prediction procedures with censored survival data. Stat Med. 2011. doi:10.1002/sim.4154
-21. Vázquez R, et al. The MUSIC Risk score: a simple method for predicting mortality in ambulatory patients with chronic heart failure. Eur Heart J. 2009;30(9):1088–1096. doi:10.1093/eurheartj/ehp032
-22. Verweij PJM, van Houwelingen HC. Cross-validation in survival analysis. Stat Med. 1993. doi:10.1002/sim.4780122407
-23. Voss A, et al. Short-term vs. long-term heart rate variability in ischemic cardiomyopathy risk stratification. Front Physiol. 2013;4:364. doi:10.3389/fphys.2013.00364
-24. Yao W, et al. Equal heartbeat intervals and their effects on the nonlinearity of permutation-based time irreversibility. Phys Lett A. 2019. doi:10.1016/j.physleta.2019.03.002
-25. Zanin M, et al. Assessing time series reversibility through permutation patterns. Entropy. 2018. doi:10.3390/e20090665
-26. Zanin M, Papo D. Algorithmic approaches for assessing irreversibility in time series: review and comparison. Entropy. 2021. doi:10.3390/e23111474
+1. Cygankiewicz I, Zareba W, Vázquez R, et al. Heart rate turbulence predicts all-cause mortality and sudden death in congestive heart failure patients. Heart Rhythm 2008;5(8):1095–1102. doi:10.1016/j.hrthm.2008.04.017
+2. Voss A, Schroeder R, Vallverdú M, et al. Short-term vs. long-term heart rate variability in ischemic cardiomyopathy risk stratification. Front Physiol 2013;4:364. doi:10.3389/fphys.2013.00364
+3. Porta A, D'Addio G, Bassani T, et al. Assessment of cardiovascular regulation through irreversibility analysis of heart period variability. Philos Trans A Math Phys Eng Sci 2009;367(1892):1359–1375. doi:10.1098/rsta.2008.0265
+4. Guzik P, Piskorski J, Krauze T, et al. Heart rate asymmetry by Poincaré plots of RR intervals. Biomed Tech (Berl) 2006;51(4):272–275. doi:10.1515/bmt.2006.054
+5. Martínez JH, Herrera-Diestra JL, Chavez M. Detection of time reversibility in time series by ordinal patterns analysis. Chaos 2018;28(12):123111. doi:10.1063/1.5055855
+6. Zanin M, Rodríguez-González A, Menasalvas Ruiz E, et al. Assessing time series reversibility through permutation patterns. Entropy 2018;20(9):665. doi:10.3390/e20090665
+7. Zanin M, Papo D. Algorithmic approaches for assessing irreversibility in time series: review and comparison. Entropy 2021;23(11):1474. doi:10.3390/e23111474
+8. Bian C, Qin C, Ma QDY, et al. Modified permutation-entropy analysis of heartbeat dynamics. Phys Rev E 2012;85(2):021906. doi:10.1103/physreve.85.021906
+9. Yao W, Yao W, Wang J. Equal heartbeat intervals and their effects on the nonlinearity of permutation-based time irreversibility. Phys Lett A 2019;383(15):1764–1771. doi:10.1016/j.physleta.2019.03.002
+10. McCullough M, Small M, Stemler T, et al. Time lagged ordinal partition networks for capturing dynamics of continuous dynamical systems. Chaos 2015;25(5):053101. doi:10.1063/1.4919075
+11. Goldberger AL, Amaral LAN, Glass L, et al. PhysioBank, PhysioToolkit, and PhysioNet. Circulation 2000;101(23):e215. doi:10.1161/01.CIR.101.23.e215
+12. Martín-Yebra A, Martínez JP, Laguna P. MUSIC (Sudden Cardiac Death in Chronic Heart Failure) (version 1.0.1). PhysioNet [dataset]. 2025. doi:10.13026/z3m7-rf58
+13. Vázquez R, Bayes-Genis A, Cygankiewicz I, et al. The MUSIC Risk score: a simple method for predicting mortality in ambulatory patients with chronic heart failure. Eur Heart J 2009;30(9):1088–1096. doi:10.1093/eurheartj/ehp032
+14. Martín-Yebra A, Bayés de Luna A, Vázquez R, et al. The MUSIC database: sudden cardiac death in heart failure patients. Comput Cardiol 2024;51. doi:10.22489/CinC.2024.355
+15. Collins GS, Moons KGM, Dhiman P, et al. TRIPOD+AI statement: updated guidance for reporting clinical prediction models that use regression or machine learning methods. BMJ 2024;385:e078378. doi:10.1136/bmj-2023-078378
+16. Karmakar CK, Khandoker AH, Gubbi J, et al. Complex Correlation Measure: a novel descriptor for Poincaré plot. Biomed Eng Online 2009;8(1):17. doi:10.1186/1475-925X-8-17
+17. Richman JS, Moorman JR. Physiological time-series analysis using approximate entropy and sample entropy. Am J Physiol Heart Circ Physiol 2000;278(6):H2039–H2049. doi:10.1152/ajpheart.2000.278.6.H2039
+18. Peng CK, Havlin S, Stanley HE, et al. Quantification of scaling exponents and crossover phenomena in nonstationary heartbeat time series. Chaos 1995;5(1):82–87. doi:10.1063/1.166141
+19. Bauer A, Kantelhardt JW, Barthel P, et al. Deceleration capacity of heart rate as a predictor of mortality after myocardial infarction: cohort study. Lancet 2006;367(9523):1674–1681. doi:10.1016/S0140-6736(06)68735-7
+20. Dubnov S. Generalization of spectral flatness measure for non-Gaussian linear processes. IEEE Signal Process Lett 2004;11(8):698–701. doi:10.1109/LSP.2004.831663
+21. Shao S, Wang T, Song C, et al. Obstructive sleep apnea recognition based on multi-bands spectral entropy analysis of short-time heart rate variability. Entropy 2019;21(8):812. doi:10.3390/e21080812
+22. Verweij PJM, van Houwelingen HC. Cross-validation in survival analysis. Stat Med 1993;12(24):2305–2314. doi:10.1002/sim.4780122407
+23. Harrell FE, Califf RM, Pryor DB, et al. Evaluating the yield of medical tests. JAMA 1982;247(18):2543–2546. doi:10.1001/jama.1982.03320430047030
+24. Uno H, Cai T, Pencina MJ, et al. On the C-statistics for evaluating overall adequacy of risk prediction procedures with censored survival data. Stat Med 2011;30(10):1105–1117. doi:10.1002/sim.4154
+25. Schreiber T, Schmitz A. Improved surrogate data for nonlinearity tests. Phys Rev Lett 1996;77(4):635–638. doi:10.1103/PhysRevLett.77.635
+26. Shrout PE, Fleiss JL. Intraclass correlations: uses in assessing rater reliability. Psychol Bull 1979;86(2):420–428. doi:10.1037/0033-2909.86.2.420
 
 ## Figures
 
@@ -509,7 +479,7 @@ The bibliographic record of each reference was verified at DOI level (Crossref/P
 
 ## Supplement
 
-The TRIPOD+AI checklist mapping is in docs/manuscript/tripod_ai_checklist_music.md. The original study protocols are supplied as supplementary files exactly as frozen (written in Turkish): protocol v2 for PFC (docs/manuscript/supplementary/protocol_v2_pfc_frozen.md; SHA-256 54526015…c777a3, frozen 24 November 2026) and protocol v3 for OTIA (docs/manuscript/supplementary/protocol_v3_otia_frozen.md; SHA-256 a8f54b93…6554b5e, frozen 25 November 2026). Each file reproduces the frozen text byte for byte; the dated change and implementation records added after freezing are in docs/music_protokol_v2.md and docs/music_protokol_v3_otia.md. Supplementary Tables S1–S18 are in docs/manuscript/music_manuscript_tables.md. The code version, reproduction command, environment lockfile and SHA-256 digests of the submitted files are in docs/manuscript/submission_record_v0.6.md.
+This online supplementary material contains Supplementary Tables S1–S18, the TRIPOD+AI checklist and Supplementary Note 1. The two original study protocols are supplied as separate supplementary files, each exactly as frozen (written in Turkish) and with an English translation: protocol v2 for PFC (frozen 24 November 2026; SHA-256 54526015b41d23b342a8f308d6351fcfa52470e7b56e9beae4f2ab1a59c777a3) and protocol v3 for OTIA (frozen 25 November 2026; SHA-256 a8f54b93b5c538c4bfe01c5545f6ecea38faf496705a57103676db5986554b5e). The frozen files reproduce the frozen text byte for byte; the translations are not part of the frozen record. The dated change and implementation records added after freezing, the code version, the reproduction command, the environment lockfile and the SHA-256 digests of the submitted files are in the public code repository (<https://github.com/mkuntalp-ops/nocturnal-hrv-music>).
 
 ### Supplementary Note 1. Worked OTIA example with ties
 
