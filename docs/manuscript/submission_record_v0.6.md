@@ -1,6 +1,6 @@
 # Submission record — draft v0.6
 
-Updated 2026-11-28 (G21: Figure 2 caption states that all rows other than the pooled row in A are post hoc; 2026-11-27, G20: correction of the §4.1 ridge-penalty sentence and the §1 development-data sentence after verification against saved results; earlier the same day M1–M3 text clarifications and record fix m3; no analysis, code or numerical result changed). This
+Updated 2026-11-28 (G22: G21 commit pinned by full hash; evidence types separated; table/figure-to-input map and PDF image check added; G21: Figure 2 caption states that all rows other than the pooled row in A are post hoc; 2026-11-27, G20: correction of the §4.1 ridge-penalty sentence and the §1 development-data sentence after verification against saved results; earlier the same day M1–M3 text clarifications and record fix m3; no analysis, code or numerical result changed). This
 file states the code version, environment, commands and SHA-256 digests behind the submission-candidate files. It is not a
 statement that the submission is complete (open items: `docs/manuscript/gonderim_kontrolu_v0.6.md`, section 4).
 
@@ -10,7 +10,8 @@ statement that the submission is complete (open items: `docs/manuscript/gonderim
 - Local `main` parent commits: `a7825e86e70a50b5491e5c1c12af19745c5a9003` (`a7825e8`, v0.6 package, R3 analyses and reproducibility tooling) and `81afe7900b9db8229a07af515a054d490e715f2a` (`81afe79`, data-availability narrowing, 2026-11-27).
 - `3c05a611aba5ae3a1322436f528802ab366c731e` (`3c05a61`, on top of `81afe79`): commits the M1–M3 manuscript text/reference clarifications (`docs/manuscript/music_manuscript_draft_v0.6.md`, `docs/music_kaynakca_dogrulama.md`), the rebuilt v0.6 manuscript files and the updated tracking records (`submission_record_v0.6.md`, `gonderim_kontrolu_v0.6.md`, `HANDOFF.md`) (G19; no code, protocol, table-generation script or result file differs from `81afe79`).
 - `9fd1e3f` (G20, on top of `3c05a61`, 2026-11-27): the §1 and §4.1 corrections below, the rebuilt manuscript files and these records (not pushed).
-- G21 (2026-11-28, on top of `9fd1e3f`): Figure 2 caption sentence below, rebuilt manuscript files and these records (committed on top of `9fd1e3f`; `git log -1` gives its hash; not pushed).
+- `a9b7ba358d922d41ae8309bb2da2418d93f3bd89` (`a9b7ba3`, G21, on top of `9fd1e3f`, 2026-11-28): Figure 2 caption sentence below, rebuilt manuscript files and these records (not pushed). **The submitted manuscript files are those of this commit;** their digests are in the table below.
+- G22 (2026-11-28, on top of `a9b7ba3`): changes only this record, `gonderim_kontrolu_v0.6.md` and `HANDOFF.md` (the evidence section below); no manuscript, table, figure, code or result file differs from `a9b7ba3`.
 
 ## Environment
 
@@ -41,7 +42,7 @@ Tables, figures and manuscript files from the saved aggregate outputs (no `data/
 
 Pass `--no-banner` to `scripts/build_music_manuscript.py` to omit the internal draft status banner above the abstract.
 
-Tests: `.venv/bin/python -m pytest -q` → 95 passed (2026-11-27).
+Tests: `.venv/bin/python -m pytest -q` → 95 passed (2026-11-27; again 2026-11-28 on the G21 working tree before commit `a9b7ba3`).
 
 A clean-clone regeneration of every MUSIC result was run for draft v0.5 (commit `d888513` plus the reviewer-round-3
 scripts; `results/music_r3_c6_regeneration_comparison.csv`): no numerical differences.
@@ -92,6 +93,49 @@ is now shown as `1.000` instead of `1` (same value). Tables, combined markdown, 
 commands above; the combined markdown and DOCX text differ from the previous build only in that cell (PDF text not
 compared: no PDF text extractor installed). Previous digests: tables `3c43e5e9…`, combined `4c095813…`, DOCX
 `263abf45…`, PDF `f3dc6c73…`, `make_music_manuscript_tables.py` `e39a6abe…`, `build_music_manuscript.py` `ff24dd29…`.
+
+## Evidence for the submitted version (`a9b7ba3`), by type
+
+The checks below are of different kinds and are not interchangeable. In particular, **no end-to-end regeneration from
+the raw MUSIC files was run on `a9b7ba3`.**
+
+1. **End-to-end numerical regeneration (2026-11-27; not repeated at G21).** `scripts/reproduce_music.sh` from the raw
+   MUSIC 1.0.1 files on snapshot `d64dd18f` of the working tree at that time (details in "Regeneration with the v0.6
+   scripts" above; comparison `results/music_v06_regeneration_comparison.csv`). The code-review fixes (G17–G18) changed
+   `scripts/make_music_manuscript_tables.py`, `scripts/build_music_manuscript.py` and the location of `frozen_part()`
+   after this run; no model, protocol or estimate code changed. G19–G21 changed only manuscript text and records.
+2. **Correction of the comparison output (2026-11-27).** The corrected comparison script was rerun on the *same*
+   regenerated outputs of item 1 (`results/music_v06_regeneration_comparison_fixed.csv`, SHA-256 in the table above).
+   This is a recomputation of the comparison, not a second regeneration.
+3. **Package checks on the `a9b7ba3` files (2026-11-28; from saved aggregate outputs only, no `data/` input).**
+   - `scripts/make_music_manuscript_tables.py`, run with output redirected to a temporary file and without the
+     patient-level analysis table (so Table 1 came from `results/music_baseline_table1.csv`), produced a file
+     byte-identical to `docs/manuscript/music_manuscript_tables.md`.
+   - `scripts/make_music_r3_figures.py`, run with output redirected to a temporary directory, produced both PNG files
+     byte-identical to `docs/manuscript/figures/` (same SHA-256 as in the table above).
+   - PDF/PNG parity: the two image XObjects in `music_manuscript_draft_v0.6.pdf` (RGB 2160 × 960 and 2220 × 1080, each
+     with a greyscale soft mask) were decoded (Flate; PNG and TIFF predictors) and compared with the RGBA pixels of
+     `fig1_synthetic_controls.png` and `fig2_delta_c_sources.png`: RGB and alpha identical (maximum difference 0).
+     The PDF has no other image, and `fig2_delta_c_summary.png` (v0.5) is not referenced by the v0.6 text.
+   - Every value plotted in Figures 1–2 was printed from the plotting functions and compared with the tables listed
+     below (4 decimals): all equal.
+
+### Central tables and figures and the aggregate files they are built from
+
+All inputs are tracked in Git at `a9b7ba3` (SHA-256 at that commit).
+
+| Item | Built by | Input files (`results/`) |
+|---|---|---|
+| Table 1 | `make_music_manuscript_tables.py` | `music_baseline_table1.csv` (`66159aa9…`); note on 'No observed death': `music_outcome_audit.csv` |
+| Table 2 | same | `music_flow.csv` (`c7cc0d45…`) |
+| Table 3 | same | `music_primary.csv` (`d13ca8a4…`), `music_v3_primary.csv` (`0a0482a4…`) |
+| Table 4 | same | as Table 3, plus `music_mi_pooled.csv` (`ea922d30…`), `music_v3_mi_pooled.csv` (`16ff152c…`), `music_cardiac_main.csv` (`6bca8aa7…`), `music_v3_cardiac_main.csv` (`c06c8d7a…`), `music_d1_death_or_tx.csv` (`bdfd9460…`), `music_v3_d1_death_or_tx.csv` (`206b120e…`) |
+| Table 5 | same | `music_hr_log_pfc.csv` (`f60fb6db…`), `music_v3_hr_log_otia.csv` (`1fb9236c…`) |
+| Table 6 | same | as Table 3, plus `music_r2_c3b_summary.csv` (`a8d5af8d…`), `music_r3_c5_summary.csv` (`4bb65792…`), `music_r3_c5_original.csv` (`0d355fff…`) |
+| Figure 1 | `make_music_r3_figures.py` | `music_index_synthetic_controls.csv` (`c478d094…`; = Supplementary Table S5, continuous rows), `music_r2_surrogate_floor.csv` (`58525795…`; = S13, patient rows) |
+| Figure 2 | same | the Table 6 inputs, plus `music_r1_c4_uno.csv` (`cd1668f1…`; = S11) and `music_r1_c2_summary.csv` (`5640c772…`; = S9) |
+
+Supplementary Tables S1–S18 are built by the same table script; its `pd.read_csv` calls name each input file.
 
 ## Frozen protocols and post hoc definitions
 
