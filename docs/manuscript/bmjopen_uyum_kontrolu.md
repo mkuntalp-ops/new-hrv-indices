@@ -114,6 +114,7 @@ Dış yeniden denetim (Antigravity raporu, araştırmacı tarafından yapıştı
 | CODE-06 / PAPER-09: şekil açıklamalarında yükleme dosya adı | Geçerli | `build_music_manuscript.py --no-file-labels` seçeneği eklendi (varsayılan davranış değişmedi; v0.7 birleşik md çıktıları yeniden derlemede bayt düzeyinde aynı, docx dosyaları yeniden derlemede bayt düzeyinde farklı, girdi md aynı; fark büyük olasılıkla paket meta verisi, ayrıca incelenmedi); v0.8 bu seçenekle derlendi |
 | CODE-02 / PAPER-10: gönderim paketi ve açık depo | Gönderim klasörü v0.8 kesinleşince üretilecek; açık depo güncellemesi ayrı açık onay gerektirir | Yapılmadı |
 
+Commit: G33 `9b09ed0f29fba14dbebf1774d2e642cc90568232` (aşağıdaki özetler bu commit'teki dosyalara aittir; push edilmedi).
 Derleme: `scripts/build_music_manuscript.py --version v0.8 --date "28 November 2026" --bmj --no-file-labels`. Denetim:
 `.venv/bin/python -m pytest -q` 96 passed; v0.7 çıktılarının SHA-256 değerleri değişmedi; derlenmiş docx'te "File:",
 "source:" ve kaynakça doğrulama notu yok. Ek düzeltme (aynı gün, araştırmacının paylaştığı kaynakça denetim notu üzerine): kaynak 3 (Porta 2009) ve 9 (Yao 2019) başlıkları Crossref kayıtlarına göre tamamlandı; veri erişilebilirlik bölümünde MUSIC veri setine [12] ile atıf verildi. 26 DOI Crossref/DataCite ile yeniden sorgulandı (`docs/music_kaynakca_dogrulama.md` §7); metinde 1–26 arası her numaraya atıf var.
