@@ -40,7 +40,7 @@
 | 18c | Protocol access | Methods 2.2; protocols, post hoc definitions and SHA-256 digests in the public code repository (<https://github.com/mkuntalp-ops/nocturnal-hrv-music>) |
 | 18d | Registration | Methods 2.2: not registered |
 | 18e | Data availability | PhysioNet DOI |
-| 18f | Code availability | Public repository <https://github.com/mkuntalp-ops/nocturnal-hrv-music> (snapshot without history of the development repository); `requirements-lock.txt`, `scripts/reproduce_music.sh` (Methods 2.8, Data and code availability). No licence file yet (**open – authors**) |
+| 18f | Code availability | Public repository <https://github.com/mkuntalp-ops/nocturnal-hrv-music> (snapshot without history of the development repository); `requirements-lock.txt`, `scripts/reproduce_music.sh` (Methods 2.8, Data and code availability). Code under the MIT licence; licences of documents and results in the repository README (author names in the copyright line to be added by the authors) |
 | 19 | Patient and public involvement | **Open – authors**: Methods 2.9 placeholder |
 | 20a | Participant flow, outcomes, follow-up | Table 2; Results 3.1 (observed and reverse KM follow-up) |
 | 20b | Characteristics, events, missing data | Table 1; Table 2 |

@@ -1,6 +1,6 @@
 # Submission record — draft v0.6
 
-Updated 2026-11-28 (G25: PAPER-004–008 text corrections after verification; G24: repository link in the manuscript and TRIPOD checklist; G23: MIMIC small-count suppression and public snapshot `mkuntalp-ops/nocturnal-hrv-music`; README updated; G22: G21 commit pinned by full hash; evidence types separated; table/figure-to-input map and PDF image check added; G21: Figure 2 caption states that all rows other than the pooled row in A are post hoc; 2026-11-27, G20: correction of the §4.1 ridge-penalty sentence and the §1 development-data sentence after verification against saved results; earlier the same day M1–M3 text clarifications and record fix m3; no analysis, code or numerical result changed). This
+Updated 2026-11-28 (G26: licence file and README licence section; TRIPOD 18f; G25: PAPER-004–008 text corrections after verification; G24: repository link in the manuscript and TRIPOD checklist; G23: MIMIC small-count suppression and public snapshot `mkuntalp-ops/nocturnal-hrv-music`; README updated; G22: G21 commit pinned by full hash; evidence types separated; table/figure-to-input map and PDF image check added; G21: Figure 2 caption states that all rows other than the pooled row in A are post hoc; 2026-11-27, G20: correction of the §4.1 ridge-penalty sentence and the §1 development-data sentence after verification against saved results; earlier the same day M1–M3 text clarifications and record fix m3; no analysis, code or numerical result changed). This
 file states the code version, environment, commands and SHA-256 digests behind the submission-candidate files. It is not a
 statement that the submission is complete (open items: `docs/manuscript/gonderim_kontrolu_v0.6.md`, section 4).
 
@@ -13,7 +13,8 @@ statement that the submission is complete (open items: `docs/manuscript/gonderim
 - `9fd1e3f` (G20, on top of `3c05a61`, 2026-11-27): the §1 and §4.1 corrections below, the rebuilt manuscript files and these records.
 - `a9b7ba358d922d41ae8309bb2da2418d93f3bd89` (`a9b7ba3`, G21, on top of `9fd1e3f`, 2026-11-28): Figure 2 caption sentence below, rebuilt manuscript files and these records.
 - `71336db0afc1b45dfdb3bb1fae7f6a44ba8043b6` (`71336db`, G24, on top of `3148f5a`, 2026-11-28): the public repository link replaces the placeholder in the manuscript (Methods 2.8 and Data and code availability) and the TRIPOD+AI checklist (18c, 18f); rebuilt manuscript files. The public repository received the G24 files in its second commit, whose message names `71336db`.
-- `aeec0d815c4542dbc8684efef71ebb783b2f9d08` (`aeec0d8`, G25, on top of `80a4c60`, 2026-11-28): PAPER-004–008 text corrections below; rebuilt manuscript files; reference record `docs/music_kaynakca_dogrulama.md` §6. **The submitted manuscript files are those of this commit;** their digests are in the table below. This line was added by the record commit that follows it; the public repository received the G25 files in its third commit, whose message names `aeec0d8`.
+- `aeec0d815c4542dbc8684efef71ebb783b2f9d08` (`aeec0d8`, G25, on top of `80a4c60`, 2026-11-28): PAPER-004–008 text corrections below; rebuilt manuscript files; reference record `docs/music_kaynakca_dogrulama.md` §6. The public repository received the G25 files in its third commit, whose message names `aeec0d8`.
+- G26 (2026-11-28, on top of `484a000`): MIT `LICENSE` for the code, README licence section for documents and results, TRIPOD+AI 18f updated; rebuilt combined markdown, DOCX and PDF (the draft markdown is unchanged). **The submitted manuscript files will be those of the G26 commit;** its full hash is added in the record commit that follows it.
 - G22 (2026-11-28, on top of `a9b7ba3`): changes only this record, `gonderim_kontrolu_v0.6.md` and `HANDOFF.md` (the evidence section below); no manuscript, table, figure, code or result file differs from `a9b7ba3`.
 
 ## Environment
@@ -162,11 +163,11 @@ Each digest covers the text frozen at the recorded time. The appended log sectio
 | File | SHA-256 |
 |---|---|
 | `docs/manuscript/music_manuscript_draft_v0.6.md` | `6e6e662b43f4c38e7523fe46f42f6cebdca622110653530ec7237a65938f142f` |
-| `docs/manuscript/music_manuscript_combined_v0.6.md` | `c864b1532110a891d8f63fa1f6a4421a3d6d5489461c6e65165d093e0c5eabee` |
-| `docs/manuscript/music_manuscript_draft_v0.6.docx` | `bc18c6c5b848d1499a64da283a41294d4852950f3714e1f70b55ccd4dd70513a` |
-| `docs/manuscript/music_manuscript_draft_v0.6.pdf` | `abe7adfc5efbfe71e34f359866644b8ba67cf3f4e0db12614c14bd16d3954885` |
+| `docs/manuscript/music_manuscript_combined_v0.6.md` | `3e2bc07db062c6118d1b8f20e7bcbefcd551e9382ef7ef65d32bd0b88e4b1b4e` |
+| `docs/manuscript/music_manuscript_draft_v0.6.docx` | `ec85c76e2def9cb89703b8ffdfc26c64e0c099b9ee6a6d080027c9eddcb426c7` |
+| `docs/manuscript/music_manuscript_draft_v0.6.pdf` | `cc6ee772f0bda2e77a5c49c12f67cdff7866e92d363a881072a84fb5e686805c` |
 | `docs/manuscript/music_manuscript_tables.md` | `ec6bbbb5be7c926333e4631f671d64e04959d5573b2d9e76244cbc1a58afb953` |
-| `docs/manuscript/tripod_ai_checklist_music.md` | `3125bbdf259d113fdfb92b91932842f35f516ad9afabd176c9aacd37831db1d0` |
+| `docs/manuscript/tripod_ai_checklist_music.md` | `5772f8343a41c66ddcbf46bb69593b53d454adc4a78b9e23b00f3eb0f651f0a2` |
 | `docs/manuscript/figures/fig1_synthetic_controls.png` | `032d7415c466c12080603c1272879916d89edb99c33cf6c3e8dc94070b0c4c93` |
 | `docs/manuscript/figures/fig2_delta_c_sources.png` | `bc59470a7dc58a5a87ecc1c6427d47818efcb913a6a2d7c56f10727eb1551b49` |
 | `results/music_baseline_table1.csv` | `66159aa9f6215871bd3eb49c3191359df60f7f748c525b3f71a2ddc8f3b00660` |
@@ -177,10 +178,11 @@ Each digest covers the text frozen at the recorded time. The appended log sectio
 | `results/music_v06_regeneration_comparison.csv` | `a76c234382f5953084f0022e46b2904191e9d92db7c2cc8284727671c8721529` |
 | `results/music_v06_regeneration_comparison_fixed.csv` | `22897391e08ffca9b1bb929883f76b9c7e4e14d85dac03cb78130bdd1a76c3de` |
 | `scripts/compare_music_regeneration.py` | `07ccca911ca87b7711e8c6c6b02f59c09090f3bdf39dde4634d28fe8777bda9b` |
-| `README.md` | `bc1fa5d8a2c821389ee1939210701f6d414eb7b15cf23a097eda71823b170f0c` |
+| `README.md` | `888d4da1e4cd7a57b8d5ffb2b428cba40d60fda3df5053d1cd8a1c8497ba6f06` |
+| `LICENSE` | `c1d5ff308913385f480fd79975fc53b5df241a7f79aa225de3ac232a740b99a6` |
 
 Rebuilding twice gives identical tables, figures and combined markdown, while DOCX and PDF bytes include build timestamps;
-the DOCX and PDF digests above are those of the 2026-11-28 rebuild after the G25 corrections below (still `--date "27 November 2026"`, so the date printed in the manuscript is unchanged).
+the DOCX and PDF digests above are those of the 2026-11-28 rebuild after the G26 TRIPOD change below (still `--date "27 November 2026"`, so the date printed in the manuscript is unchanged).
 
 Data-availability edit (2026-11-27, committed as `81afe79` after `a7825e8`): the sentence on posted data was narrowed to MUSIC, and it now states that the repository history holds record-level HRV feature tables from the development work, derived from the open-access PhysioNet databases chf2db, nsr2db and fantasia (licence read from their PhysioNet pages on 2026-11-27: Open Data Commons Attribution License v1.0, open access, no DUA). A scan of every data file in every commit found identifier columns only in these five `results/physionet_*` files; no MUSIC or MIMIC-IV patient-level file. History was therefore not rewritten. Digests at `81afe79`: draft md `ccc4f23a…`, combined `09c9940a…`, DOCX `51d6eee8…`, PDF `86238070…`, README `0193099d…`.
 
@@ -202,3 +204,5 @@ G25 (2026-11-28, after `80a4c60`), external review items PAPER-004 to PAPER-008,
 - PAPER-008 (two causal statements): §2.5 now presents ties arising mainly from on-grid peaks as an expectation, with the supporting correlation (Spearman 0.60, Supplementary Table S12) and its limit; §4.1 says the selected penalty is consistent with, rather than reflects, shrinkage at about five events per predictor.
 Digests before G25: draft md `bf4a95cc…`, combined `e36aa508…`, DOCX `a368208d…`, PDF `2a818333…`.
 - Reference support check (G25, same day): retraction and correction notices for the 25 DOIs were queried in Crossref (no retraction; TRIPOD+AI correction `10.1136/bmj.q902` changes author affiliations only). Full texts read from PubMed Central: Uno 2011 (whole text; estimator and implementation agree), Porta 2009 (whole text), Voss 2013 (abstract, patients and results sections), and the TRIPOD+AI correction; abstracts read for 11 more references. Two text changes followed: Vázquez 2009 also reports a 44-month median follow-up, for all 992 patients and after the closing date, so §2.4 no longer offers the earlier-data-cut conjecture and states that the reason for the difference is unknown; Bian 2012 concerns permutation entropy, so §1 now attributes the tie effect on entropy to Bian 2012 and on irreversibility to Yao 2019. PDFs supplied by the researcher were then read: Bauer 2006 (publisher PDF: anchors, >5% artefact exclusion, four-point DC), Dubnov 2004 (author manuscript: SFM as geometric over arithmetic spectral mean), Schreiber 1996 (arXiv preprint of the PRL paper: iterative IAAFT) and Shrout 1979 (ICC(2,1), Case 2) support the attached statements. Guzik 2006 was not available; Guzik et al. 2023 (doi:10.20883/medical.e941) attributes heart rate asymmetry to the 2006 paper and defines C1d, which equals our Guzik index formula (secondary support only). The first PDF supplied for Yao 2019 was a different paper (arXiv 1801.05421, EEG); the correct publisher PDF (Phys Lett A 383:1764–1771) was then read and supports the §1 statement (equal intervals are frequent, about 20% in CHF, and their handling changes permutation-based irreversibility). No manuscript text changed in this step.
+
+G26 (2026-11-28, after `484a000`), licence chosen by the researcher: MIT for the source code (`LICENSE`, copyright line 'The authors' until the author list is final); README licence section: CC BY 4.0 for author-written documents and figures outside `docs/manuscript/`, manuscript package all rights reserved until a journal is chosen, ODbL 1.0 for MUSIC-derived aggregate results (the licence of the MUSIC source data), CC BY 4.0 for PhysioNet development aggregates (sources ODC-By 1.0), no licence granted for MIMIC-IV data (aggregates only, small counts suppressed; PhysioNet DUA applies), third-party terms for literature search records. TRIPOD+AI 18f now states the code licence. Previous digests: README `bc1fa5d8…`, TRIPOD checklist `3125bbdf…`, combined `c864b153…`, DOCX `bc18c6c5…`, PDF `abe7adfc…`.
