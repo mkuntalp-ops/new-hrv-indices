@@ -1,5 +1,7 @@
 # MIMIC-IV Waveform × MIMIC-IV Klinik: Keşif (Uygulanabilirlik) Analiz Planı
 
+> **Küçük sayım bastırma (2026-11-28):** Depo public yapılmadan önce, MIMIC-IV'ten türetilen 1–10 arası hasta, kayıt, olay ve pencere sayıları bu dosyanın uygulama kayıtlarında `<11` olarak gösterildi (`hrv_dynamics.mimic4wdb_analysis.suppress_small_counts`). Hiçbir kestirim değişmedi.
+
 **Sürüm:** v1.0 — ONAYLANDI ve donduruldu (2026-11-24)
 **Tarih:** 2026-11-24
 **Durum:** Araştırmacı §11'deki K1–K6 kararlarını önerildiği gibi onayladı (2026-11-24). Bu tarihten sonraki her değişiklik, gerekçesiyle birlikte §12'deki sürüm notlarına yazılacak. Sinyal işleme (§10 adım 3) ve analiz (adım 4) ayrı ayrı onay gerektirir.
@@ -198,15 +200,15 @@ Her adımdan sonra çalıştırılan komutlar ve sonuçları rapora kaydedilir. 
   - **Yaş:** `anchor_age + (yoğun bakıma giriş yılı − anchor_year)` olarak, yoğun bakıma giriş anındaki yaş şeklinde hesaplanıyor.
   - **Okuma kodu (adım 1):** `read_wfdb_channel_native` ve `load_wfdb_ecg_rr_runs` (`preprocessing.py`) ile `process_wfdb_cohort(wfdb_reader="multifreq")` eklendi. Sinyal yerel örnekleme hızında okunuyor ve boşluklardan bölünüyor, böylece hiçbir pencere bir boşluğu kapsamıyor. Varsayılan `rdsamp` yolunun davranışı değişmedi; sentetik bir kayıtta pencere başlangıçları ve sıra numaraları eski mantıkla birebir karşılaştırıldı. Testler `tests/test_mimic4wdb_reader.py` dosyasında; tüm paket 32/32 geçti.
   - **Kayıt listesi (adım 2):** `scripts/build_mimic4wdb_manifest.py` → `data/derived/mimic4wdb/manifest.csv` (+ `.sha256` ve `manifest_flow.csv`). Akış: 200 kayıt / 198 hasta → 172 / 170 → 170 / 170 → 133 / 133.
-  - **Uygunluk uyarısı:** 133 hastanın 42'sinde (%32) AF/flutter, 3'ünde kalp pili veya implante defibrilatör kodu var. İşaretsiz hasta sayısı 90; bu sayı landmark ve kalite elemelerinden önce. Birincil analizin olay sayısı §7'deki 30–45 tahmininin altında kalabilir. Bu durum plana göre ele alınacak: sonuçlar güven aralıklarıyla raporlanacak ve kapsam genişletilmeyecek.
+  - **Uygunluk uyarısı:** 133 hastanın 42'sinde (%32) AF/flutter, 11'den azında kalp pili veya implante defibrilatör kodu var. İşaretsiz hasta sayısı 90; bu sayı landmark ve kalite elemelerinden önce. Birincil analizin olay sayısı §7'deki 30–45 tahmininin altında kalabilir. Bu durum plana göre ele alınacak: sonuçlar güven aralıklarıyla raporlanacak ve kapsam genişletilmeyecek.
 - **Adım 3 — kör sinyal işleme (2026-11-24, araştırmacı onayıyla).** Sonuç verisi okunmadı.
   - **Komut:** `python scripts/run_mimic4wdb_explore.py --stage process --workers 8`
   - **Çıktılar:** `data/derived/mimic4wdb/{windows,subjects,qc,hr_agreement_windows}.csv`, her biri için `.sha256` özeti, `process_run.json` (parametreler, sürümler, özetler) ve `process_log.txt`. Süre 4,6 dakika.
   - **Örnekleme hızı:** 133 kaydın tamamı 249,89 Hz'te okundu.
-  - **Seçilen pencere sayısı:** 99 kayıtta 3, 4 kayıtta 2, 1 kayıtta 1, 29 kayıtta 0. En az 2 pencere koşulunu **103/133** kayıt sağladı.
+  - **Seçilen pencere sayısı:** En az 2 pencere koşulunu **103/133** kayıt sağladı (kayıt başına pencere dağılımı, küçük sayımlardan geri hesaplanabildiği için gösterilmiyor).
   - **Kalite elemesi ve AF:** Elenen 30 kaydın 19'u AF işaretli. AF işaretlilerin 19/42'si (%45) elenirken işaretsizlerin 11/90'ı (%12) elendi. Bu fark, düzensiz ritmin %5 artefakt eşiğine takılmasıyla tutarlı; bu yorum doğrulanmadı. Bunun sonucunda §7.4'teki "dışlamasız" duyarlılık analizi de AF hastalarının bir kısmını kalite elemesi yoluyla kaybediyor; raporda belirtilecek.
   - **Birincil analize aday hastalar:** 79 (en az 2 pencere, AF ve cihaz işareti yok). Landmark anında hayatta olma koşulu henüz uygulanmadı.
-  - **EKG–monitör kalp hızı uyumu (§6.4), 306 pencere:** Ortalama fark +0,11 atım/dk, uyum sınırları −4,07 ile +4,30 atım/dk. Yalnızca 7 pencerede fark 5 atım/dk'yı aştı.
+  - **EKG–monitör kalp hızı uyumu (§6.4), 306 pencere:** Ortalama fark +0,11 atım/dk, uyum sınırları −4,07 ile +4,30 atım/dk. Farkın 5 atım/dk'yı aştığı pencere sayısı 11'in altında.
   - **Metrik değerleri:** Pencere metriklerinde NaN yok. En yüksek artefakt oranı 0,049 (eşik 0,05).
   - **Uyarılar:** `wfdb.processing` düz (sabit) sinyal parçalarında sıfıra bölme `RuntimeWarning` uyarısı verdi. Bu uyarılar R tepe tespitinin normalizasyon adımından geliyor. Bastırılmadı ve günlükte duruyor.
   - **Kod değişikliği:** `process_wfdb_cohort` fonksiyonuna `rng_index_offset` parametresi (hastalar tek tek işlendiğinde de tek seferlik çalıştırmadaki tohumlar korunsun diye) ve pencere `end_sec` sütunu eklendi. Testler 32/32 geçti.

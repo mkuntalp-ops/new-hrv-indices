@@ -43,6 +43,34 @@ EARLY_MIN_N, EARLY_MIN_EVENTS = 60, 15
 N_BOOT_HR = 2000
 N_BOOT_DC = 1000
 
+# Small-cell suppression for published aggregate outputs (added 2026-11-28 before making the repository public).
+# Counts of patients, records, events or windows from 1 to SMALL_CELL_MAX are shown as SMALL_CELL_LABEL; 0 is kept.
+SMALL_CELL_MAX = 10
+SMALL_CELL_LABEL = "<11"
+COUNT_COLUMNS = ("n", "n_events", "n_subjects", "n_windows", "n_dead_before_landmark", "n_events_1y",
+                 "n_events_30d", "n_in_hospital_deaths", "n_abs_diff_gt5")
+
+
+def suppress_small_counts(df: pd.DataFrame, columns: tuple[str, ...] = COUNT_COLUMNS) -> pd.DataFrame:
+    """Return a copy in which count cells from 1 to SMALL_CELL_MAX in ``columns`` read SMALL_CELL_LABEL.
+
+    Columns not present are ignored; already-suppressed cells and non-numeric cells are left unchanged.
+    Counted columns that contain a suppressed cell become text; other columns keep their dtype.
+    """
+    out = df.copy()
+    for c in columns:
+        if c not in out.columns:
+            continue
+        v = pd.to_numeric(out[c], errors="coerce")
+        small = (v >= 1) & (v <= SMALL_CELL_MAX)
+        if small.any():
+            col = out[c].astype(object)
+            whole = v.notna() & (v == v.round())
+            col[whole] = v[whole].astype("int64").astype(object)
+            col[small] = SMALL_CELL_LABEL
+            out[c] = col
+    return out
+
 
 def derive_outcomes(df: pd.DataFrame) -> pd.DataFrame:
     """Add alive_at_landmark, death_t_days, event/time for 365 d and 30 d.

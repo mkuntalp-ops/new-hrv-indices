@@ -252,7 +252,7 @@ def stage_analyze(out_dir: Path, mimic_dir: Path, results_dir: Path) -> None:
     results_dir.mkdir(parents=True, exist_ok=True)
     res_digests = {}
     for k, p in targets.items():
-        out[k].to_csv(p, index=False)
+        ana.suppress_small_counts(out[k]).to_csv(p, index=False)  # small cells: SMALL_CELL_LABEL
         res_digests[p.name] = _sha256(p)
     at = out_dir / "analysis_table.csv"
     if at.exists():

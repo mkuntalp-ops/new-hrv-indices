@@ -5,7 +5,7 @@ from __future__ import annotations
 import numpy as np
 import pandas as pd
 
-from hrv_dynamics.mimic4wdb_analysis import FOCUS, cohort_flow, derive_outcomes, run_all
+from hrv_dynamics.mimic4wdb_analysis import FOCUS, cohort_flow, derive_outcomes, run_all, suppress_small_counts
 
 LM = pd.Timestamp("2150-01-02 10:00:00")
 
@@ -81,3 +81,17 @@ def test_early_subset_not_run_when_too_small() -> None:
     out = run_all(d, n_boot_hr=20, n_boot_dc=20)
     s3 = out["sensitivity"][out["sensitivity"].analysis == "sens3_lag_le_6h_1y"]
     assert list(s3.model) == ["not_run"]
+
+
+def test_suppress_small_counts() -> None:
+    df = pd.DataFrame({"step": ["a", "b", "c", "d"], "n": [133, 79, 11, 10],
+                       "n_dead_before_landmark": [1, 0, 0, 0], "n_in_hospital_deaths": [13, 10, 11, 0],
+                       "n_features": [2, 3, 4, 5], "bias_bpm": [0.1, 1.0, 5.0, 9.0]})
+    out = suppress_small_counts(df)
+    assert out.n.tolist() == [133, 79, 11, "<11"]
+    assert out.n_dead_before_landmark.tolist() == ["<11", 0, 0, 0]
+    assert out.n_in_hospital_deaths.tolist() == [13, "<11", 11, 0]
+    assert out.n_features.tolist() == [2, 3, 4, 5]  # not a count of people, records, events or windows
+    assert out.bias_bpm.tolist() == [0.1, 1.0, 5.0, 9.0]
+    assert df.n_dead_before_landmark.tolist() == [1, 0, 0, 0]  # input unchanged
+    assert suppress_small_counts(out).equals(out)  # idempotent

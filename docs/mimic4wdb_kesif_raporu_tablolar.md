@@ -6,12 +6,12 @@ Bu dosya `scripts/make_mimic4wdb_report_tables.py` tarafından `results/mimic4wd
 
 | cohort | step | n | n_dead_before_landmark | n_events_1y | n_events_30d | n_in_hospital_deaths |
 |---|---|---|---|---|---|---|
-| primary | manifest_starts_within_24h | 133 | 1 | 45 | 20 | 13 |
+| primary | manifest_starts_within_24h | 133 | <11 | 45 | 20 | 13 |
 | primary | ge_2_windows | 103 | 0 | 39 | 17 | 13 |
 | primary | alive_at_landmark | 103 | 0 | 39 | 17 | 13 |
-| primary | exclude_af_flutter_or_device | 79 | 0 | 28 | 11 | 10 |
-| primary | complete_case | 79 | 0 | 28 | 11 | 10 |
-| sens1_no_rhythm_exclusion | manifest_starts_within_24h | 133 | 1 | 45 | 20 | 13 |
+| primary | exclude_af_flutter_or_device | 79 | 0 | 28 | 11 | <11 |
+| primary | complete_case | 79 | 0 | 28 | 11 | <11 |
+| sens1_no_rhythm_exclusion | manifest_starts_within_24h | 133 | <11 | 45 | 20 | 13 |
 | sens1_no_rhythm_exclusion | ge_2_windows | 103 | 0 | 39 | 17 | 13 |
 | sens1_no_rhythm_exclusion | alive_at_landmark | 103 | 0 | 39 | 17 | 13 |
 | sens1_no_rhythm_exclusion | complete_case | 103 | 0 | 39 | 17 | 13 |
@@ -20,7 +20,7 @@ Bu dosya `scripts/make_mimic4wdb_report_tables.py` tarafından `results/mimic4wd
 
 | cohort | n_windows | n_subjects | bias_bpm | sd_bpm | loa_low | loa_high | n_abs_diff_gt5 |
 |---|---|---|---|---|---|---|---|
-| primary | 235 | 79 | -0.06 | 1.11 | -2.24 | 2.12 | 4 |
+| primary | 235 | 79 | -0.06 | 1.11 | -2.24 | 2.12 | <11 |
 
 ## T3. Betimsel istatistikler (medyan, çeyrekler)
 
@@ -107,8 +107,8 @@ HR: sürekli değişkenlerde SD başına, `female` için kadın/erkek. `ph_p`: S
 
 ## Kaynak dosyalar (SHA256)
 
-- `results/mimic4wdb_explore_flow.csv`: `2a93bcd1e8819b41…`
-- `results/mimic4wdb_explore_hr_agreement.csv`: `860afe6538f246b6…`
+- `results/mimic4wdb_explore_flow.csv`: `3819d423bc6cff1f…`
+- `results/mimic4wdb_explore_hr_agreement.csv`: `22478b43319181e6…`
 - `results/mimic4wdb_explore_descriptives.csv`: `48c2e5cfd0752bf1…`
 - `results/mimic4wdb_explore_correlations.csv`: `b8bf5ca2918712ec…`
 - `results/mimic4wdb_explore_cox.csv`: `7d6cac277de16435…`

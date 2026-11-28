@@ -1,5 +1,7 @@
 # MIMIC-IV Waveform × MIMIC-IV Klinik: Keşif Analizi Raporu
 
+> **Küçük sayım bastırma (2026-11-28):** Depo public yapılmadan önce, MIMIC-IV'ten türetilen 1–10 arası hasta, kayıt, olay ve pencere sayıları bu dosyada ve `results/mimic4wdb_explore_*.csv` dosyalarında `<11` olarak gösterildi (`hrv_dynamics.mimic4wdb_analysis.suppress_small_counts`). Hiçbir kestirim değişmedi.
+
 **Tarih:** 2026-11-24
 **Plan:** `docs/mimic4wdb_kesif_plani.md` v1.0 (2026-11-24'te onaylandı ve donduruldu)
 **Tür:** Keşif amaçlı (uygulanabilirlik) analiz. Doğrulayıcı bir test değildir ve SHHS için önceden kayıtlı protokol v1'i değiştirmez.
@@ -33,7 +35,7 @@
 - Analiz aşaması başlamadan önce dondurulmuş beş girdi dosyasının SHA256 özetlerini doğruladı.
 - Bootstrap tekrar sayıları: HR güven aralıkları için 2000, ΔC için 1000.
 - Ölüm süresi 0,5 güne ayarlanan hasta yok.
-- Landmark anından önce ölen 1 hasta vardı; bu hasta sinyal kalitesi elemesinde zaten çıkmıştı (T1).
+- Landmark anından önce ölen hasta sayısı 11'in altındaydı (küçük sayım bastırıldı); bu hastalar sinyal kalitesi elemesinde zaten çıkmıştı (T1).
 
 ## 3. Bulgular
 
@@ -43,12 +45,12 @@
 
 | Kohort | n | 1 yıl içinde ölüm | 30 gün içinde ölüm | Hastane içi ölüm |
 |---|---|---|---|---|
-| Birincil | 79 | 28 | 11 | 10 |
+| Birincil | 79 | 28 | 11 | <11 |
 | AF ve cihaz dışlaması olmadan | 103 | 39 | 17 | 13 |
 
 ### 3.2 Ölçüm kalitesi (T2, T3)
 
-- **Kalp hızı uyumu:** Birincil kohortta 235 pencerede ortalama fark −0,06 atım/dk. Farkın 5 atım/dk'yı aştığı yalnızca 4 pencere var.
+- **Kalp hızı uyumu:** Birincil kohortta 235 pencerede ortalama fark −0,06 atım/dk. Farkın 5 atım/dk'yı aştığı pencere sayısı 11'in altında.
 - **Yoğun bakım ve PhysioNet karşılaştırması:**
 
 | Kohort | SDNN medyanı (ms) | `pfc_rms_multi` medyanı |
@@ -104,7 +106,7 @@ Tüm duyarlılık analizlerinde HR yaklaşık 1,1–1,2 ve Wald güven aralığ�
 Bu kontroller planda yoktu. Bootstrap ile Wald güven aralıklarının uyuşmaması üzerine yapıldı; yalnızca toplu sonuçlar incelendi.
 
 - **Çarpıklık:** `pfc_rms_multi` dağılımının çarpıklığı 2,82, en büyük değer 0,631. RMSSD'nin çarpıklığı 3,03, SDNN'nin 1,41.
-  - Q3 + 3 × IQR sınırının üstünde 2 hasta var; bunlardan 1'i ölmüş.
+  - Q3 + 3 × IQR sınırının üstünde 11'den az hasta var; bunlardaki ölüm sayısı da 11'in altında (küçük sayımlar bastırıldı).
   - Çarpık bir değişkenin ham ölçekte SD başına HR'ı birkaç uç değere duyarlıdır. Bootstrap aralığının üst sınırının çok yüksek çıkması (3,04 ve 4,61) bununla tutarlı.
 - **Bağımsız hesaplama:** Model A'nın katsayıları, Newton–Raphson'dan bağımsız bir yolla (L-BFGS, `fit_cox_ridge`, α = 0) yeniden hesaplandı ve aynı HR değerleri elde edildi: 1,392 / 1,276 / 1,227. Bu bir hesaplama kontrolüdür, bağımsız bir hakem değerlendirmesi değildir.
 - **Analiz değişmedi:** Örneğin log dönüşümü ya da uç değer kırpma gibi hiçbir değişiklik uygulanmadı. Böyle bir analiz yapılacaksa, plan sonrası ve bu veriden etkilenmiş olarak açıkça etiketlenmesi gerekir.
