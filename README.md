@@ -70,7 +70,7 @@ To compare a regenerated `results/` directory against the archived `results/` di
 - Raw waveforms, patient-level derived tables (`data/`), and out-of-fold predictions are excluded via `.gitignore` and are not distributed in this repository.
 - Record-level development outputs (`results/physionet_*` feature, QC and surrogate tables) are local outputs of `scripts/run_physionet_pilot.py` and are not included. They derive only from the open-access PhysioNet databases chf2db, nsr2db and fantasia (Open Data Commons Attribution License v1.0; Goldberger et al., Circulation 2000, doi:10.1161/01.CIR.101.23.e215). No MUSIC or MIMIC-IV patient-level data are included.
 - MIMIC-IV-derived exploratory outputs (`results/mimic4wdb_explore_*`, `docs/mimic4wdb_kesif_*`) are not included in the public repository: single counts of 1–10 were suppressed, but some small counts could still be recovered from differences between rows. They are kept only in the private development repository. The MIMIC-IV code remains, and the outputs can be regenerated only with credentialed PhysioNet access.
-- The public repository `mkuntalp-ops/nocturnal-hrv-music` is a snapshot without history of the private development repository; commit identifiers in `docs/manuscript/submission_record_v0.6.md` refer to the development repository, and the snapshot's commit message names the development commit it was taken from.
+- The public repository `mkuntalp-ops/nocturnal-hrv-music` is a snapshot without history of the private development repository; commit identifiers in the submission records (`docs/manuscript/submission_record_v0.*.md`; current version: v0.8) refer to the development repository, and the snapshot's commit message names the development commit it was taken from.
 
 ## Licence
 
