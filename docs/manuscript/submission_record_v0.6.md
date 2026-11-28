@@ -1,6 +1,6 @@
 # Submission record — draft v0.6
 
-Updated 2026-11-27 (G20: correction of the §4.1 ridge-penalty sentence and the §1 development-data sentence after verification against saved results; earlier the same day M1–M3 text clarifications and record fix m3; no analysis, code or numerical result changed). This
+Updated 2026-11-28 (G21: Figure 2 caption states that all rows other than the pooled row in A are post hoc; 2026-11-27, G20: correction of the §4.1 ridge-penalty sentence and the §1 development-data sentence after verification against saved results; earlier the same day M1–M3 text clarifications and record fix m3; no analysis, code or numerical result changed). This
 file states the code version, environment, commands and SHA-256 digests behind the submission-candidate files. It is not a
 statement that the submission is complete (open items: `docs/manuscript/gonderim_kontrolu_v0.6.md`, section 4).
 
@@ -9,7 +9,8 @@ statement that the submission is complete (open items: `docs/manuscript/gonderim
 - Repository: `mkuntalp-ops/new-hrv-indices` (private at the time of recording; `origin/main` at `d888513`, not pushed; public link to be added).
 - Local `main` parent commits: `a7825e86e70a50b5491e5c1c12af19745c5a9003` (`a7825e8`, v0.6 package, R3 analyses and reproducibility tooling) and `81afe7900b9db8229a07af515a054d490e715f2a` (`81afe79`, data-availability narrowing, 2026-11-27).
 - `3c05a611aba5ae3a1322436f528802ab366c731e` (`3c05a61`, on top of `81afe79`): commits the M1–M3 manuscript text/reference clarifications (`docs/manuscript/music_manuscript_draft_v0.6.md`, `docs/music_kaynakca_dogrulama.md`), the rebuilt v0.6 manuscript files and the updated tracking records (`submission_record_v0.6.md`, `gonderim_kontrolu_v0.6.md`, `HANDOFF.md`) (G19; no code, protocol, table-generation script or result file differs from `81afe79`).
-- G20 commit on top of `3c05a61` (2026-11-27): the §1 and §4.1 corrections below, the rebuilt manuscript files and these records (`git log -1` gives its hash; not pushed).
+- `9fd1e3f` (G20, on top of `3c05a61`, 2026-11-27): the §1 and §4.1 corrections below, the rebuilt manuscript files and these records (not pushed).
+- G21 (2026-11-28, on top of `9fd1e3f`): Figure 2 caption sentence below, rebuilt manuscript files and these records (committed on top of `9fd1e3f`; `git log -1` gives its hash; not pushed).
 
 ## Environment
 
@@ -111,10 +112,10 @@ Each digest covers the text frozen at the recorded time. The appended log sectio
 
 | File | SHA-256 |
 |---|---|
-| `docs/manuscript/music_manuscript_draft_v0.6.md` | `cb8fb1d4da58b54112ef81d0cd5f2b73ee6e25f2a1100f0dc9104868ee3ed3ef` |
-| `docs/manuscript/music_manuscript_combined_v0.6.md` | `78b6c272e66c316b610b16927a07d5bef4b05bac145a803d4f1a9ba13c83a001` |
-| `docs/manuscript/music_manuscript_draft_v0.6.docx` | `1b469c7a585810a8d4c44814fcfb6d5b65a05370b36c1327a158f8754e9e2332` |
-| `docs/manuscript/music_manuscript_draft_v0.6.pdf` | `4c0b12d8107dca84cf38bd33f06eaf061a43f97a3633384eb0bee5c0d4958706` |
+| `docs/manuscript/music_manuscript_draft_v0.6.md` | `5a920961036d8003cb460eb04d007b7f2182ed904a642ce2c9c2bfc119379c4c` |
+| `docs/manuscript/music_manuscript_combined_v0.6.md` | `9ba35a2c08e8187926cc9b0f0a069c2b798ac7cbd8f483190926ac91cc4eb6c0` |
+| `docs/manuscript/music_manuscript_draft_v0.6.docx` | `bf97e2143d20aa2f8ea574a6142bd1112fc92d955063304e6a3fb6b5b0a0fd6d` |
+| `docs/manuscript/music_manuscript_draft_v0.6.pdf` | `17ce0361c4ad03af06a8a8a888e3c255cc0873c6da4615be9ebb3c69760250bd` |
 | `docs/manuscript/music_manuscript_tables.md` | `ec6bbbb5be7c926333e4631f671d64e04959d5573b2d9e76244cbc1a58afb953` |
 | `docs/manuscript/tripod_ai_checklist_music.md` | `3a79f5a62d5e71ff5a8693e5c1ab9f67c278f31106881acd8603082838d25359` |
 | `docs/manuscript/figures/fig1_synthetic_controls.png` | `032d7415c466c12080603c1272879916d89edb99c33cf6c3e8dc94070b0c4c93` |
@@ -130,10 +131,12 @@ Each digest covers the text frozen at the recorded time. The appended log sectio
 | `README.md` | `0193099da673956442eca64ff0996d32f297d0a4035a1d719afdf4de2f1d4628` |
 
 Rebuilding twice gives identical tables, figures and combined markdown, while DOCX and PDF bytes include build timestamps;
-the DOCX and PDF digests above are those of the 2026-11-27 rebuild (`--date "27 November 2026"`) after the G20 corrections below.
+the DOCX and PDF digests above are those of the 2026-11-28 rebuild after the G21 caption change below (still `--date "27 November 2026"`, so the date printed in the manuscript is unchanged).
 
 Data-availability edit (2026-11-27, committed as `81afe79` after `a7825e8`): the sentence on posted data was narrowed to MUSIC, and it now states that the repository history holds record-level HRV feature tables from the development work, derived from the open-access PhysioNet databases chf2db, nsr2db and fantasia (licence read from their PhysioNet pages on 2026-11-27: Open Data Commons Attribution License v1.0, open access, no DUA). A scan of every data file in every commit found identifier columns only in these five `results/physionet_*` files; no MUSIC or MIMIC-IV patient-level file. History was therefore not rewritten. Digests at `81afe79`: draft md `ccc4f23a…`, combined `09c9940a…`, DOCX `51d6eee8…`, PDF `86238070…`, README `0193099d…`.
 
 Methodological and code-alignment text clarifications (2026-11-27, after `81afe79`; M1–M3, m3): replaced `[internal report; not peer reviewed]` in §1/§2.1 with the explicit open-PhysioNet development datasets (`nsr2db`, `chf2db`, `fantasia`; 118 QC-passing records) and exploratory quiescent-window disclosure; added exact code parameters and verified primary citations in §2.5 for window boundary trimming/duration (`≥ 810 s`, `≤ 2` boundary beats), Welch PSD detrending/segmentation, CCM, SampEn (`m = 2, r = 0.2 × SD`), DFA α1 (`4–16` beats), DC (`< 25%` anchor step vs Bauer 2006 `5%`), LF Wiener spectral flatness, and PFC `10⁻¹²` denominator regularisation / boundary one-sided finite differences (`numpy.gradient`); stated in §2.6 why `M0` was fitted rather than applying fixed in-sample MUSIC Risk Score weights; connected `α = 100` ridge shrinkage (Table 3, S1) to the unpenalised Cox models (Table 5) in §4.1 and noted the overlapping Table 1 distributions in §4.3. All six added references verified at DOI/PubMed level in `docs/music_kaynakca_dogrulama.md`. No code, table or figure file changed.
 
 G20 corrections (2026-11-27, after `3c05a61`), from a check of the M1–M3 text against code and saved results: (1) §4.1 had stated that α = 100 was selected in all outer folds of M0–M3; `results/music_sens_alpha_models.csv` shows α = 100 in every fold of M1 and M3 but `100;100;100;10;10` for M0 and M0 + index. The sentence now states this, and it no longer claims that the M0-adjusted unpenalised Cox models (Table 5) show that shrinkage did not mask an association in M3. (2) §1 had stated that PFC differed between HF and healthy recordings only in quiescent windows and that OTIA differed across 24-h windows and between age groups; it now gives the FDR q values from `results/physionet_refinement_univariate.csv` (`pfc_rms_multi`: q = 0.067 across 24 h, q < 0.001 in the three lowest-heart-rate windows; `otia_jsd`: HF vs healthy q = 0.017 across 24 h, older vs young q = 0.022 in the three lowest-heart-rate windows). Only these two paragraphs changed in the draft and combined markdown. Digests at `3c05a61`: draft md `ddb31859…`, combined `bdf80a55…`, DOCX `ac423bfb…`, PDF `7585d7ad…`.
+
+G21 (2026-11-28, after `9fd1e3f`), following an external audit of Figures 1–2: the closing checks were run first. The PDF contains the sources version of Figure 2 (`fig2_delta_c_sources.png`; the v0.5 `fig2_delta_c_summary.png` is not referenced); the caption names only the pooled row in A as the prespecified analysis; every plotted value equals Table 6 (M1 + index vs M1 rows) and Supplementary Tables S8–S11, S15–S16, and Figure 1 values equal S5 (continuous rows) and S13 (patient level); regenerating both PNGs from the saved results gave byte-identical files. One sentence was added to the end of the Figure 2 caption: "All rows other than the pooled row in A are post hoc." No figure, table, code or result file changed. Digests at `9fd1e3f`: draft md `cb8fb1d4…`, combined `78b6c272…`, DOCX `1b469c7a…`, PDF `4c0b12d8…`.
