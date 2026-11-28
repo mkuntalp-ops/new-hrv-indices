@@ -11,11 +11,11 @@ submission is complete (open items at the end).
 - `67da9d3` (G30, 2026-11-28, on top of `d11a461`): first BMJ Open pass (title, abstract headings, strengths and
   limitations box, ORCID, funding wording, Methods 2.10, author contributions, frozen protocols as supplementary
   files, `--separate-figures`).
-- G31 (2026-11-28, on top of `67da9d3`): BMJ Author Hub pass — numbered Vancouver references (author lists from
+- `057db6f76243e9f0763ba983571388d7e1bbb398` (`057db6f`, G31, 2026-11-28, on top of `67da9d3`): BMJ Author Hub pass — numbered Vancouver references (author lists from
   Crossref/DataCite, Harrell 1982 from PubMed), main tables placed at first citation and in-text summary tables
   turned into sentences (`build_music_manuscript.py --bmj`), supplement as a separate file, figures as vector PDF
   (`make_music_r3_figures.py --format pdf`; PNG files unchanged), MeSH keywords, English translations of the frozen
-  protocols, protocol PDFs, this record. The full G31 hash is added in a follow-up commit, as for earlier versions.
+  protocols, protocol PDFs, this record. **The submission files listed below are those of this commit** (pinned in a follow-up commit that changes only this record, `HANDOFF.md`).
 - Not pushed: the private repository and the public repository (still the G27 manuscript of `7e3577a`) do not hold
   G30 or G31.
 
