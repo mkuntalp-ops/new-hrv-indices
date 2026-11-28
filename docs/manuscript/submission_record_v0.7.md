@@ -16,7 +16,7 @@ submission is complete (open items at the end).
   turned into sentences (`build_music_manuscript.py --bmj`), supplement as a separate file, figures as vector PDF
   (`make_music_r3_figures.py --format pdf`; PNG files unchanged), MeSH keywords, English translations of the frozen
   protocols, protocol PDFs, this record. (superseded as the submission version by G32).
-- G32 (2026-11-28, on top of `ac6fbe5`): clarifications in both protocol translations, author-check notes removed,
+- `9ae1567f9f434382f6fc5bdbf762e42f2b181026` (`9ae1567`, G32, 2026-11-28, on top of `ac6fbe5`): clarifications in both protocol translations, author-check notes removed,
   TRIPOD+AI 18f stale placeholder fixed, rebuilt supplement and PDFs, upload folder `submission/bmjopen_v0.7/`
   (copies of the files below, numbered in upload order, with `OKU_BENI.md`). **The submission files listed below are
   those of this commit.**
