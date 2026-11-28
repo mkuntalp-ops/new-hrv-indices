@@ -19,7 +19,7 @@
 | 6c | Treatments and their handling | Methods, Covariates (beta-blocker, amiodarone as covariates); device exclusion in Methods, Participants |
 | 7 | Data pre-processing and quality checks | Methods, ECG processing and index definitions; Measurement validity; Supplementary S3–S7, S12–S14, S18 (tie audit, controls, surrogate diagnostics, within-recording agreement) |
 | 8a | Outcome definition, time horizon, assessment | Methods, Outcomes and follow-up |
-| 8b | Outcome assessors (subjective) | Cause of death from the original MUSIC study; definitions of sudden cardiac and pump failure death from the dataset documentation; who classified deaths is not documented (Discussion, Strengths and limitations) |
+| 8b | Outcome assessors (subjective) | Cause of death from the original MUSIC study; definitions of sudden cardiac and pump failure death from the dataset documentation (Methods, Outcomes and follow-up); who classified deaths is not documented (Discussion, Strengths and limitations) |
 | 8c | Blinding of outcome assessment | Methods, Protocols, blinding and evidence status (blinding of our feature extraction, enforced in code); blinding of the original cause-of-death classification not documented, stated as unknown (Discussion, Strengths and limitations) |
 | 9a | Choice of initial predictors | Methods, Covariates; Statistical analysis (prespecified hierarchy) |
 | 9b | Predictor definitions, measurement, blinding | Methods, ECG processing and index definitions; Covariates |
