@@ -4,8 +4,16 @@
 > record. The authoritative text is the Turkish original, `protocol_v3_otia_frozen.md` (SHA-256
 > a8f54b93b5c538c4bfe01c5545f6ecea38faf496705a57103676db5986554b5e, frozen 2026-11-25T13:17:30Z). The translation
 > follows the original section by section; code identifiers, column names, file names and the numbers known at the
-> time of writing are kept as written. It was drafted with AI assistance (Claude Code); [the authors must check it against the original before submission].
+> time of writing are kept as written. It was drafted with AI assistance (Claude Code) and checked by the authors against the original on 28 November 2026.
 > Dated records added after freezing are not part of the frozen text and are not translated here.
+>
+> Translator's clarifications (wording only; no rule, model or criterion is changed):
+> ¹ §1: the original says literally "that PFC did not provide an additional contribution"; in context this refers to
+> the primary criterion of protocol v2, which was not met. The interpretation rule quoted in §8 is translated
+> literally.
+> ² §6: the original says literally "PFC enters no model"; §10 of the same protocol states that the code also
+> produces an `M2_Sensitivity` row containing PFC and LH-PAC, which is not reported in v3. The translation separates
+> the models evaluated in v3 from that unreported code output.
 
 **Status:** Approved and frozen. On 25 November 2026 the researcher approved the four decisions in §11 within the session ("I approve"). This approval covers the content of the protocol and the coding and synthetic tests in §10; running on real data requires separate approval. Any later change will be added at the end of the file as a dated record; the frozen text will not be changed.
 **Date:** 25 November 2026.
@@ -14,7 +22,7 @@
 ## 1. What was seen and what was not (explicit declaration)
 
 **Seen before this draft:**
-- The MUSIC outcomes and all results of protocol v2 (§13.4–13.5): the cohort (508 patients, 116 deaths), the C index of M1 (0.703), the HRs of the clinical covariates, and that PFC added no incremental contribution.
+- The MUSIC outcomes and all results of protocol v2 (§13.4–13.5): the cohort (508 patients, 116 deaths), the C index of M1 (0.703), the HRs of the clinical covariates, and that PFC did not meet the prespecified criterion for incremental discrimination.¹
 - The diagnostic group comparison for OTIA in the PhysioNet pilot: `otia_jsd` was lower in the CHF group than in the NSR group (`docs/physionet_pilot_raporu.md`). This is not a survival or prognostic analysis.
 - The **outcome-free** distribution of OTIA in MUSIC (563 patients with ≥ 2 windows, 25 November 2026): no missing values; minimum 0.0037, median 0.0206, maximum 0.2593; skewness 3.13. Median equal-RR rate (`otia_tie_rate`) 0; 0 in 481 patients. Spearman correlations: 0.26 with the equal-RR rate, 0.33 with RMSSD, 0.10 with Guzik GI, 0.16 with Porta PI.
 
@@ -35,7 +43,7 @@ The purpose of proposing a single index is to prevent testing indices one after 
 
 ## 3. Novelty and prior work
 
-OTIA is the Jensen–Shannon divergence between the transition matrix and its time-reversed counterpart in a 13-state weak-order alphabet of dimension `d = 3` that codes equal RR intervals with separate symbols (`docs/sentetik_dogrulama_raporu.md` §2.3).
+OTIA is the Jensen–Shannon divergence between the transition matrix and its time-reversed conjugate in a 13-state weak-order alphabet of dimension `d = 3` that codes equal RR intervals with separate symbols (`docs/sentetik_dogrulama_raporu.md` §2.3).
 
 Close prior work (`docs/sistematik_yenilik_taramasi.md` §5):
 - Martínez et al. (2018), TiROP: Jensen–Shannon divergence between forward and backward ordinal pattern distributions. The method closest to OTIA.
@@ -57,7 +65,7 @@ In chronic heart failure, does `otia_jsd`, computed from the night-time Holter E
 ## 6. Models and primary criterion
 
 - **Comparison base (M1):** The same M1 as in protocol v2: clinical covariates (including NT-proBNP), linear HRV (`mean_rr`, `sdnn`, `rmssd`, `lf_hf_ratio`) and nonlinear HRV (`ccm`, `porta_pi`, `guzik_gi`, `sampen`, `dfa_alpha1`, `dc`, `sf_lf`).
-- **Test model (M3_OTIA):** M1 + `otia_jsd`. PFC enters no model.
+- **Test model (M3_OTIA):** M1 + `otia_jsd`. PFC is not included in the OTIA model comparisons; see §10 for the unreported `M2_Sensitivity` output.²
 - **Method:** Same as protocol v2 §8: ridge Cox, nested 5-fold cross-validation, outer folds stratified on the event, seed 42; Harrell's C; paired bootstrap with 1,000 replicates. `otia_jsd` enters on the raw scale, standardised within the model (the same rule as for PFC in v2).
 - **Statistical success:** Lower limit of the 95% CI for ΔC (M3_OTIA − M1) > 0.
 - **Clinical relevance:** Point estimate ΔC ≥ 0.01; reported separately.

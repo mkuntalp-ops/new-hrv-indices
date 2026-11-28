@@ -15,9 +15,13 @@ submission is complete (open items at the end).
   Crossref/DataCite, Harrell 1982 from PubMed), main tables placed at first citation and in-text summary tables
   turned into sentences (`build_music_manuscript.py --bmj`), supplement as a separate file, figures as vector PDF
   (`make_music_r3_figures.py --format pdf`; PNG files unchanged), MeSH keywords, English translations of the frozen
-  protocols, protocol PDFs, this record. **The submission files listed below are those of this commit** (pinned in a follow-up commit that changes only this record, `HANDOFF.md`).
+  protocols, protocol PDFs, this record. (superseded as the submission version by G32).
+- G32 (2026-11-28, on top of `ac6fbe5`): clarifications in both protocol translations, author-check notes removed,
+  TRIPOD+AI 18f stale placeholder fixed, rebuilt supplement and PDFs, upload folder `submission/bmjopen_v0.7/`
+  (copies of the files below, numbered in upload order, with `OKU_BENI.md`). **The submission files listed below are
+  those of this commit.**
 - Not pushed: the private repository and the public repository (still the G27 manuscript of `7e3577a`) do not hold
-  G30 or G31.
+  G30–G32.
 
 ## Environment
 
@@ -49,13 +53,13 @@ the six main tables are first cited in numerical order; the figure legends conta
 
 | File | SHA-256 |
 |---|---|
-| `docs/manuscript/music_manuscript_draft_v0.7.docx` | `aecf60ff55d157b1a18d990ce2e4e0444adb8cb0d38e22a37f5e681dd0607202` |
+| `docs/manuscript/music_manuscript_draft_v0.7.docx` | `2280c727dd8c2338f3ce37ae4ccb95a24ed80bb36be785c8ac6c8d635c2da018` |
 
 **Main document, reference copies**
 
 | File | SHA-256 |
 |---|---|
-| `docs/manuscript/music_manuscript_draft_v0.7.pdf` | `8c26df11072a5b87b63ddc20d13b2f51eff61f621a74bf81972221d54f476b26` |
+| `docs/manuscript/music_manuscript_draft_v0.7.pdf` | `f6e6b0b36fbc25d9afb3d1a2c10133c33a1861aee3e832e544c22c3a637d0173` |
 | `docs/manuscript/music_manuscript_combined_v0.7.md` | `a307f257d3a7503e3213d16f27c3829d2901700964db4aa235edb467c1e56909` |
 | `docs/manuscript/music_manuscript_draft_v0.7.md` | `620baf8dc4e39db68a24aaf910df1e2bf36673195996a8eceb4947da9edfcff8` |
 
@@ -77,9 +81,9 @@ the six main tables are first cited in numerical order; the figure legends conta
 
 | File | SHA-256 |
 |---|---|
-| `docs/manuscript/music_manuscript_supplement_v0.7.pdf` | `49fbc643d32cd7961dc2c0a4c6f4cab5113ba5638e1b035d3249cba9f20df181` |
-| `docs/manuscript/music_manuscript_supplement_v0.7.docx` | `9781bf5b151dc1e7510107538563581a4f634a2ba7cc0972bf3fa2f22cbb265a` |
-| `docs/manuscript/music_manuscript_supplement_v0.7.md` | `3fbee1af6cd5c89cc3f9a19c1394e0858e935598ffe30f7a5038662b2134b4e5` |
+| `docs/manuscript/music_manuscript_supplement_v0.7.pdf` | `6043a77cf45e04c6a26dc6bebf7e08cef974ec1c2c69028a8b33e8744d59996a` |
+| `docs/manuscript/music_manuscript_supplement_v0.7.docx` | `c85cc553d55b5282d8f7657f7e4aa27b56bc0ed046b180148efea9f1412e2eac` |
+| `docs/manuscript/music_manuscript_supplement_v0.7.md` | `90492946161776bb1d74dc08dbe77133ab5b561318e1b5cbbc0e0675fb4130b5` |
 
 **Supplementary files 2–3: frozen protocols (upload as PDF; the .md digests are the frozen digests)**
 
@@ -94,17 +98,17 @@ the six main tables are first cited in numerical order; the figure legends conta
 
 | File | SHA-256 |
 |---|---|
-| `docs/manuscript/supplementary/protocol_v2_pfc_frozen_EN.pdf` | `41683abe12f0c36efeacb535b818e5604ac5bcd76da1fe38dc1f1ce4dc855c1e` |
-| `docs/manuscript/supplementary/protocol_v2_pfc_frozen_EN.md` | `deee2509ad14cc9c237ccc8e8794a29ec7917e892011e4a8eab46434a39ecc37` |
-| `docs/manuscript/supplementary/protocol_v3_otia_frozen_EN.pdf` | `449d5ead59bc50301fa114a7f970f1f05d427f051f80efde04e058d402e1504e` |
-| `docs/manuscript/supplementary/protocol_v3_otia_frozen_EN.md` | `d09057352b260f75207de39e9ce7a8ee8bc9f72909adfc6e9953198b4a359774` |
+| `docs/manuscript/supplementary/protocol_v2_pfc_frozen_EN.pdf` | `0a3dd59bc16874a64a3095183b9c3d578659222f8f48bc4fbf670406ed07310c` |
+| `docs/manuscript/supplementary/protocol_v2_pfc_frozen_EN.md` | `eec0c0e47e1edbda1726aaaf10629d45c31396f14857403583d6bd72b61072d2` |
+| `docs/manuscript/supplementary/protocol_v3_otia_frozen_EN.pdf` | `3054ff5bdfc65a025aa93c2d4c02b51859fbd7787c6c4ff3cd2fbcdcdea35ead` |
+| `docs/manuscript/supplementary/protocol_v3_otia_frozen_EN.md` | `8270662e25dcc44dbc4c94f6f30cb0eb24e2cafb8576b7324662ad666b2d65b5` |
 
 **Inputs**
 
 | File | SHA-256 |
 |---|---|
 | `docs/manuscript/music_manuscript_tables.md` | `15a72f961ac63397a90381beec165c03263559c6bc202e2ff25542d281c2bf52` |
-| `docs/manuscript/tripod_ai_checklist_music_v0.7.md` | `e8d98105fcfa96f2350433262b05d2969be8408811039962e89dd392e6a2ea08` |
+| `docs/manuscript/tripod_ai_checklist_music_v0.7.md` | `6eee26c21b964a6edf0488179bc40c77b9bd81df19defbbe0b9697bf0a478092` |
 | `scripts/build_music_manuscript.py` | `c945ba0cbd36cc18db4817a485cbde1916d148d96fb9d98be35fe1515b578210` |
 | `scripts/make_music_r3_figures.py` | `7c1257f3819b643e6d8b7014040068e2e90b685f0c105f0498868bbfc7d2c7a8` |
 | `scripts/make_music_manuscript_tables.py` | `f7bef2051f3ec3b338e9317eccb0e79da1349c5e50acdb1d0a50ab6b3553d324` |
@@ -113,8 +117,20 @@ the six main tables are first cited in numerical order; the figure legends conta
 
 ## Open items before submission
 
-- The English protocol translations must be checked by the authors against the Turkish originals (the translation
-  files say so in square brackets).
+- 2026-11-28, after G31: three wording clarifications in the English translation of protocol v2 (§4 follow-up time
+  at transplantation, §5 item 3 scope of the ICD exception, §7 creatinine unit note), each explained in a
+  translator's note at the top of the file; the digests of `protocol_v2_pfc_frozen_EN.{md,pdf}` above are updated.
+  The frozen Turkish files are unchanged.
+- 2026-11-28, after G31: in the English translation of protocol v3, "time-reversed conjugate" (§3, as in the article)
+  and two clarifications explained in a translator's note (§1 PFC result stated as the unmet primary criterion; §6
+  models evaluated in v3 separated from the unreported `M2_Sensitivity` code output); digests of
+  `protocol_v3_otia_frozen_EN.{md,pdf}` above are updated.
+- The English protocol translations were checked by the authors against the Turkish originals (28 November 2026);
+  the check note was removed from both files and their PDFs rebuilt.
+- Placeholder search (28 November 2026) over the main document, the supplement and both translations: one stale
+  item fixed (TRIPOD+AI 18f said the copyright names were still to be added; they are in `LICENSE`), and the unused
+  "Open – authors / Open – unverified" status labels removed from the v0.7 checklist. Remaining author action: page
+  numbers on the official TRIPOD+AI checklist form if the journal asks for it.
 - Word limit: none for BMJ Open Original research (researcher's statement, 28 November 2026; none is given in the
   saved guideline PDF or the BMJ Author Hub). Main text about 7,040 words (Introduction to Conclusions), abstract
   about 560 words, 26 references, 6 tables + 2 figures (limit 8).

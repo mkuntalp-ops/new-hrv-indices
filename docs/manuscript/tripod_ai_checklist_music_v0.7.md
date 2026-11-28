@@ -1,7 +1,7 @@
 # TRIPOD+AI checklist — MUSIC PFC/OTIA manuscript (draft v0.7, BMJ Open format)
 
 **Source:** Collins GS et al. TRIPOD+AI statement. BMJ 2024;385:e078378. doi:10.1136/bmj-2023-078378 (PMC11019967, Table 2, read 25 Nov 2026). The item wording below is a short paraphrase; use the official checklist for submission.
-**Status labels:** *Not done (stated)* = deliberately not done and said so in the manuscript; *Open – authors* = information only the authors can supply; *Open – unverified* = not yet checked. Section numbers refer to draft v0.7 (numbering as in v0.6, plus Methods 2.10 Patient and public involvement); page numbers must be added on the official checklist at submission.
+**Status labels:** *Not done (stated)* = deliberately not done and said so in the manuscript. Section numbers refer to draft v0.7 (numbering as in v0.6, plus Methods 2.10 Patient and public involvement); page numbers must be added on the official checklist at submission.
 **Study type:** Development (penalised Cox models with nested cross-validation) to evaluate the incremental discrimination of two predictors within one cohort. Items marked D apply; E-only items (12f, 12g, 20c, 24) are not applicable.
 
 | Item | Topic (paraphrase) | Where / status |
@@ -40,7 +40,7 @@
 | 18c | Protocol access | Methods 2.2; frozen protocols v2 and v3 as supplementary files (Supplement); protocols, post hoc definitions and SHA-256 digests in the public code repository (<https://github.com/mkuntalp-ops/nocturnal-hrv-music>) |
 | 18d | Registration | Methods 2.2: not registered |
 | 18e | Data availability | PhysioNet DOI |
-| 18f | Code availability | Public repository <https://github.com/mkuntalp-ops/nocturnal-hrv-music> (snapshot without history of the development repository); `requirements-lock.txt`, `scripts/reproduce_music.sh` (Methods 2.8, Data and code availability). Code under the MIT licence; licences of documents and results in the repository README (author names in the copyright line to be added by the authors) |
+| 18f | Code availability | Public repository <https://github.com/mkuntalp-ops/nocturnal-hrv-music> (snapshot without history of the development repository); `requirements-lock.txt`, `scripts/reproduce_music.sh` (Methods 2.8, Data and code availability). Code under the MIT licence; licences of documents and results in the repository README; copyright holders Mehmet Kuntalp and Damla Gürkan Kuntalp |
 | 19 | Patient and public involvement | Methods 2.10 Patient and public involvement (none; public datasets only) |
 | 20a | Participant flow, outcomes, follow-up | Table 2; Results 3.1 (observed and reverse KM follow-up) |
 | 20b | Characteristics, events, missing data | Table 1; Table 2 |

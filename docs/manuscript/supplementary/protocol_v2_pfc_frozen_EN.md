@@ -4,8 +4,17 @@
 > record. The authoritative text is the Turkish original, `protocol_v2_pfc_frozen.md` (SHA-256
 > 54526015b41d23b342a8f308d6351fcfa52470e7b56e9beae4f2ab1a59c777a3, frozen 2026-11-24T17:54:56Z). The translation
 > follows the original section by section; code identifiers, column names and file names are kept as written.
-> It was drafted with AI assistance (Claude Code); [the authors must check it against the original before submission]. Dated change and implementation
+> It was drafted with AI assistance (Claude Code) and checked by the authors against the original on 28 November 2026. Dated change and implementation
 > records added after freezing (original §13) are not part of the frozen text and are not translated here.
+>
+> Translator's clarifications (wording only; no rule, code set or criterion is changed):
+> ¹ §4: the original says literally that "the follow-up time is the day of transplantation"; the preceding
+> definition of time (days from enrolment) and the rule of censoring on the day of transplantation give the meaning
+> translated here. This remains an assumption, not a verified fact, as the original states.
+> ² §5, item 3: the original says "only ICD carriers (code 5) remain in the analysis"; in context the sentence refers
+> to patients with a device. Patients without a prior device are not excluded by this step.
+> ³ §7: the column name is reproduced exactly as in the distributed MUSIC file and in the frozen original, where the
+> unit is written with a question mark; the unit is µmol/L, as reported in Table 1 of the article.
 
 **Status:** Approved and frozen. On 24 November 2026 the researcher approved all 7 decisions in §12 within the session ("I approve all of them"). This approval covers the content of the protocol; downloading, code, signal processing and analysis each require separate permission. Any later change will be added to this file as a dated change record; the frozen text will not be changed.
 **Date:** 24 November 2026.
@@ -46,7 +55,7 @@ In chronic heart failure, does `pfc_rms_multi` (PFC), computed from the night-ti
 - Censoring:
   - Survivors (`Exit` = 0) are censored at the end of follow-up.
   - Patients lost to follow-up (`Exit` = 1) are censored at last contact.
-  - Heart transplant recipients (`Exit` = 2) are censored on the day of transplantation. The follow-up time is assumed to be the day of transplantation. This assumption cannot be verified without looking at outcomes; at the analysis stage the follow-up times of transplant recipients are reported.
+  - Heart transplant recipients (`Exit` = 2) are censored on the day of transplantation. For transplant recipients, the recorded follow-up time is assumed to be the time elapsed from enrolment to transplantation.¹ This assumption cannot be verified without looking at outcomes; at the analysis stage the follow-up times of transplant recipients are reported.
 - The meaning of the `days_4years` column is not documented; it will not be used.
 
 **Sensitivity analysis D1:** Composite outcome of death or heart transplantation. Urgent transplantation can be regarded as an event that replaces death.
@@ -71,7 +80,7 @@ In chronic heart failure, does `pfc_rms_multi` (PFC), computed from the night-ti
 
 1. `Holter available` = 1 and a readable recording exists under `Holter_ECG/`.
 2. **Rhythm exclusion:** Patients with `Holter rhythm` ≠ 0 are excluded; these are permanent AF, atrial flutter and pacemaker rhythm. HRV is not defined outside sinus rhythm.
-3. **Device exclusion:** Patients with `Prior implantable device` ∈ {1, 2, 3, 4, 6, 8} are excluded; these are pacemaker, CRT and unknown device. Only patients with an ICD (code 5) remain in the analysis.
+3. **Device exclusion:** Patients with `Prior implantable device` ∈ {1, 2, 3, 4, 6, 8} are excluded; these are pacemaker, CRT and unknown device. Among patients with a prior implantable device, only those with an ICD (code 5) remain in the analysis.²
 4. **Window rule:** At least 2 clean night windows are required (§6).
 5. **Complete case:** Outcome, covariates and HRV measures must be complete. If this step removes more than 5% of the data, the multiple-imputation sensitivity analysis of protocol v1 §13 is run with the same settings (m = 20; the outcome does not enter the imputation model).
 
@@ -117,7 +126,7 @@ The numbers of patients and events at each step are reported in the flow table.
 | LVEF | `LVEF (%)`, continuous |
 | Ischaemic aetiology | `HF etiology - Diagnosis` ∈ {2, 6}; ischaemic and post-infarction dilated cardiomyopathy |
 | Diabetes | `Diabetes (yes=1)` |
-| Creatinine | `Creatinine (?mol/L)`, log-transformed |
+| Creatinine | `Creatinine (?mol/L)`, log-transformed³ |
 | Sodium | `Sodium (mEq/L)` |
 | Beta-blocker | `Betablockers (yes=1)` |
 | Amiodarone | `Amiodarone (yes=1)` |
