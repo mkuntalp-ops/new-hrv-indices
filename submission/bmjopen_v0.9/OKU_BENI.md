@@ -1,6 +1,6 @@
 # BMJ Open gönderim dosyaları — taslak v0.9
 
-Bu klasördeki dosyalar, gönderim kaydındaki (`docs/manuscript/submission_record_v0.9.md`) dosyaların kopyalarıdır (henüz commit edilmedi). Her kopya, kayıttaki SHA-256 değeriyle eşleşiyor (29.11.2026'da kontrol edildi).
+Bu klasördeki dosyalar, gönderim kaydındaki (`docs/manuscript/submission_record_v0.9.md`) dosyaların kopyalarıdır (G35 `92545e1`). Her kopya, kayıttaki SHA-256 değeriyle eşleşiyor (29.11.2026'da kontrol edildi).
 Kaynak dosyalarda bir değişiklik olursa bu klasör güncellenmeden kalır; yeniden kopyalanması gerekir.
 
 | Dosya | ScholarOne'da dosya türü (BMJ Author Hub'daki adlar) | Kaynak |

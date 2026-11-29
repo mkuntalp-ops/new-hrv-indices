@@ -21,8 +21,8 @@ record and `submission/bmjopen_v0.8/` are kept unchanged.
 
 ## Code version
 
-Not yet committed. The files below are the working-tree files of 2026-11-29 on top of `2200ae3`; the commit that
-records them is to be pinned here after the researcher authorizes it.
+- `92545e17d623394936dd22a45777646a0893652e` (`92545e1`, G35, 2026-11-29, on top of `2200ae3`): draft v0.9, its
+  builds, this record and `submission/bmjopen_v0.9/`. **The submission files listed below are those of G35.** Not pushed.
 
 ## Commands
 
@@ -63,7 +63,7 @@ on 2026-11-29).
 
 ## Open items before submission
 
-- Commit of these files (not authorized yet); the public repository still holds v0.8 (snapshot `14ed67c`) and
+- Committed as G35 `92545e1`, not pushed; the public repository still holds v0.8 (snapshot `14ed67c`) and
   updating it needs separate authorization.
 - Abstract 342 words; whether the ScholarOne abstract box enforces a limit was not verified.
 - Discussion has no comparison with other studies; Guzik 2006 (reference 4) checked against a secondary source only.
