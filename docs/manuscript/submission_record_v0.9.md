@@ -22,7 +22,14 @@ record and `submission/bmjopen_v0.8/` are kept unchanged.
 ## Code version
 
 - `92545e17d623394936dd22a45777646a0893652e` (`92545e1`, G35, 2026-11-29, on top of `2200ae3`): draft v0.9, its
-  builds, this record and `submission/bmjopen_v0.9/`. **The submission files listed below are those of G35.** Not pushed.
+  builds, this record and `submission/bmjopen_v0.9/`. **The submission files listed below are those of G35.**
+- Pushed on 2026-11-29 with the researcher's approval: the development repository `origin/main` = `ff6a604` (pin of
+  G35). Public repository `mkuntalp-ops/nocturnal-hrv-music`: new commit
+  `d1ac85360499c36cfca951138f95ca5db5ad6204` on top of `14ed67c` (no history rewritten), a snapshot of development
+  commit `ff6a604` without `HANDOFF.md` and the 10 MIMIC-IV-derived exploratory files. Checked: the snapshot tree equals
+  `ff6a604` minus those 11 files (git blob identity, 398 files); through the GitHub API, visibility public, `main` at
+  `d1ac853`, 398 files (tree not truncated), none matching `mimic4wdb_explore_`, `mimic4wdb_kesif_`, `HANDOFF` or
+  `data/`. This record update is a later development commit and is not in the public snapshot.
 
 ## Commands
 
@@ -63,8 +70,8 @@ on 2026-11-29).
 
 ## Open items before submission
 
-- Committed as G35 `92545e1`, not pushed; the public repository still holds v0.8 (snapshot `14ed67c`) and
-  updating it needs separate authorization.
+- The public repository linked from the manuscript now holds the v0.9 files and this record as of G35 (snapshot
+  `d1ac853`).
 - Abstract 342 words; whether the ScholarOne abstract box enforces a limit was not verified.
 - Discussion has no comparison with other studies; Guzik 2006 (reference 4) checked against a secondary source only.
 - Review of the ScholarOne-generated PDF (Table 6, small text in Figure 2, author block, order of supplementary files),
