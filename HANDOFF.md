@@ -168,3 +168,10 @@ Betikler var olan çıktıların üzerine yazmayı reddeder. Tam yeniden üretim
 - Derleme: `scripts/build_music_manuscript.py --version v0.8 --date "28 November 2026" --bmj --no-file-labels`. Kayıt: `docs/manuscript/bmjopen_uyum_kontrolu.md`.
 - v0.8 henüz gönderim sürümü değil: `submission/bmjopen_v0.7/` v0.7 dosyalarını tutuyor; v0.8 için gönderim kaydı ve klasör ayrıca hazırlanmalı. Açık depo güncellenmedi; push edilmedi.
 - 2026-11-28 (G34 `d75b94c`, pin `656000b`): v0.8 = gönderim dosyaları (Tartışma 5 paragraf; `submission/bmjopen_v0.8/`). Araştırmacı onayıyla push edildi: özel `origin/main` = `656000b`; açık depo `nocturnal-hrv-music` yeni commit `14ed67c` (`76380a6` üstüne, geçmiş yeniden yazılmadı; HANDOFF ve 10 MIMIC keşif dosyası hariç).
+
+## Güncelleme 2026-11-29 — taslak v0.9
+
+- Araştırmacının verdiği dış not (Perplexity, v0.8 gönderim paketi) kontrol edildi. Üç ifade düzeltmesi uygulandı: özetteki "estimates included zero" → güven aralıkları; ek dosyalar numarayla (File 1 tablolar+TRIPOD+AI+Note 1; Files 2–3 dondurulmuş protokoller; Files 4–5 çeviriler); YZ beyanında "independently" → "cross-check … from the saved outputs". Şekil 2 sırası iddiası desteklenmedi (değişiklik yok). Sayı, analiz, kaynak değişmedi.
+- Derleme: `scripts/build_music_manuscript.py --version v0.9 --date "29 November 2026" --bmj --no-file-labels`; testler 96 passed. Kayıt `docs/manuscript/submission_record_v0.9.md`; klasör `submission/bmjopen_v0.9/` (yalnızca 01 ve 04 v0.8'den farklı).
+- Commit edilmedi, push edilmedi; açık depo hâlâ v0.8 (`14ed67c`).
+
